@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    
+
+    <!-- Name: Renushree R
+    Contact Number : 7899923433
+    email : rachanaramesh2003@gmail.com -->
+
+
+
+    <h1>Create Order</h1>
+    <h6>Select a category, set quantities, and review the order total</h6>
+
+    <hr>
+
+    <p>Product Category     
+    
+    <select name="dropdown" id="cat" > 
+        <option value="false" onselect="Bev()" id="beve">Beverages</option>
+        <option value="false">Fruits</option>
+        <option value="false">Vegetables</option>
+    </select></p>
+    
+<div id="content">
+    <div class="product">
+        <table  id="table" border="none">
+            <tr id="head">
+                <th>Product</th>
+                <th>Unit Price</th>
+                <th>Qty</th>
+                <th>Line Total</th>
+            </tr>
+
+            <tr>
+                <td>Coffee Beans (250g)</td>
+                <td>450 Rs</td>
+                <td>2</td>
+                <td>900 Rs</td>
+            </tr>
+
+            <tr>
+                <td>Green Tea (25 bags)</td>
+                <td>180 Rs</td>
+                <td>1</td>
+                <td>180 Rs</td>
+            </tr>
+
+            <tr>
+                <td>Orange juice (1L)</td>
+                <td>120 Rs</td>
+                <td>1</td>
+                <td>120 Rs</td>
+            </tr>
+
+            <tr>
+                <td>Cola (2L)</td>
+                <td>90 Rs</td>
+                <td>2</td>
+                <td>90 Rs</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="order">
+        <h1>Order Summary</h1>
+        <hr>
+        <div id="con">
+            <div id="left">
+            <h4>items selected</h4>
+            <h4>Sub total</h4>
+            <h4> GSt</h4>
+        </div>
+        <div id="right">
+            <h4>6</h4>
+            <h4>1,380</h4>
+            <h4>60</h4>
+        </div>
+
+
+        </div>
+
+    </div>
+    
+    
+</div>
+<hr>
+    
+
+
+
+    <script src="home.js" >  </script>
+
+</body>
+</html>

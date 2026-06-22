@@ -1,0 +1,87 @@
+/*S Manoj Kumar 7019175339 kumarsmanoj20@gmail.com*/
+
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>
+        Expense Tracker
+    </title>
+    <link rel="stylesheet" href="exp.css">
+    </head>
+    <body>
+      <h2 id="header">Expense Tracker</h2>
+      <h5 id="subhead">Log your spending and see where the money goes</h5><hr>
+      <input type="text" placeholder="Description(e.g Groceries)" id="des">
+      <input type="text" placeholder="$ Amount" id="amount">
+      <select id="category">
+        <option>Category</option>
+        <option>Food</option>
+        <option>Health</option>
+        <option>Bills</option>
+        <option>Shopping</option>
+        <option>Entertainment</option>
+        <option>Transport</option>
+      </select>
+      <input type="date" id="date">
+      <button id="btn"><a href="#" id="a"> + Add Expense</a></button>
+
+     <table id="table">
+       
+        <h3 id="recent" style="color: blue;">Recent Expenses</h3>
+        <hr id="hr1">
+        <select id="select-btn">
+            <option>All</option>
+        </select>
+        <tr>
+            <th class="th1">DESCRIPTION</th>
+            <th class="th1">CATEGORY</th>
+            <th class="th1">DATE</th>
+            <th class="th1">AMOUNT</th>
+        </tr>
+        <tr>
+            <th >Pharmacy</th>
+            <th class="cat">Health</th>
+            <th>09 Jun</th>
+            <th>$640   x</th>
+        </tr>
+        <tr>
+            <th >Lunch with team</th>
+            <th class="cat">Food</th>
+            <th>08 Jun</th>
+            <th>$950   x</th>
+        </tr>
+        <tr>
+            <th>T-Shirt</th>
+            <th class="cat">Shopping</th>
+            <th>07 Jun</th>
+            <th>$1200   x</th>
+        </tr>
+        <tr>
+            <th>Electricity Bill</th>
+            <th class="cat">Bills</th>
+            <th>06 Jun</th>
+            <th>$1800   x</th>
+        </tr>
+        <tr>
+            <th>Movie Tickets</th>
+            <th class="cat">Entertainment</th>
+            <th>05 Jun</th>
+            <th>$800   x</th>
+        </tr>
+        <tr>
+            <th>Metro card recharge</th>
+            <th class="cat">Transport</th>
+            <th>03 Jun</th>
+            <th>$500   x</th>
+        </tr>
+        <tr>
+            <th>Groceries</th>
+            <th class="cat">Food</th>
+            <th>02 Jun</th>
+            <th>$2450   x</th>
+        </tr>
+        <tr aria-colspan="3"> </tr>
+      </table>
+      <script src="exp.js"> </script>
+    </body>
+</html>

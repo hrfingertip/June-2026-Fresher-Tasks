@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <h1>Shilpa  <span>Mobile:7019804581</span></h1>
+
+    
+    <h1>Parking fee Calculator</h1>
+    <p>Work out the charge from entry & exit time and the vehicle type</p>
+
+    <section>
+        <div class="card">
+            <h4>Parking Details</h4>
+            <label class="vehicle" >Vehicle Type</label><br>
+            <div class="vehicletype">
+            <input type="text"  placeholder="Two_Wheeler" id="bike" onclick="selectBike()">
+            <input type="text" placeholder="Car" id="car" onclick="selectCar()">
+            <input type="text" placeholder="SUV/Large" id="suv" onclick="selectSuv()">
+            </div><br>
+
+            <label >Entry Date & Time</label><br>
+            <input type="datetime" id="entry"><br>
+
+            <label >Exit date & Time</label><br>
+            <input type="datetime" id="exit"><br>
+
+            <div>
+                <div class="vehicle-card">
+                <h5>CAR-RATE CARD</h5>
+                <p>First hour: <span>50</span></p>
+                <p>Each extra hour (part rounds up) : <span>30</span></p>
+                <p>Grace 15 min . Daily max 400</p>
+            </div>
+
+            <div class="vehicle-card">
+                <h5>Two-Wheeler-RATE CARD</h5>
+                <p>First hour: <span>20</span></p>
+                <p>Each extra hour (part rounds up) : <span>15</span></p>
+                <p>Grace 15 min . Daily max 150</p>
+            </div>
+
+            <div class="vehicle-card">
+                <h5>SUV/Large-RATE CARD</h5>
+                <p>First hour: <span>70</span></p>
+                <p>Each extra hour (part rounds up) : <span>40</span></p>
+                <p>Grace 15 min . Daily max 500</p>
+            </div>
+            </div>
+        </div>
+
+        <div>
+
+        </div>
+    </section>
+
+    <script src="./style.js"></script>
+</body>
+</html>

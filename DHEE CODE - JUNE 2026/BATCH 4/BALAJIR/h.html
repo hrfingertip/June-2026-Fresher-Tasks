@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="h.css">
+</head>
+<body>
+    <center><h1>BALAJI R</h1>
+    <h1>9080286514</h1>
+    <h1>balaji28305@gmail.com</h1>
+    
+    </center>
+    
+    <div class="container">
+    <div class="left">
+    <h1>Parking Details</h1>
+    <div id="v">
+        <p>Vehicle Type</p>
+        <div class="nav">
+            <button class="vehicle-button active" data-type="twoWheeler">Two-wheeler</button>
+            <button class="vehicle-button" data-type="car">Car</button>
+            <button class="vehicle-button" data-type="suv">SUV/Large</button>
+        </div>
+    </div>
+    <div id="entry">
+        <p>Entry Date & Time</p>
+        <input id="entry-time" type="datetime-local" step="60" placeholder="Select entry date and time">
+    </div>
+    <div id="exit">
+        <p>Exit Date & Time</p>
+        <input id="exit-time" type="datetime-local" step="60" placeholder="Select exit date and time">
+    </div>
+    <button id="calculate" class="calculate-button">Calculate Fee</button>
+    <p id="error-message" class="error-message"></p>
+    <div id="rate">
+        <p id="rate-title">Rate Card</p>
+        <p id="rate-detail"></p>
+    </div>
+
+    </div>
+
+    <div class="right">
+        <h3>ESTIMATED FEE</h3>
+        <h1 id="fee-amount">$0</h1>
+        <p id="summary-text">Select vehicle type, entry and exit times.</p>
+        <div id="breakdown">
+            <p>---------------------------------------------------------------------</p>
+            <h3>Fee Breakdown</h3>
+            <p>total duration-------------------------------------------<span class="b" id="total-duration">0h 0m</span></p>
+            <p>billable hours(rounded up) -------------------------<span class="b" id="billable-hours">0 hrs</span></p>
+            <p>first hour-----------------------------------------------------<span class="b" id="first-hour">$0</span></p>
+            <p>extra hours--------------------------------------------------<span class="b" id="extra-hours">$0</span></p>
+            <p>Daily cap ------------------------------------- <span class="b" id="daily-cap">Not applied</span></p>
+        </div>
+        <div id="total">
+            <p>---------------------------------------------------------------------</p>
+            <p><span>Total Fee</span>------------------------------------------<span id="total-fee">$0</span></p>
+            <p id="grace-text">Grace period not used.</p>
+        </div>
+   </div>
+ </div>
+ <script src="h.js"></script>
+</body>
+</html>

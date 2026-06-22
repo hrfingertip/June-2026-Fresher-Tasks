@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.container{
+    margin: 100px;
+    padding: 40px;
+    border: 2px solid black;
+    height: 899px;
+    width: 900px;
+}
+.box{
+    display: flex;
+    justify-content: space-between;
+    margin: 30px;
+}
+.he{
+    margin: 20px;
+    padding: 40px;
+}
+.bo{
+    margin: 4px;
+    border: 2px dotted black;
+    width: 550px;
+    height: 200px;
+    display: flex;
+    padding: 10px;
+}
+.bo p{
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+button{
+    margin: 0;
+    height: 20px;
+    width: 20px;
+}
+.box2{
+    display: flex;
+
+}
+
+    

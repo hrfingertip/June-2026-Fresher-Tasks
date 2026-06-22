@@ -1,0 +1,119 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  align-items: center;
+}
+.cont {
+  background-color: rgb(36, 43, 33);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  width: 75%;
+  height: 80vh;
+  border-radius: 5px;
+  box-shadow: 4px 10px 10px rgb(54, 24, 85);
+  .heading {
+    height: 90px;
+    gap: 10px;
+    h1 {
+      margin-left: 20px;
+      border-bottom: 1px solid rgba(1, 0, 0, 0);
+      color: rgb(145, 145, 213);
+    }
+    p{
+      margin-top: 5px;
+      margin-left: 25px;
+    }
+  }
+
+  .nav {
+    form {
+      display: flex;
+      justify-content: space-evenly;
+      input {
+        border-radius: 5px;
+      }
+
+      #add {
+        color: black;
+        background-color: orangered;
+        border-style: none;
+        height: 40px;
+        width: 100px;
+        font-size: 14px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .main {
+    display: flex;
+    .category {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      width: 60%;
+      .first {
+        margin-top: 50px;
+        margin-bottom: 0px;
+        display: flex;
+        justify-content: space-around;
+      }
+      table {
+        border: none;
+        tr {
+          th {
+            color: rgb(181, 134, 73);
+          }
+        }
+        margin-left: 20px;
+        margin-right: 30px;
+        margin-top: 20px;
+      }
+    }
+
+    .expense {
+      width: 200px;
+      background-color: rgb(84, 42, 42);
+      border-radius: 5px;
+      margin-left: 100px;
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      .first {
+        h2 {
+          font-size: 13px;
+        }
+        #cash {
+          font-size: 40px;
+        }
+      }
+      h4 {
+        margin-top: 7px;
+      }
+      form{
+        text-align: center;
+        ul{
+            list-style: none;
+            li{
+                input{
+                    border-style: none;
+                    border-radius: 5px;
+                    height: 16px;
+                    margin-top: 3px;
+                    background-color: rgb(225, 121, 83);
+                }
+            }
+        }
+      }
+    }
+  }
+}

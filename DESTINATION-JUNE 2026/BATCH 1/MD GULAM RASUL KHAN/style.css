@@ -1,0 +1,66 @@
+*{
+    margin:5px;
+    padding:5px;
+    box-sizing:border-box;
+}
+
+.container {
+  background: #fff;
+  border: 1px solid #230d0d;
+}
+
+.container {
+  width: 50%;
+  margin-top : 10px;
+}
+
+.vehicle{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #230d0d;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.date{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #230d0d;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.exit-date{
+    
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #230d0d;
+  border-radius: 6px;
+  padding: 10px;
+
+}
+
+.rate-card {
+    
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #230d0d;
+  border-radius: 6px;
+  padding: 10px;
+}
+.hour , .each-hour{
+     display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+

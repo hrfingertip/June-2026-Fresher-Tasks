@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deekshith K A, 8277402326, deekshithka4@gmail.com</title>
+<link rel="stylesheet" href="App.css">
+</head>
+<body>
+
+<div class="container">
+
+    
+    <div class="left-panel">
+        <h1>Parking Details</h1>
+
+        <h3>Vehicle Type</h3>
+
+        <div class="vehicle-buttons">
+            <button onclick="selectVehicle('bike')">Two-Wheeler</button>
+            <button onclick="selectVehicle('Car')">Car</button>
+            <button onclick="selectVehicle('suv')">SUV/Large</button>
+        </div>
+
+        <div class="input-group">
+            <h3>Entry Date & Time</h3>
+            <input type="datetime-local" id="entryDateTime">
+        </div>
+
+        <div class="input-group">
+            <h3>Exit Date & Time</h3>
+            <input type="datetime-local" id="exitDateTime">
+        </div>
+
+        <button class="calculate-btn" onclick="calculateFee()">
+            Calculate Fee
+        </button>
+
+        
+    </div>
+
+    
+    <div class="right-panel">
+
+
+        <div class="rate-card">
+            <h2>RATE CARD</h2>
+            <p id="rateCard"></p>
+        </div>
+        
+        <h2>ESTIMATED FEE</h2>
+
+        <h1 id="feeAmount">0</h1>
+
+        <h3 id="vehicleInfo">Select Vehicle</h3>
+
+        <h1>Fee Breakdown</h1>
+
+        <div id="breakdown"></div>
+    </div>
+
+</div>
+
+<script src="App.js"></script>
+</body>
+</html>

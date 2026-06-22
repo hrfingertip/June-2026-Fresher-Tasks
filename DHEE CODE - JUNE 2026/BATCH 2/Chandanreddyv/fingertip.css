@@ -1,0 +1,85 @@
+.container{
+    .navbar{
+        border-bottom: 1px solid black;
+        h1{
+            font-weight: bold;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        text-transform: capitalize;
+
+    }
+    .right{
+
+        .top{
+            text-transform: capitalize;
+            font-weight: bold;
+        }
+        .bottom{
+            display: flex;
+            flex-direction: row;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 25px;
+            margin-left: 24px;
+            width: 55%;
+            justify-content: center;
+            /* gap: 20px; */
+
+            h1{
+                border-bottom: 1px solid black;
+                width: fit-content;
+                /* width: 100%; */
+            }
+            .pro{
+                text-transform: capitalize;
+                /* border-bottom: 1px solid black; */
+                padding-right: 15px;
+            }
+            .unit{
+                text-transform: capitalize;
+            }
+            .qty{
+                text-transform: capitalize;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 20px;
+            }
+            .total{
+                text-transform: capitalize;
+                padding-left: 20px;
+            }
+    }
+    }
+    .left{
+        border: 1px solid black;
+        border-radius: 10px;
+        position: relative;
+        width: 35%;
+        /* height: 290px; */
+        bottom: 330px;
+        left: 750px;
+        /* padding: 10px; */
+        padding: 5px;
+        h1{
+            text-transform: capitalize;
+            font-weight: bold;
+            border-bottom: 1px solid black;
+        }
+        h2{
+            text-transform: capitalize;
+            border-top: 1px solid black;
+        }
+        p{
+            text-transform: capitalize;
+        }
+        button{
+            background-color: black;
+            color: white;
+            /* justify-content: center; */
+            padding: 10px;  
+            border-radius: 10px;
+        }
+
+    }
+}

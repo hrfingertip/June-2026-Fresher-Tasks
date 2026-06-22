@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking fee calculator</title>
+</head>
+<style>
+
+    
+    body{
+        box-sizing: border-box;
+        margin: 50px,auto;
+        width: 50%;
+        padding: 60px;
+    
+
+    }
+     .top{
+        height: 420px;
+        width: 270px;
+        border-radius: 5px;
+        background-color:beige;
+        border-color: black;
+        padding-left:10px;
+     }
+     .section{
+        height: 100px;
+        width:265px;
+        border-radius: 5px;
+        border: 2px;
+        background-color: grey;
+        font-size: small;
+        line-height: 0.9;
+        padding-left: 3px;
+     }
+     button{
+        background-color: gray;
+        padding: 3px;
+        border-radius: 5px;
+        margin:5px;
+        padding: 5px;
+     }
+     button :hover{
+        color: rgb(0, 255, 42);
+
+    }
+     button:active{
+        color:red;
+        background-color: bisque;
+    } 
+    .est{
+        height:200px;
+        width: 270px;
+        background-color: rgb(205, 214, 222);
+        padding: 5px;
+        margin-top: 10px;
+        
+    }
+
+</style>
+<body>
+    <div class="top">
+        <h2>Parking Details</h2>
+        <p>vehicle Type</p>
+        
+        <button >Two-Wheeler</button>
+        <button>Car</button> 
+        <button>SUV/Large</button>
+        <p>Entry Date & Time</p>
+        <input type="datetime-local">
+        <p>Exit Date&Time</p>
+        <input type="datetime-local">
+        
+        <div class="section">
+            <h4>CAR-RATE CARD<h4>
+                <p>First hour</p>
+                <p>Each extra hour(part round up)</p>
+                <p>Grace 15min .Daily max Rs.400</p>
+
+    </div>
+
+    <div class="est">
+        <p>Estimated Fee</p>
+           Rs:
+        <p>Car:parked</p>
+        
+    </div>
+    <div>
+        <h3>Total Payable  Rs</h3>
+    </div>
+         
+    </div>
+
+
+
+
+    
+    
+</body>
+</html>

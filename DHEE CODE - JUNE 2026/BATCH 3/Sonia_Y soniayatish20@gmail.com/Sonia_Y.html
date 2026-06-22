@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            font-weight: bolder;
+        }
+        input{
+            border: 1px solid black;
+            border-radius: 5px;
+            height: 30px;
+            width: 15%;
+        }
+        button{
+            background-color: green;
+            height: 30px;
+            width: 15%;
+            border-radius: 5px;
+        }
+        .select1{
+           height: 30px;
+            width: 15%; 
+            border-radius: 5px;
+        }
+        .div1{
+            border: 1px solid black;
+            width: 50%;
+            height: 100%;
+            margin-top: 30px;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .span1{
+            display: flex;
+            justify-content: space-between;
+        }
+        .select2{
+            height: 30px;
+            width: 10%; 
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .tr1{
+            display: flex;
+            gap: 140px;
+        }
+        .tr2{
+            display: flex;
+            gap: 190px;
+        }
+        
+    </style>
+</head>
+<body style="background-color: antiquewhite;">
+    <h1>Expense Tracker</h1>
+    <p>Log your spending and see where the money goes</p>
+    <hr>
+    <input type="text" placeholder="Description(e.g. Groceries)" id="desc">
+    <input type="number" placeholder="Amount" id="amt">
+    <select class="select1" id="cat">
+        <option>Category</option>
+        <option>Health</option>
+        <option>Food</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Entertainment</option>
+        <option>Transport</option>
+    </select>
+    <input type="date" id="date">
+    <button onclick="Expense">Add Expense</button>
+    <div class="div1">
+        <span class="span1">
+        <h2>Recent Expenses</h2>
+        <select class="select2">
+            <option>All</option>
+            <option>Health</option>
+            <option>Food</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Transport</option>
+        </select>
+        </span>
+        <table>
+            <tr class="tr1">
+                <th>DESCRIPTION</th>
+                <th>CATEGORY</th>
+                <th>DATE</th>
+                <th>AMOUNT</th>
+            </tr>
+            <tr class="tr2">
+                <td>Pharmacy</td>
+                <td class="td">Health</td>
+                <td>09 Jan</td>
+                <td>640</td>
+            </tr>
+            
+
+        </table>
+    </div>
+</body>
+</html>

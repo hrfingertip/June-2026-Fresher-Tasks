@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker[M N SHIVARAJ]</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container1">
+        <div class="heading">
+            <h1>Expense Tracker<span>M N SHIVARAJ</span></h1>
+            <h2>Log your spoending and see where ther money goes.</h2>
+            <hr>
+        </div>
+        <div class="input-table">
+            <form id="expense-form">
+                <div class="elements">
+                    <label>
+                        Description
+                        <input type="text" id="description" placeholder="Expense description" required>
+                    </label>
+                    <label>
+                        Amount
+                        <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" required>
+                    </label>
+                    <label>
+                        Category
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Transport">Transport</option>
+                        </select>
+                    </label>
+                    <label>
+                        Date
+                        <input type="date" id="date" required>
+                    </label>
+                    <button id="add-expense" type="button">Add Expense+</button>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+    <div class="container2">
+
+
+        <div class="table">
+
+            <form>
+                <div class="head">
+                    <h2>Recent expenses</h2>
+                    <button type="radio" placeholder="All"> All</button>
+                </div>
+                <div class="tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-body">
+                            <tr class="empty-row">
+                                <td colspan="5">No expenses yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+
+        </form>
+
+
+        <div class="tracker">
+            <div class="title">
+                <h3>Total Spent</h3>
+                <h1 id="total-spent">$0.00</h1>
+                <h4 id="transaction-count">0 transactions</h4>
+                <hr>
+                <h3>Spending By Category</h3>
+                <div class="items-list">
+                    <ol>
+                        <li>Food -> <span data-category="Food">$0.00</span></li>
+                        <li>Bills -> <span data-category="Bills">$0.00</span></li>
+                        <li>Shopping -> <span data-category="Shopping">$0.00</span></li>
+                        <li>Entertainment -> <span data-category="Entertainment">$0.00</span></li>
+                        <li>Health -> <span data-category="Health">$0.00</span></li>
+                        <li>Transport -> <span data-category="Transport">$0.00</span></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

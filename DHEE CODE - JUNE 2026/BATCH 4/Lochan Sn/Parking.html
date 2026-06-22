@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Fee Calculator</title>
+    <link rel="stylesheet" href="Parking.css">
+</head>
+<body>
+    <div class="details">
+
+        <div style="margin: 30px;">
+            <h3>
+                lochan sn
+                <br>
+                snlochan63@gmail.com
+                <br>
+                9110249503
+
+            </h3>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card1">
+            <h1>Parking Details</h1>
+            <form>
+                <label>Vehicle Type</label>
+                <div id="check">
+                    <button onclick="bike()">Two-Wheeler</button>
+                    <button onclick="car()">Four-Wheeler</button>
+                    <button onclick="suv()">SUV / Large</button>
+                </div>
+
+                <div class="entry" >
+                    <label>Entry Date and Time</label>
+                    <input type="datetime-local" id="time1">
+                </div>
+
+                <div class="exit">
+                    <label>Exit Date and Time</label>
+                    <input type="datetime-local" id="time2">
+                </div>
+
+                <button type="button" onclick="calculateFee()">Calculate Fee</button>
+            </form>
+        </div>
+
+        <div class="card2">
+            <div class="part1">
+                <p>ESTIMATE FEE</p>
+                <h1 id="amount">0rs</h1>
+                <p id="vehicleName">Car</p>
+            </div>
+
+            <div class="summary">
+                <ul>
+                    <li id="duration">Total duration: 0 hrs</li>
+                    <li id="billable">Billable hours: 0</li>
+                    <li id="firstHour">First hour: 0rs</li>
+                    <li id="extraHour">Extra hours: 0rs</li>
+                    <li id="cap">Daily cap applied: No</li>
+                </ul>
+            </div>
+
+            <div class="total">
+                <h2 id="total">Total payable </h2>
+                <p id="grace">Grace period not used</p>
+            </div>
+        </div>
+    </div>
+    <script src="Parking.js"></script>
+</body>
+</html>

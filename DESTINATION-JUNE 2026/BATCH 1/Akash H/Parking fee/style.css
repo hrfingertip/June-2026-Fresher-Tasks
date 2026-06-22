@@ -1,0 +1,83 @@
+*{
+    border: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+body {
+    background-color: #fff;
+}
+
+.mainbox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    display: flexbox;
+    position: relative;
+    
+}
+
+.box1 {
+    height: 350px;
+    width: 350px;
+    border: solid 2px;
+    border-radius: 10px;
+    font-size: smaller;
+}
+
+.box1 .selector{
+    margin-left: 8px;
+    padding: 10px 15px;
+}
+
+.box1 .selection {
+    border: solid 2px;
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.box1 .entry {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.box1 .entry input {
+    border: solid 2px;
+    padding: 4px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 94%;
+    margin-left: 3%;
+    border-radius: 10px;
+}
+
+.box1 .exit input {
+    border: solid 2px;
+    padding: 4px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 94%;
+    margin-left: 3%;
+    border-radius: 10px;
+}
+
+
+.box2 {
+    height: 350px;
+    width: 350px;
+    border: solid 2px;
+    border-radius: 10px;
+    font-size:smaller ;
+    margin-left: 10px;
+}
+
+.box2 .vehicledetails {
+    margin-top: 20px;
+    margin-left: 10px;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Fee Calculator</title>
+  <style>
+   * {
+     margin: 10px;
+     padding: 5px;
+     
+   
+    }
+    .one{
+      box-shadow: 0px 0px 10px black
+      
+    }
+    .two{
+      box-shadow: 0px 0px 10px black;
+    }
+    .three{
+      box-shadow: 0px 0px 10px lightgray;
+    }
+    #one{
+      box-shadow: 0px 0px 10px lightgray;
+    }
+    button{
+      background-color: blue;
+      color: white;
+      text-align: center;
+      border-radius: 2px;
+    }
+    #b2{
+      padding: 10px;
+      width: 100px;
+    }
+    
+  </style>
+</head>
+<body>
+  <h1>Parking Fee Calculator</h1>
+  <p>Work out the charge from entry & exit time and the vehicle type</p>
+  <hr>
+  <div style="display: flex;" padding="10px"  >
+    <div class="one">
+     
+        <p><b>Parking Details</b></p>
+        <label>Vehicle Type:</label>
+       <br>
+       <div style="display: flex;" id="one">
+         <button id="b1">Two-Wheeler</button>
+         <button id="b2">Car</button>
+         <button id="b3">SUV/Large</button>
+       </div>
+       <br><br>
+       <label >Entry Date & Time:</label>
+       <br>
+       <input type="datetime" placeholder="dd/mm/yy">
+       <br><br>
+       <label >Exit Date & Time:</label>
+       <br>
+       <input type="datetime"  placeholder="dd/mm/yy">
+       <br><br>
+       <div class="three"   >
+        <small>CAR-RATE CARD</small>
+        <br>
+        <small> First hour   :                            50rs</small>
+        <br>
+        <small>Each extra hour (part rounds up)  :       30rs</small>
+        <br>
+         <small>Grace 15 min . Daily max 400rs</small> 
+       </div>
+    </div>
+
+
+    <div class="two">
+    <label >ESTIMATED FEE</label>
+    <br>
+    <input type="number" placeholder="140rs"  height="60px" width="50px">
+    <br>
+    <p>Car . 3h 15m parked </p>
+    <hr>
+    <h6>Fee Breakdown</h6>
+    <p>
+      Total duration      :      3h 15m
+      <br>
+      Biliable hours (rounded up) :   4hrs
+      <br>
+      First hour           :      4hrs
+      <br>
+      Extra 3hrs * 30rs    :       90rs
+      <br>
+      Daily cap (400rs)       :     Not applied
+      <br>
+       </p>
+      <hr>
+      <h5>Total Payable      :     140rs</h5>
+      <small>Grace period not used(stay exceeds 15 min).</small>
+   
+    </div>
+  </div>
+</body>
+</html>

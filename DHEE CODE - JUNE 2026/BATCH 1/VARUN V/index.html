@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<!-- NAME : VARUN V   
+EMAIL: varunksharma.dev@gmail.com
+9570550800 -->
+
+<body>
+    <div class="container">
+        <div class="inputbar">
+            
+            <input id="des" type="text" placeholder="Description(e.g. Groceries)">
+            <input type="number" name="" id="no" placeholder="Amount">
+            <select id="cate">
+                <option value="Category">Category</option>
+                <option value="Health">Health</option>
+                <option value="Food">Food</option>
+                <option value="Shoping">Shoping</option>
+                <option value="Transport">Transport</option>
+            </select>
+            <input type="date" name="" id="date">
+            <Button onclick="dataa()">+ Add Expense</Button>
+
+        </div>
+        <div class="content">
+            <h1>Recent Expenses</h1>
+         <table id="data">
+            <tr>
+                <th>DESCRIPTION</th>
+                <th>CATEGORY</th>
+                <th>DATE</th>
+                <th>AMOUNT</th>
+            </tr>
+            <tr id="dataa">
+                <td>Pharmacy</td>
+                <td>Health</td>
+                <td>30 Jun</td>
+                <td>500</td>
+            </tr>
+              <tr id="dataa">
+                <td>Electricity bill</td>
+                <td>Bill</td>
+                <td>25 Jun</td>
+                <td>400</td>
+            </tr>
+              <tr id="dataa">
+                <td>Movie</td>
+                <td>Entertainment</td>
+                <td>04 Jun</td>
+                <td>200</td>
+            </tr>
+              <tr id="dataa">
+                <td>Pharmacy</td>
+                <td>Health</td>
+                <td>08 Jun</td>
+                <td>900</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<script src="script.js"></script>
+    
+</body>
+</html>

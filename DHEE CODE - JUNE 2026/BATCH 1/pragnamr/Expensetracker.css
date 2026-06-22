@@ -1,0 +1,117 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+body{
+    /* background-color: rgb(245, 226, 204);  */
+    background-color: black;
+    color: orange;
+}
+.container{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    .dets{
+        color: black;
+        background-color: orange;
+        width: fit-content;
+        border-radius: 5px;
+        padding: 5px;
+    }
+    .head{
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid black;
+        padding-bottom: 5px;
+        font-family:'Times New Roman', Times, serif;
+    }
+    .panel{
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        input{
+            padding: 5px;
+        }
+        button{
+            background-color: white;
+            padding: 5px;
+            border: 1px solid black;
+            border-radius: 5px;
+            display: hide;
+        }
+        #expbut{
+            background-color: orange;
+            color: black;
+        }
+    }
+    .body{
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        .exp{
+            color: black;
+            background-color: orange;
+            background-color: white;
+            border: 1px solid black;
+            padding: 10px;
+            border-radius: 5px;
+            .all{
+            display: flex;
+            gap: 65%;
+            margin: 10px;
+            }
+            table{
+                border-collapse: collapse;
+                margin: 10px;
+                tr{
+                    margin: 10px;
+                }
+                th{
+                    width: 100px;
+                    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                    font-weight: lighter;
+                    border-bottom: 1px solid rgb(9, 9, 9);
+                    padding: 5px;
+                    margin: 10px;
+                    font-size: small;
+                }
+                td{
+                    width: fit-content;
+                    border-bottom: 1px solid rgb(117, 116, 116);
+                    text-align: center;
+                    padding:5px 0;
+                    margin: 10px;
+                    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                    font-weight: lighter;
+                    font-size: small;
+                }
+                .cattab{
+                    margin: 10px;
+                    background-color: rgb(158, 157, 157);
+                    border-radius: 10px;
+                }
+            }
+        }
+        .spent{
+            border: 1px solid black;
+            padding: 10px;
+            width: 200px;
+            border-radius: 5px;
+            display: flex;
+                color: black;
+            gap: 5px;
+            background-color: orange;
+            flex-direction: column;
+            p{
+                border-bottom: 1px solid black;
+            }
+            .bills{
+                display: flex;
+                justify-content: space-between;
+                border-bottom: 2px solid black;
+                padding: 5px;
+            }
+        }
+    }
+}

@@ -1,0 +1,127 @@
+<!-- 
+ Details
+ Sasidhar Reddy
+sasidhar2422@gmail.com
+9032929821 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="es.css">
+</head>
+
+<body>
+    <div class="cont">
+        <div class="heading">
+            <h1>Expense Tracker</h1>
+            <p>Log your Spending and see where the money goes</p>
+            <hr>
+        </div>
+        <div class="nav">
+            <form action="">
+                <input id="desc" type="text" placeholder="Description(eg.Groceries)">
+                <input id ="amount" type="number" placeholder="$Amount" required >
+                
+                <label for="category">Category:</label>
+                <select name="category" id="cat1">
+                    <option value="food">Food</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Transport">Transport</option>
+
+                </select>
+                <input type="date">
+                <button id="add">+Add Expense</button>
+            </form>
+        </div>
+
+        <div class="main">
+            <div class="category">
+                <div class="first">
+                    <h3>Recent Expense</h3>
+                     <select name="cat" id="">
+                         <option value="All">All</option>
+
+                        <option value="Recent">Recent</option>
+                        <option value="1 week ago">1 week Ago</option>
+                        <option value="1 mnth Ago">1 Month Ago</option>
+                        <option value="1 Year Ago">1 Year Ago</option>
+                    </select>
+                </div>
+                <table >
+                    <tr>
+                        <th>DESCRIPTION</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <TH>AMOUNT</TH>
+                    </tr>
+                    <tr>
+                        <td>Outing</td>
+                        <td>Transport</td>
+                        <td>10 Oct</td>
+                        <td>$840</td>
+                    </tr>
+                    <tr>
+                        <td>Movie</td>
+                        <td>Entertainment</td>
+                        <td>09 Jun</td>
+                        <td>$640</td>
+                    </tr>
+                    <tr>
+                        <td>Pharmacy</td>
+                        <td>Health</td>
+                        <td>09 Jun</td>
+                        <td>$640</td>
+                    </tr>
+                    <tr>
+                        <td>Groceries</td>
+                        <td>Shopping</td>
+                        <td>10 Jul</td>
+                        <td>$900</td>
+                    </tr>
+                    <tr>
+                        <td>Gokarting</td>
+                        <td>Entertaiment</td>
+                        <td>29 Oct</td>
+                        <td>$1200</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="expense">
+                <div class="first">
+                    <h2>TOTAL SPENT</h2>
+                    <p id="cash">$8,340</p>
+                    <p>7 transactions . June 2026</p>
+                </div>
+                <hr>
+                <h4>Spending by Category</h4>
+               
+                <form action="">
+                    <ul type="square">
+                        <li><input type="text" Value="Food : $3400" readonly></li>
+                        <li><input type="text" Value="Bills : $5200" readonly></li>
+                        <li><input type="text" Value="Shopping : $1200" readonly></li>
+                        <li><input type="text" Value="Entertainment : $800" readonly></li>
+                        <li><input type="text" Value="Health : $300" readonly></li>
+                        <li><input type="text" Value="Transport : $400" readonly></li>
+                    </ul>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <Script src="es.js"></Script>
+</body>
+
+</html>

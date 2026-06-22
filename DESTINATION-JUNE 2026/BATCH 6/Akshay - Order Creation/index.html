@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./style.js"></script>
+</head>
+<body>
+    <div class="container">
+        <p>Akshay Naik</p>
+        <p>contact: 7022325316</p>
+        <p>email: akshaynaik4004@gmail.com</p>
+        <h1>Create Order</h1>
+        <p>select a category set quantity and review the order total</p>
+        <div class="box">
+            <p>product category</p>
+            <select name="" id="">
+                <option value="Beveragee">Beveragee</option>
+                <option value="snacks">snacks</option>
+                <option value="dairy">dairy</option>
+                <option value="bakery">bakery</option>
+            </select>
+            <p>Order Date : 09 jun 2026</p>
+        </div>
+        <div class="right">
+            <table>
+            <thead>
+                <tr >
+                    <th class="he">product</th>
+                    <th class="he">unit price</th>
+                    <th class="he">Qty</th>
+                    <th class="he">Line Total</th>
+                    
+                </tr>
+                
+                
+            </thead>
+            
+            
+        </table>
+        <div class="box2">
+             <div class="bo">
+                <p>cofee beans</p>
+                <p>450</p>
+                
+                    <button onclick="positive()">+</button>
+                    <p id="Qty">0</p>
+                    <button onclick="negative()">-</button>
+                    <p id="linetotal">0</p>
+                
+            </div>
+        </div>
+
+        <div class="right">
+            <h2>Order summary</h2>
+            <label for="">items selected</label>
+            <p id="items"></p>
+            <br>
+            <label for="">Subtotal</label>
+            <p id="subtotal"></p>
+            <br>
+            <label for="">GST(5%)</label>
+            <p id="gst"></p>
+            <br>
+            <hr>
+            <label for="">Grand Total</label>
+            <p id="total"></p>
+            <br>
+        </div>
+        </div>
+       
+
+    </div>
+</body>
+</html>

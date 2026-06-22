@@ -1,0 +1,16 @@
+.form{
+    border:20px;
+}
+.PC{
+    font-color:black;
+}
+#tbl{
+    border-radius:20px;
+}
+#form-top{
+    justify-content: space-between;
+}
+.order{
+    justify-content: center;
+    color:red;
+}

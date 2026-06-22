@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+body{
+    background-color: rgb(202, 223, 228);
+}
+.heading{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.heading h1{
+    padding-top: 10px;
+    padding-bottom: 5px;
+}
+.heading p{
+    padding-bottom: 10px;
+}
+.layout{
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    justify-content: center;
+    
+}
+.whole{
+    display: flex;
+    padding: 20px;
+    gap: 50px;
+    justify-content: center;
+}
+
+.Total-Spent{
+    border-radius: 20px;
+    border: 50px;
+    border-color: black;
+    margin: 20px;
+    box-shadow: 0 4px 20px ;
+    width: 300px;
+    text-align: center;
+}
+#food{
+    display: flex;
+    gap: 200px;
+}
+.Total-Spent h3{
+    padding-left: 5px;
+    margin-left: 3px;
+}
+#Bills{
+    display: flex;
+    gap:200px;
+
+}
+#Shopping{
+    display: flex;
+    gap: 160px;
+}
+#Entertainment{
+    display: flex;
+    gap: 130px;
+
+}
+#Health{
+    display: flex;
+    gap: 190px;
+}
+#Transport{
+    display: flex;
+    gap: 160px;    
+
+}
+button:hover{
+    
+   
+}
+
+   
+

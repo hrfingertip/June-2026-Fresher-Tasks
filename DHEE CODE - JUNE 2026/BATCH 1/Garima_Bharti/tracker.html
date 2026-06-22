@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="tracker.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav">
+        <h3>Expense Tracker</h3>
+        <h6>Log your spending and see where the money goes</h6>
+      </div>
+      <div class="navbar">
+        <input type="text" id="one" placeholder="Description (e.g.Groceries)" />
+        <input type="number" id="two" placeholder="Amount" />
+        <input type="text" id="three" placeholder="Category" />
+        <input type="date" id="four" />
+        <button onclick="addExpense()" id="bb">+Add Expense</button> <br />
+      </div>
+      <br />
+      <div class="mainContent">
+        <div class="text1">
+          <table border="1">
+            <tbody>
+              <button>Recent Expenses</button>
+              <input type="text" id="all" placeholder="All" />
+              <tr>
+                <th>Description</th>
+                <th>category</th>
+                <th>date</th>
+                <th>amount</th>
+              </tr>
+              <tr><td></td></tr>
+              <tr>
+                <td>Grocery
+                </td>
+                <td>home</td>
+                <td>4-11-2026</td>
+                <td> 750 /-</td>
+                
+              </tr>
+              <tr><td></td></tr>
+               <tr>
+                <td>Bill
+                </td>
+                <td>Payment</td>
+                <td>2-06-2026</td>
+                <td>2500 /-</td>
+              </tr>
+              <tr><td></td></tr>
+               <tr>
+                <td>
+                Lunch
+                </td>
+                <td>Food</td>
+                <td>3-05-2026</td>
+                <td> 250 /-</td>
+                
+              </tr>
+              <tr><td></td></tr>
+               <tr>
+                <td>Grocery
+                </td>
+                <td>Expense</td>
+                <td>3-04-2026</td>
+                <td> 550 /-</td>
+              </tr>
+              <tr><td></td></tr>
+              <tr>
+                <td>Movie</td>
+                <td>Outing</td>
+                <td>9-02-2026</td>
+                <td>2100 /-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text2">
+        <h3>Total spent</h3>
+        <h2>8,340</h2>
+        <!-- <h6> -->
+          7 transactions . June 2026
+          <h6>Spending by catgory</h6>
+          Food: <br /><input type="range" id="food1" /> <br />
+          Bills: <br />
+          <input type="range" id="bills" /><br />
+          shopping:<br /><input type="range" id="shop" /> <br />
+          Entertainment: <br />
+          <input type="range" id="enter" /> <br />
+          Health: <br />
+          <input type="range" id="Health" /> <br />
+          Transport: <br />
+          <input type="range" id="transport" />
+        </h6>
+      </div>
+    </div>
+    <script src="tracker.js"></script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+Name:Krishnaveni
+email:krishnavenisanjeevi@gmail.com
+phone:8248656717
+---------------------------------------------
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .add_expance {
+        display: flex;
+        justify-content: space-evenly;
+      }
+      .add_expance input {
+        padding: 10px;
+        border-radius: 3px;
+        width: 250px;
+      }
+
+      button {
+        background-color: blue;
+        color: white;
+        border-radius: 15px;
+        padding: 10px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+      }
+      .main {
+        display: flex;
+      }
+      .left-cont {
+        width: 60%;
+        border: 2px solid;
+        height: 400px;
+        margin: 20px;
+        border-radius: 5%;
+        padding: 20px;
+      }
+      .right-cont {
+        width: 40%;
+        border: 2px solid;
+        height: 400px;
+        margin: 20px;
+        border-radius: 5%;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Expance Tracker</h2>
+    <p>Log your spending and see where the money here</p>
+    <hr />
+    <div class="add_expance">
+      <input
+        type="text"
+        placeholder="Description"
+        name="description"
+        id="description"
+      />
+      <input type="number" name="amount" id="amount" placeholder="Amount" />
+      <select name="category" id="category">
+        <option value="">Category</option>
+        <option value="Food">Food</option>
+        <option value="Health">Health</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Bills">BIlls</option>
+        <option value="Entertainment">Entertainment</option>
+      </select>
+      <input type="date" name="date" id="date" placeholder="Select Date" />
+      <button onclick="addExpance()">+ Add Expance</button>
+    </div>
+    <div class="main">
+      <div class="left-cont">
+        <div class="heading">
+          <h3>Recent Expances</h3>
+          <select name="category" id="selected_category">
+            <option value="All">All</option>
+            <option value="Food">Food</option>
+            <option value="Health">Health</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">BIlls</option>
+            <option value="Entertainment">Entertainment</option>
+          </select>
+        </div>
+        <div id="show_expances"></div>
+      </div>
+      <div class="right-cont">
+        <h3>Total Spent</h3>
+        <h3>$ 7999</h3>
+        <hr />
+        <p>Spending by category</p>
+        <div></div>
+      </div>
+    </div>
+  </body>
+  <script>
+    function addExpance() {
+      let des = document.getElementById("description").value;
+      let amount = document.getElementById("amount").value;
+      let category = document.getElementById("selected_category").value;
+      let expDate = document.getElementById("date").value;
+
+      let showExpance = document.getElementById("show_expances");
+      let table = document.createElement("table");
+      let tablerow = document.createElement("tr");
+      let tabledata = document.createElement("td");
+
+      tabledata[0].textContent = des;
+      console.log(tabledata);
+      tablerow.appendChild(tabledata[0]);
+
+      tabledata[1].textContent = amount;
+      console.log(tabledata[1]);
+      tablerow.appendChild(tabledata[1]);
+
+      tabledata[2].textContent = category;
+      console.log(tabledata[2]);
+      tablerow.appendChild(tabledata[2]);
+
+      tabledata[3].textContent = expDate;
+      console.log(tabledata[3]);
+      tablerow.appendChild(tabledata[3]);
+
+      table.appendChild(tablerow);
+      showExpance.append(table);
+    }
+  </script>
+</html>

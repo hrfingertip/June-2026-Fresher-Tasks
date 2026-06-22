@@ -1,0 +1,160 @@
+k.obaiah email:obaiahkade12gmail.com
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:beige;
+           
+        }
+      .button-row{
+        display: flex;
+        gap: 80px;
+        margin: 10px 0;
+        border-radius: 10px;
+      }
+      .btn{
+        background-color: lightblue;
+        color: black;
+        min-width: 100px;
+        height: 30px;
+        border: 1px solid black;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+     .vehicle-type{
+        display: flex;
+        gap: 20px;
+        border: 2px solid black;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      .ratecard{
+        background-color: lightblue;
+        width: auto;
+        height: auto;
+        padding: 20px;
+        border:2px solid black;
+        border-radius: 10px;
+        gap:"20px";
+        margin-top:20px;
+    
+      }
+      .heading{
+        height: auto;
+        width: 500px;
+        border: 5px solid black;
+        border-radius: 10px;
+        margin-left: 20px;
+        padding: 20px;
+      }
+      .container{
+       margin-left: 1px;
+      }
+      .summary{
+        background-color: lightblue;
+        width: 400px;
+        height: auto;
+        border:5px solid black;
+        border-radius: 10px;
+        margin-left: 20px;
+        padding: 20px;
+      }
+    .main{
+    display: flex;  
+    margin-left: 30px;
+     gap: 30px;
+     margin-top: 30px;
+     margin-right:3px;
+     margin-left:-9px
+     }
+    
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="heading1" >
+    <h1>Parking Fee Calculator</h1>
+    <p>Work out of the charge entry & exit time and the vehicle type</p>
+    <hr>
+    </div>
+    <div class="main">
+    <div class="container">
+    <div class="heading">
+        <h2>Parking Details</h2>
+        <p>Vehicle Type</p>
+        <div class="vehicle-type">
+         <div class="button-row">
+        <input type="button" class="btn" onclick="selectVehicleType(this)" value="Two Wheeler" />
+        <input type="button" class="btn" onclick="selectVehicleType(this)" value="Car" />
+        <input type="button" class="btn" onclick="selectVehicleType(this)" value="SUV / Large" />
+        </div>
+        </div>
+
+        <p>Entry Date & time</p>
+        <div class="entry-time">
+        <input type="datetime-local" id="entryTime" name="entryTime">
+        </div>
+        <p>Exit Date & Time</p>
+        <input type="datetime-local" id="exitTime" name="exitTime">
+        <div class="ratecard">
+            <h3>CAR-RATE CARD</h3>
+            <label>First hour:<b> $0.00</b></label><br>
+            <label>Each extra hour(part rounds up):<b>$0.00</b> </label><br>
+            <p>Grace 15 min Daily max 400</p>
+            
+        </div>
+        </div>
+        
+    </div>
+    <div class="summary">
+    <h4>ESIMATE FEE</h4>
+    <h1>$ 0.00</h1>
+   
+    <p>car . 0h 00m parked</p>
+    <hr>
+    <h3>Fee Breakdown</h3>
+    <label>Total duration:0h 00m</label><br><br>
+    <label>Biliable hours(rounded up):0 hrs</label><br><br>
+    <label>First hour:$0.00</label><br><br>
+    <label>Extra 0 * $30:$0.00</label><br><br>
+    <hr>
+    <h1>Total Payable: $0.00</h1>
+    <p>Grace period not used (stayexceeds 15 min).</p>
+    
+    </div>
+    </div>
+
+    </div>
+    <script>
+        function calculateParkingFee() {
+            const entryTime = new Date(document.getElementById('entryTime').value);
+            const exitTime = new Date(document.getElementById('exitTime').value);
+            const vehicleType = document.querySelector('.vehicle-type .btn.active').value;
+
+            if (isNaN(entryTime) || isNaN(exitTime) || !vehicleType) {
+                alert('Please enter valid entry and exit times and select a vehicle type.');
+                return;
+            }
+
+            const durationInMs = exitTime - entryTime;
+            const durationInHours = Math.ceil(durationInMs / (1000 * 60 * 60));
+
+            let fee = 0;
+            if (vehicleType === 'Two Wheeler') {
+                fee = durationInHours * 10; 
+            } else if (vehicleType === 'Car') {
+                fee = durationInHours * 20;
+            } else if (vehicleType === 'SUV / Large') {
+                fee = durationInHours * 30; 
+            }
+
+            document.querySelector('.summary h1').textContent = `$ ${fee.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

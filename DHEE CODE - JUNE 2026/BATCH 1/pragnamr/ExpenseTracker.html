@@ -1,0 +1,141 @@
+<!-- name:Pragna M R -->
+<!-- email:pragnamr.pmr@gmail.com -->
+<!-- 9741394183 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker</title>
+    <link rel="stylesheet" href="Expensetracker.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dets">
+            <h1>Pragna M R</h1>
+        <p>email:pragnamr.pmr@gmail.com</p>
+        <p>Phone num: 9741394183</p>
+        </div>
+        <div class="head">
+            <h1>Expense Tracker</h1>
+            <p>Log your spending and see where the money goes</p>
+        </div>
+        <div class="panel">
+            <input type="text" name="description" id="desc" placeholder="description (e.g. Groceries)">
+            <input type="number" name="amount" id="amount" placeholder="amount">
+            <button>
+                <details>
+                <summary>Category</summary>
+                <li>Health</li>
+                <li>Food</li>
+                <li>shopping</li>
+                <li>Bills</li>
+                <li>Entertainment</li>
+                <li>Transport</li>
+                </details>
+            </button>
+            <input type="date" name="date" id="">
+            <button id="expbut">+ Add Expenses</button>
+        </div>
+        <div class="body">
+            <div class="exp">
+                <div class="all">
+                    <h3>Recent Expenses</h3>
+                    <details>
+                        <summary>All</summary>
+                    </details>
+                </div>
+                <table>
+                    <tr>
+                        <th>DESCRIPTION</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <th>AMOUNT</th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td><h5>Pharmacy</h5></td>
+                        <td class="cattab">Health</td>
+                        <td>09 Jun</td>
+                        <td>650</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Lunch with team</td>
+                        <td class="cattab">Food</td>
+                        <td>08 Jun</td>
+                        <td>950</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Electricity bill</td>
+                        <td class="cattab">Bills</td>
+                        <td>06 Jun</td>
+                        <td>950</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Movie tickets</td>
+                        <td class="cattab">Entertainment</td>
+                        <td>05 Jun</td>
+                        <td>800</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>T-shirt</td>
+                        <td class="cattab">shopping</td>
+                        <td>07 Jun</td>
+                        <td>1200</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Metrocard Charge</td>
+                        <td class="cattab">Transport</td>
+                        <td>03 Jun</td>
+                        <td>500</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Groceries</td>
+                        <td class="cattab">Food</td>
+                        <td>02 Jun</td>
+                        <td>2450</td>
+                        <td>X</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="spent">
+                <h4 id="s">TOTAL SPENT</h4>
+                <h1>8,340</h1>
+                <p>7 tarnsactions .June 2026</p>
+                <h5>Spending by category</h5>
+                <div class="bills">
+                    <h5>Food</h5>
+                    <h5>3,400</h5>
+                </div>
+                <div class="bills">
+                    <h5>Bills</h5>
+                    <h5>1,800</h5>
+                </div>
+                <div class="bills">
+                    <h5>Shopping</h5>
+                    <h5>3,400</h5>
+                </div>
+                <div class="bills">
+                    <h5>Entertainment</h5>
+                    <h5>1,200</h5>
+                </div>
+                <div class="bills">
+                    <h5>Health</h5>
+                    <h5>640</h5>
+                </div>
+                <div class="bills">
+                    <h5>Transport</h5>
+                    <h5>500</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="ExpenseTracker.js"></script>
+</body>
+</html>

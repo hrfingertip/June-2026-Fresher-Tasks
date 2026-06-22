@@ -1,0 +1,123 @@
+<!-- Name: HARSHINI J
+EMAIL: harshinijeyashankar@gmail.com -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            height: 300px;
+            width: 250px;
+            box-shadow: 0px 0px 10px black;
+            border-radius: 10px;
+        }
+        button:hover{
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <center>
+        <h2>Parking Details</h2>
+        <p>Entry Date & Time</p>
+        <div class="box2">
+            <input id="dt" type="datetime-local" name="date" placeholder="enter entry date and time">
+        </div>
+        <p>Exit Date and Time</p>
+        <div class="box2">
+            <input id="dt1" type="datetime-local" name="date1" placeholder="enter exit date and time">
+        </div>
+        <p>Vehicle Type</p>
+        <div class="select">
+            <button onclick="twoWheel()">Two-wheeler</button>
+            <button onclick="car()">Car</button>
+            <button onclick="suv()">SUV/Large</button>
+        </div>
+
+        </center>
+    </div>
+
+    <script>
+        document.g
+
+        function twoWheel(){
+            let first=20;
+            let entry=document.getElementById('dt')
+            let exit=document.getElementById('dt1')
+            console.log(entry)
+            console.log(exit)
+            if(entry>exit){
+                alert("Invalid Input")
+            }
+            else{
+                if(entry<="00:15" ){
+                    alert("Grace Fee")
+                }
+                else if(entry=="01:00:00"){
+                    alert("Amount to be paid "+fee)
+                }
+                else{
+                    let time=exit-entry;
+                    let addhour=15
+                    alert("Amount to be paid "+(first+(time-1)*addhour));
+                }
+            }
+        }
+
+        function car(){
+            let first=50;
+            let entry=document.getElementById('dt')
+            let exit=document.getElementById('dt1')
+            if(entry>exit){
+                alert("Invalid Input")
+            }
+            else{
+                if(entry<=15 ){
+                    alert("Grace Fee")
+                }else if(entry=="01:00:00"){
+                    alert("Amount to be paid "+fee)
+                }
+                else{
+                    let time=exit-entry;
+                    let addhour=30
+                    alert("Amount to be paid "+(first+(time-1)*addhour));
+                }
+            }
+        }
+
+
+        function suv(){
+            let first=70;
+            let entry=document.getElementById('dt')
+            let exit=document.getElementById('dt1')
+            if(entry>exit){
+                alert("Invalid Input")
+            }
+            
+            else{
+                if(entry<=15 ){
+                    alert("Grace Fee")
+                }else if(entry=="01:00:00"){
+                    alert("Amount to be paid "+fee)
+                }
+                else{
+                    let time=exit-entry;
+                    let addhour=40;
+                    alert("Amount to be paid "+(first+(time-1)*addhour));
+                }
+            }
+
+        }
+    </script>
+
+
+
+</body>
+</html>

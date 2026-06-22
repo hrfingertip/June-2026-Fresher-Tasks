@@ -1,0 +1,63 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <link rel = "stylesheet" href = './index.css'>
+    </head>
+    <body>
+        <div class = "main"> 
+            <h1>G Bharath Simha Reddy</h1>
+            <h1>9133606284</h1>
+            <h1>bharathgangireddy15@gmail.com</h1>
+        
+        </div>            
+            <h1>Parking Details</h1>
+        <h1>Parking Fee Calculator</h1>
+        <p>Work out the charge form entry & exit time and the vehicle type</p>
+    
+        
+        <div id = 'root' class="rootCard">
+            
+            <p>Vehicle Type</p>
+
+            <div class = "buttonCard" id = "buttonCard"> 
+                    <button class = "button" >Two-Wheeler</button>
+                    <button class = "button" id = 'carButton'>Car</button>
+                    <button class = "button">Suv/Large</button>
+            </div>
+            <div id = "entryCard">
+                    <label id = "entry" value = >Entry Date & Time</label> <br />
+                    <input id = "entry" type = 'text' class = "entry" placeholder ="09 Jun 2026, 02:30 PM">
+            </div>
+
+            <div id = "exitCard">
+                    <label id = "exit" >Exit Date & Time</label> <br/>
+                    <input id = "exit" type = 'text' class = "exit" placeholder ="09 Jun 2026, 05:30 PM">
+            </div>
+
+            <div id = "rateCard" class = "carRateCard">
+                <h1>CAR - RATE CARD</h1>
+                <p> First hour : <span>$50</span></p>
+                <p> Each Extra hour - parts rounds up : <span>$30</span></p>
+                <span>Grace 15 min . Daily max $400 </span>
+            </div>
+        </div>
+
+        <div class = 'EstimatedCard' id = "EstimatedCard">
+           <p>Estimated Price</p>
+           <h1>$140</h1> 
+           <span> Car . 3h 15m parked</span>
+           <h1 class = "underLine">
+
+           </h1>
+            <h1>Fee Brakedown</h1>
+            <p>Total duration <span class = "span">3h 15min</span></p>
+              <p>Billable hours<span class = "span"> 4hrs </span></p>
+                <p>First hour <span>$50</span></p>
+                  <p>Extra 3 hrs * 30 <span> $90 </span></p>
+                    <p>Daily cap ($400) <span>not applied</span></p>
+            <h1>Total Payable <span>$140</span></h1>
+            <p>Grace period not used(stay exceeds 15 min)</p>
+        </div>
+    </body>
+    <script src= "./index.js"></script>
+</html>

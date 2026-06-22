@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing page</title>
+  </head>
+  <style>
+    * {
+      font-family: "Times New Roman", Times, serif;
+    }
+    .header {
+      background-color: rgb(218, 218, 207);
+    }
+    .nav {
+      text-align: center;
+      margin-bottom: 3%;
+    }
+    input {
+      border-radius: 6% grey;
+      align-items: center;
+    }
+    button {
+      color: black;
+      background-color: pink;
+    }
+    .container {
+      width: 70%;
+      height: 300px;
+      border: 3px solid rgb(126, 123, 123);
+      border-radius: 3%;
+      margin-top: 10px auto;
+    }
+    .small {
+      width: 40%;
+      height: 300px;
+      border: 3px solid rgb(126, 123, 123);
+      border-radius: 3%;
+      margin-top: 10px auto;
+      margin-left: 30px;
+    }
+    .big {
+      display: flex;
+    }
+    table {
+      align-items: center;
+      word-spacing: 10%;
+    }
+  </style>
+  <body>
+    <center>
+      <h2>Pavithra H</h2>
+      <p>hpavithramca25@gmail.com</p>
+      <p>6363308098</p>
+    </center>
+    <div class="header">
+      <h1>Expense Tracker</h1>
+      <p>Log Your Spending and see where the money goes</p>
+    </div>
+    <hr />
+    <div class="nav">
+      <input
+        type="text"
+        name="description"
+        placeholder="Description(e.g Groceries)"
+      />
+      <input type="text" name="amount" placeholder="Amount" />
+      <select>
+        <option value="category">Category</option>
+        <option>Health</option>
+        <option>Food</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Enterainment</option>
+        <option>Transport</option>
+      </select>
+      <input type="date" value="date" />
+      <button>+Add Expense</button>
+    </div>
+    <div class="big">
+      <div class="container">
+        <p><b>Recent Expenses</b></p>
+        <select>
+          <option value="All">All</option>
+        </select>
+        <center>
+          <table border="1px">
+            <tr>
+              <th>Description</th>
+              <th>category</th>
+              <th>Date</th>
+              <th>Amount</th>
+            </tr>
+
+            <tr>
+              <td>Phrmacy</td>
+              <td>Health</td>
+              <td>09 Jun</td>
+              <td>$ 640</td>
+            </tr>
+            <tr>
+              <td>Lunch with team</td>
+              <td>Food</td>
+              <td>08 Jun</td>
+              <td>950</td>
+            </tr>
+            <tr>
+              <td>T-shirt</td>
+              <td>Shopping</td>
+              <td>07 Jun</td>
+              <td>1200</td>
+            </tr>
+            <tr>
+              <td>Electricity bill</td>
+              <td>Bill</td>
+              <td>06 Jun</td>
+              <td>1850</td>
+            </tr>
+            <tr>
+              <td>Movie tickets</td>
+              <td>Entertainment</td>
+              <td>08 Jun</td>
+              <td>950</td>
+            </tr>
+            <tr>
+              <td>Metro card reacherge</td>
+              <td>Transport</td>
+              <td>08 Jun</td>
+              <td>950</td>
+            </tr>
+            <tr>
+              <td>Groceries</td>
+              <td>Food</td>
+              <td>08 Jun</td>
+              <td>2450</td>
+            </tr>
+          </table>
+        </center>
+      </div>
+      <div class="small">
+        <h5>Total Spent</h5>
+        <h3>$ 8,340</h3>
+        <p>7 Transaction . June 2026</p>
+        <hr />
+        <p><b>Spending by Category</b></p>
+        <ul>
+          <li>Food</li>
+          <li>Bills</li>
+          <li>Shopping</li>
+          <li>Entertainment</li>
+          <li>Health</li>
+          <li>Transport</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

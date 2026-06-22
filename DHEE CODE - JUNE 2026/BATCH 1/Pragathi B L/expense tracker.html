@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        
+        #one{
+justify-content: space-evenly;
+display: flex;
+        }
+   
+    .card{
+        width: 250px;
+        height:450px;
+        border: 0px 0px 10px black;
+        box-shadow: 0px 5px 10px gray;
+        
+        justify-content: center;
+        padding-left: 15px;
+        padding-top: 5px;
+    }
+    .container{
+        width:500px;
+        height:300px;
+        border: 0px 0px 20px black;
+        box-shadow: 0px 5px 10px gray;
+        padding-left: 120px;
+        padding-bottom: 80px;
+    }
+    .three{
+        display: flex;
+        justify-content: space-evenly;
+    }
+    #two{
+        background-color: rgb(101, 244, 101);
+        color:black;
+        border-radius: 30px;
+    }
+    
+    </style>
+</head>
+<body>
+
+    <h1>Name: Pragathi B L</h1>
+    <h2>Email: pragathibl07pragathi@gmail.com</h2>
+    <h2>Phone no: 9035794302</h2>
+    <hr>
+    <header class="four">
+        <h1>Expense Tracker</h1>
+    </header>
+  
+    <p>log your spending and see where the money goes</p>
+    <hr>
+    <form id="one">
+        <input type="text" name="items" placeholder="description">
+        <br>
+        <br>
+        <input type="number" name="Amount" placeholder="Amount">
+
+        <br>
+        <select >
+            <option>Category</option>
+            <option> Health</option>
+            <option>Food</option>
+            <option>Shopping</option>
+            <option>bills</option>
+            <option>entertainment</option>
+            <option>transport</option>
+            <option>Food</option>
+        </select>
+        <input type="date" name="name">
+<button id="two">+Add Expense</button>
+    </form>
+<br>
+<br>
+<div class="three">
+<div class="container">
+    <table border="5">
+        <h2>Recent Expenses</h2>
+        
+        <tr>
+            <th>Description</th>
+            <br>
+            <br>
+            <th>Category</th>
+            <br>
+            
+            <th>date</th>
+            
+            <th>Amount</th>
+        </tr>
+        <tr>
+            <td>Pharmacy</td>
+            <td>Health</td>
+            <td>09 Jun</td>
+            <td>640</td>
+        </tr>
+        <tr>
+            <td>Lunch with team</td>
+            <td>Food</td>
+            <td>07 Jun</td>
+            <td>950</td>
+        </tr>
+        <tr>
+            <td>T-shirt</td>
+            <td>Shopping</td>
+            <td>08 Jun</td>
+            <td>1200</td>
+        </tr>
+        <tr>
+            <td>Electricity - Bill</td>
+            <td>Bills</td>
+            <td>06 Jun</td>
+            <td>1800</td>
+        </tr>
+        <tr>
+            <td>Movie tickets</td>
+            <td>entertainment</td>
+            <td>05 Jun</td>
+            <td>800</td>
+        </tr>
+        <tr>
+            <td>Metro card recharge</td>
+            <td>Transport</td>
+            <td>03 Jun</td>
+            <td>500</td>
+        </tr>
+    </table>
+</div>
+<br>
+<br>
+    <div class="card">
+        <h1>Total Spent</h1>
+        <h2>8,340</h2>
+        <p>7 transactions . June 2026</p>
+        <hr>
+
+        <h3>Spending by Category</h3>
+        <label>Food</label>
+        <input type="range" name="Food">
+        <label>3,400</label>
+        <br>
+        <label>Bills</label>
+        <input type="range" name="Bills">
+        <label>1,800</label>
+        <br>
+        <label>Shopping</label>
+        <input type="range" name="Shopping">
+        <label>1,200</label>
+        <br>
+        <label>Entertainment</label>
+        <input type="range" name="Entertainment">
+        <label>600</label>
+        <br>
+        <label>Health</label>
+        <input type="range" name="Health">
+        <label>640</label>
+        <br>
+        <label>Transport</label>
+        <input type="range" name="Transport">
+        <label>500</label>
+    </div>
+    </div>
+    <script>
+        const handleClick = ()=>{
+            alert("Expense has been added");
+        };
+
+        document.getElementById("two").onclick=handleClick;
+
+
+    </script>
+</body>
+</html>

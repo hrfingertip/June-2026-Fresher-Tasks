@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: 0;
+}
+#one{
+    border: 2px solid red; 
+    /* justify-content: center; */
+    padding-left: 150px;
+    padding-top: 50px;
+
+}
+
+
+#two{
+     border: 2px solid black; 
+    height: 400px;
+    width: 300px;
+    margin-top: 20px;
+    padding-top: 10px;
+    padding-left: 10px;
+    border-radius: 7px;
+    
+
+}
+ #three{
+      border: 2px solid black;    
+      margin-right: 30px;
+      padding-left: 30px ;
+      justify-content: space-between;
+      
+}
+
+
+ #seven{
+    border: 2px solid black;
+  
+    
+} 
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+            padding: 24px;
+            color: brown;
+        }
+
+        .container {
+            max-width: 960px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42);
+            padding: 28px;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        p {
+            margin: 0 0 20px;
+            color: black;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .toolbar button,
+        .section button {
+            background-color: purple;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 20px;
+            font-weight: 60px;
+            color: red;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 12px;
+        }
+
+        .category-cell button {
+            background-color: orange;
+            padding: 8px 12px;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        <p>Log your spending and see where the money goes.</p>
+        <hr>
+    <div>
+        <div class="toolbar">
+            <button>Description (e.g. Groceries)</button>
+            <button>Amount</button>
+            <button>Category</button>
+            <button>2026-06-09</button>
+            <button>+ Add Expense</button>
+        
+        <div class="section">
+            <div class="section-title">
+                <span>Recent expenses</span>
+                <button>All</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pharmacy</td>
+                        <td class="category-cell"><button>Healthy</button></td>
+                        <td>09 Jun</td>
+                        <td>$640</td>
+                    </tr>
+                    <tr>
+                        <td>Lunch with team</td>
+                        <td class="category-cell"><button>Food</button></td>
+                        <td>08 Jun</td>
+                        <td>$950</td>
+                    </tr>
+                    <tr>
+                        <td>T-Shirt</td>
+                        <td class="category-cell"><button>Shopping</button></td>
+                        <td>07 Jun</td>
+                        <td>$1200</td>
+                    </tr>
+                    <tr>
+                        <td>Electricity Bill</td>
+                        <td class="category-cell"><button>Bills</button></td>
+                        <td>05 Jun</td>
+                        <td>$800</td>
+                    </tr>
+                    <tr>
+                        <td>Movie Tickets</td>
+                        <td class="category-cell"><button>Entertainment</button></td>
+                        <td>03 Jun</td>
+                        <td>$500</td>
+                    </tr>
+                    <tr>
+                        <td>Metro Card Recharge</td>
+                        <td class="category-cell"><button>Transport</button></td>
+                        <td>02 Jun</td>
+                        <td>$800</td>
+                    </tr>
+                    <tr>
+                        <td>Groceries</td>
+                        <td class="category-cell"><button>Food</button></td>
+                        <td>01 Jun</td>
+                        <td>$2450</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

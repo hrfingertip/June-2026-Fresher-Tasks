@@ -1,0 +1,100 @@
+tasmiya khanum d
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Parking Details</title>
+    </head>
+    <body>
+        <select>vehicle Type</select>
+        <div class="vehicletype">
+            <li>two wheeler</li>
+            <li>car</li>
+            <li>suv/large</li>
+            <button>vehicle type</button>
+        </div>
+        <div class="bikes">
+            <ul label="two wheeler">Bikes</ul>
+            <a>enterdate</a>
+            <a>exitdate</a>
+        </div>
+        <button>two wheeler</button>
+        <li>firsthour</li>
+        <li>additionalhour</li>
+        <div  class="count" 
+        count(0)
+        >Dailymax</div>
+        <button id="calculate">calcute</button>
+        <div class="car">
+            <ul label="car">car</ul>
+            <a>enterdate</a>
+            <a>exitdate</a>
+        </div>
+        <div class="duration">exit-entry</div>
+        <button>car</button>
+        <li>firsthour</li>
+        <li>additionalhour</li>
+        <div  class="count" 
+        count(0)
+        >Dailymax</div>
+        <button id="calculate">calcute</button>
+        <button>suv</button>
+        <li>firsthour</li>
+        <li>additionalhour</li>
+        <div  class="count" 
+        count(0)
+        >Dailymax</div>
+        <button id="calculate">calcute</button>
+        <h>car-ratecard</h>
+        <div class="daily cap" 
+        <ul fee="min">feedailymax</ul>
+        ></div>
+        <h1>estimated fee</h1>
+        <a>totaltimings</a>
+        <h2>fee</h2>
+        <h3>fee breakdown</h3>
+        <div class="feebreak">
+        <li <a  href="#">total duration></a></li>
+        <li <a  href="#">billiable hours></a></li>
+        <li <a  href="#">first hour></a></li>
+        <li <a  href="#">extra hours></a></li>
+        <li <a  href="#">daily cap></a></li>
+        </div>
+
+    </body>
+</html>
+
+
+css 
+
+.vehicle{
+    display : flex 
+    justify-content :space-between 
+    allign- type : center
+}
+
+.bikes{
+    width : 150px
+    padding : 15px 
+    label"two wheeler",firsthour:timing,additionalhour:15,dailymax:150}
+}
+const grace_min=15;
+
+jscirpt 
+
+calcutebtn.addeventlistener("click", ()=>){
+    calcute.classlist.toggle("calculate")
+}
+
+if{
+exit-entry<=15
+console.log(min)
+}
+
+
+
+
+
+
+
+
+}

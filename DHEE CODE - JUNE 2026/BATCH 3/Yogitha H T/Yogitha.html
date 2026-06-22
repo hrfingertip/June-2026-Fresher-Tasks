@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #Menu{
+            margin-bottom: 20px;
+        }
+        h1{
+            color: Blue;
+        }
+        h3{
+            color: brown;
+        }
+        #Recent{
+            width: 480px;
+            height: 400px;
+            border: 2px solid black;
+            border-radius: 12px;
+        }
+        #button{
+            background-color: green;
+            color: white;
+        }
+        #top{
+            display: flex;
+            justify-content: space-between;
+        }
+        th{
+            padding-right: 30px;
+        }
+        #spent{
+            width: 250px;
+            height: 400px;
+            border: 2px solid black;
+            border-radius: 12px;
+        }
+        h2{
+            color: chocolate;
+        }
+        #total{
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+
+    <!-- <script>
+        function items(){
+            const categories=[
+                {id:"food", name:"Food", color:"blue"}
+                {id:"transport", name:"Transport", color:"red"}
+                {id:"shopping", name:"Shopping", color:"green"}
+            ]   
+        }
+
+        categories.map(ele, index){
+            return ele.name
+        }
+    </script> -->
+</head>
+<body>
+    <div id="Menu">
+        <h1>Expense Tracker</h1>
+        <h3>Log your spending and see where the money goes</h3>
+        <hr>
+        <input type="text" placeholder="Description(e.g Groceries)">
+        <input type="text" placeholder="Amount">
+        <input type="dropdowm" placeholder="Category">
+        <input type="date" placeholder="2026-06-09">
+        <button type="submit" value="+Add Expense" id="button">+Add Expense</button>
+    </div>
+    
+    <div id="total">
+            <div id="Recent">
+            <div id="top">
+                <h2>Recent Expense</h2>
+                <input type="dropdown" placeholder="All">
+                
+            </div>
+            <br>
+            <table>
+                <tr id="tablehead">
+                    <th>DESCRIPTION</th>
+                    <th>CATEGORY</th>
+                    <th>DATE</th>
+                    <th>AMOUNT</th>
+                </tr>
+                <tr>
+                    <td>Pharmacy</td>
+                    <td>Health</td>
+                    <td>08 Jun</td>
+                    <td>640</td>
+                </tr>
+                <tr>
+                    <td>Lunch with team</td>
+                    <td>Food</td>
+                    <td>08 Jan</td>
+                    <td>950</td>
+                </tr>
+                <tr>
+                    <td>T-Shirt</td>
+                    <td>SHopping</td>
+                    <td>07 Jun</td>
+                    <td>1200</td>
+                </tr>
+                <tr>
+                    <td>Electricity Bill</td>
+                    <td>Bill</td>
+                    <td>06 Jun</td>
+                    <td>1800</td>
+                </tr>
+                <tr>
+                    <td>Movie Tickets</td>
+                    <td>Entertainment</td>
+                </tr>
+            </table>
+        
+            </div>
+
+            <div id="spent">
+                <h2>Total Spent</h2>
+                <h1>8,340</h1>
+                <p>7 Transactions - June 2026</p>
+                <hr>
+                <h2>Spending By Category</h2>
+            </div>
+    </div>
+    
+    
+</body>
+</html>

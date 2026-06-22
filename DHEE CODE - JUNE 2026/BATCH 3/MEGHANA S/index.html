@@ -1,0 +1,104 @@
+<!--MEGHANA S
+meghanasnc@gmail.com
+9731258504-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #descname{
+            border-radius: 10px;
+            height:30px;
+            width:200px;
+        }
+        #amount{
+            border-radius: 10px;
+            height:30px;
+            width:100px;
+        }
+        #date{
+             border-radius: 10px;
+            height:30px;
+            width:100px;
+        }
+        #category{
+            border-radius: 10px;
+            height:30px;
+            width:100px;
+
+        }
+        #btn{
+            border-radius: 10px;
+            height:30px;
+            width:200px;
+            background-color: blue;
+            color: white;
+            
+        }
+    </style>
+</head>
+<body>
+    <div>
+    <center>
+    <h1>Expense Tracker</h1>
+    <p>Log your spending and see where the money goes</p>
+    <hr>
+    </center>
+    </div>
+    
+    <div class="left">
+       <input type="text"  id="descname" placeholder="Description (e.g. Groceries)  " >
+        <input type="number" id="amount"placeholder="$ Amount">
+        <select id="category">
+            <option>Health</option>
+            <option>Food</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Transport</option>
+        </select>
+        <input type="date" id="date">
+        <button onclick="add()"id="btn">+Add Expense</button>
+    </div>
+    <div class="main" style="display: flex; flex-direction: row;"></div>
+    <div class="expense" id="main-content"  style="border: 2px solid black; border-radius: 5px;margin-top: 20px; background-color: beige;">
+        <h1>Recent Expenses</h1>
+    </div>
+    <div class="expense" id="main-content"  style="border: 2px solid black; border-radius: 5px;margin-top: 20px; background-color: beige;">
+        <h3>TOTAL SPENT Expenses</h3>
+    </div>
+    
+    
+    
+
+    <script>
+        const Category=[{id:1,description:"groceries",amount:2450,category:"food", date:"2026-06-02"},
+            {id:2,description:"movie-tickets",amount:2450,category:"entertainment", date:"2026-06-02"},
+            {id:3,description:"pharmacy",amount:2450,category:"health", date:"2026-06-02"},
+            {id:4,description:"t-shirt",amount:2450,category:"shopping", date:"2026-06-02"},
+            {id:5,description:"electricity-bills",amount:1850,category:"bills", date:"2026-06-02"},
+            {id:6,description:"metro-card",amount:550,category:"transport", date:"2026-06-02"}
+        ]
+        function add(){
+           
+        let main=document.getElementById("main-content")
+        let h1=document.getElementById('descname')
+        let h2=document.getElementById("amount")
+        let h3=document.getElementById("category")
+        let h4=document.getElementById("date")
+            // document.getElementById("total").innerHTML=h2
+        main.appendChild(h1)
+        main.appendChild(h2)
+        main.appendChild(h3)
+        main.appendChild(h4)
+        }
+
+
+    </script>
+    
+</body>
+</html>

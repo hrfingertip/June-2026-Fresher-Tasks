@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Fee Calculation</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <h5>name:shreenidhi</h5>
+    <h5>8105553588</h5>
+    <h5>email:shreenidhigoud84@gmail.com</h5>
+    <section class="main">
+        <div class="collection">
+            <h2>parking details</h2>
+            <h3>Vehicle type</h3>
+            <input type="radio" name="vehicle" ><label>Two-Wheeler</label>
+            <input type="radio" name="vehicle" ><label>Car</label>
+            <input type="radio" name="vehicle" ><label>suv/large</label><br>
+            <label>entry date and time</label>
+            <input type="datetime-local" id="entrydatetime"><br>
+            
+            <label>exit date and time</label>
+            <input type="datetime-local" id="exitdatetime">
+            <div class="information">
+                <h2>CAR-RATE CARD</h2>
+                <div class="box">
+                <h3>First hour </h3>                         
+                <h3>₹50</h3>
+                </div>
+                <div class="box">
+                <h3>Each extra hour(part rounds up)</h3>    
+                <h3>₹30</h3>
+                </div>
+                <div class="box">
+                <p>Grace 15min .Daily max </p>
+                <p>₹400</p>
+                </div>
+            </div>
+        </div>
+        <div class="details">
+           <h3>ESTIMATED FEE</h3>
+           <h1>₹140</h1>
+           <p>car 3h 15min parked</p>
+           <hr>
+           <h4>Fee Breakdown</h4>
+           <div class="box">
+           <P >Total duration      </P>
+           <p>3h 15min</p>
+           </div>
+           <div class="box">
+           <p>Bilable hours(rounded up) </p>
+           <p>4 hrs</p>
+           </div>
+           <div class="box">
+           <p>Extra 3hrs *30</p>
+           <p>₹90</p>
+           </div>
+           <div class="box">
+           <p>Daily cap(₹400)</p>
+           <p>not applicable</p>
+           </div>
+           <hr>
+           <div class="box">
+           <h3>Total Payable </h3>
+           <h3>₹140</h3>
+           </div>
+           <p>Grace period not used(stay exceeds 15 min).</p>
+        </div>
+
+    </section>
+    <script src="./index.js"></script>
+</body>
+</html>

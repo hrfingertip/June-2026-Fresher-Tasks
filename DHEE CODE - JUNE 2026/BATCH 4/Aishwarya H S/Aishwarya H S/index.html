@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>parking fee calculator</title>
+    <style>
+        fieldset {
+            border: 2px solid black;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .vehicle {
+            display: flex;
+            border: 2px solid #000000;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+            background-color: red;
+        }
+        
+        .vehicle input[type="radio"] {
+            display: none;
+        }
+        
+        .vehicle label {
+            flex: 1;
+            padding: 12px 15px;
+            border-right: 1px solid white;
+            cursor: pointer;
+            text-align: center;
+            background-color:white;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicle label:last-child {
+            border-right: none;
+        }
+        
+        .vehicle label:hover {
+            background-color:white;
+        }
+        
+        .vehicle input[type="radio"]:checked + label {
+            background-color: green;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .card {
+            border: 2px solid black;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+        }
+        
+        .card h4 {
+            margin-top: 0;
+            color:black;
+        }
+
+        .ref {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .two{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+        }
+
+        .three {
+            color: black;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .res {
+            color: #000000;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: right;
+            min-width: 80px;
+        }
+
+        .card h6 {
+            margin: 6px 0 0 0;
+            
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+    <h1>Parking Details</h1>
+    
+        
+        <form id="parkingForm">
+            <label for="vehicleType">Vehicle Type</label><br>
+            <div class="vehicle">
+                <input type="radio" id="twoWheeler" name="vehicleType" value="2-Wheeler">
+                <label for="twoWheeler">Two-Wheeler</label>
+                <input type="radio" id="car" name="vehicleType" value="Car">
+                <label for="car">Car</label>
+                <input type="radio" id="suvLarge" name="vehicleType" value="SUV/Large">
+                <label for="suvLarge">SUV/Large</label>
+            </div>
+    <br><br>
+            <label for="hours">Entry Date & Time </label><br>
+            <input type="datetime-local" id="hours" name="hours">
+            <br><br>
+            <label for="exit">Exit Date & Time:</label><br>
+            <input type="datetime-local" id="exit" name="exit">
+            <br><br>
+        
+            <div class="card">
+                <h4>CAR-RATE CARD</h4>
+                <div class="two">
+                    <div class="three">First hour</div><div class="res">$50</div></div><br>
+                    <div class="three">Each extra hour (part rounds up)</div><div class="res">$30</div></div>
+                    <div>Grace 15 min . Daily max $400</div>
+                    
+                </div>
+            </div>
+            
+        </form>
+    </fieldset>
+    <fieldset>
+        <div>
+        <h2>ESTIMATED FEE</h2>
+        <p id="estimatedFee" style="font-size: 50px;">$0</p>
+        <p id="summaryText">-</p>
+        </div>
+        <hr><br>
+        <div class="breakdown">
+            <h3>Fee Breakdown</h3>
+            <div class="ref">
+                <div class="three">Total duration</div><div id="totalDuration" class="res">-</div></div>
+                <div class="three">Billable hours (rounded up)</div><div id="billableHours" class="res">-</div></div>
+                <div class="three">First Hour</div><div id="firstHour" class="res">-</div></div>
+                <div class="three">Extra hrs</div><div id="extraHours" class="res">-</div></div>
+                <div class="three">Daily Cap ($400)</div><div id="dailyCap" class="res">Not applied</div></div>
+            </div>
+        </div>
+            <br>
+            <hr>
+            <div>
+                <div class="three">Total Payable  </div><div id="totalPayable" class="res">$0</div>
+                <p id="graceNote">-</p>
+                
+            </div>
+        </div>
+    </fieldset>
+    <script>
+        (function(){
+            const entryInput = document.getElementById('hours');
+            const exitInput = document.getElementById('exit');
+            const estimatedFeeEl = document.getElementById('estimatedFee');
+            const summaryText = document.getElementById('summaryText');
+            const totalDurationEl = document.getElementById('totalDuration');
+            const billableHoursEl = document.getElementById('billableHours');
+            const firstHourEl = document.getElementById('firstHour');
+            const extraHoursEl = document.getElementById('extraHours');
+            const dailyCapEl = document.getElementById('dailyCap');
+            const totalPayableEl = document.getElementById('totalPayable');
+            const graceNote = document.getElementById('graceNote');
+
+        
+            const RATES = {
+                '2-Wheeler': { first: 20, extra: 10 },
+                'Car': { first: 50, extra: 30 },
+                'SUV/Large': { first: 70, extra: 40 }
+            };
+            const GRACE_MINUTES = 15;
+            const DAILY_CAP = 400;
+
+            function formatDuration(totalMinutes){
+                const hours = Math.floor(totalMinutes/60);
+                const mins = totalMinutes % 60;
+                let s = '';
+                if(hours) s += hours + 'h';
+                if(mins) s += (hours? ' ' : '') + mins + 'min';
+                if(!s) s = '0min';
+                return s;
+            }
+
+            function computeFee(){
+                const entryVal = entryInput.value;
+                const exitVal = exitInput.value;
+                const vehicle = (document.querySelector('input[name="vehicleType"]:checked') || {}).value || 'Car';
+
+                if(!entryVal || !exitVal){
+                    
+                    estimatedFeeEl.textContent = '$0';
+                    summaryText.textContent = '-';
+                    totalDurationEl.textContent = '-';
+                    billableHoursEl.textContent = '-';
+                    firstHourEl.textContent = '-';
+                    extraHoursEl.textContent = '-';
+                    totalPayableEl.textContent = '$0';
+                    graceNote.textContent = '-';
+                    return;
+                }
+
+                const entry = new Date(entryVal);
+                const exit = new Date(exitVal);
+                if(isNaN(entry) || isNaN(exit) || exit <= entry){
+                    summaryText.textContent = 'Invalid times';
+                    return;
+                }
+
+                const diffMs = exit - entry;
+                const totalMinutes = Math.ceil(diffMs / (1000*60));
+                totalDurationEl.textContent = formatDuration(totalMinutes);
+
+                
+                if(totalMinutes <= GRACE_MINUTES){
+                    estimatedFeeEl.textContent = '$0';
+                    billableHoursEl.textContent = '0 hrs';
+                    firstHourEl.textContent = '$0';
+                    extraHoursEl.textContent = '$0';
+                    totalPayableEl.textContent = '$0';
+                    graceNote.textContent = 'Grace period applied (free).';
+                    summaryText.textContent = vehicle + ' · ' + formatDuration(totalMinutes) + ' parked';
+                    return;
+                }
+ 
+                const billableHours = Math.ceil(totalMinutes/60);
+                billableHoursEl.textContent = billableHours + (billableHours===1? ' hr' : ' hrs');
+
+                const rate = RATES[vehicle] || RATES['Car'];
+                const first = rate.first;
+                const extra = rate.extra;
+
+                
+                const minutesPerDay = 24*60;
+                const fullDays = Math.floor(totalMinutes / minutesPerDay);
+                const remainderMinutes = totalMinutes - fullDays*minutesPerDay;
+
+                let remainderBillable = Math.ceil(remainderMinutes/60);
+                if(remainderMinutes === 0 && fullDays > 0){
+                    // exact full days
+                    remainderBillable = 0;
+                }
+
+                
+                let feeRemainder = 0;
+                let firstCharge = 0;
+                let extraCharge = 0;
+                if(remainderBillable === 0){
+                    feeRemainder = 0;
+                    firstCharge = 0;
+                    extraCharge = 0;
+                } else if(remainderBillable === 1){
+                    // prorate first hour according to actual remainder minutes
+                    const prorated = (first * remainderMinutes) / 60;
+                    firstCharge = Math.round(prorated * 100) / 100; // cents
+                    extraCharge = 0;
+                    feeRemainder = firstCharge;
+                } else {
+                    firstCharge = first;
+                    extraCharge = Math.max(0, remainderBillable-1) * extra;
+                    feeRemainder = firstCharge + extraCharge;
+                }
+
+                const cappedRemainder = Math.min(feeRemainder, DAILY_CAP);
+                const totalFee = fullDays * DAILY_CAP + cappedRemainder;
+
+                function fmt(v){
+                    return '$' + (typeof v === 'number' ? (v.toFixed(2).replace(/\.00$/, '')) : v);
+                }
+
+                estimatedFeeEl.textContent = fmt(totalFee);
+                firstHourEl.textContent = fmt(firstCharge);
+                extraHoursEl.textContent = extraCharge ? fmt(extraCharge) : '$0';
+                dailyCapEl.textContent = (fullDays>0 || feeRemainder>=DAILY_CAP) ? 'Applied' : 'Not applied';
+                totalPayableEl.textContent = fmt(totalFee);
+                graceNote.textContent = (totalMinutes - GRACE_MINUTES > 0) ? 'Grace period not used (stay exceeds 15mins).' : 'Grace period applied.';
+                summaryText.textContent = vehicle + ' · ' + formatDuration(totalMinutes) + ' parked';
+            }
+
+        
+            entryInput.addEventListener('change', computeFee);
+            exitInput.addEventListener('change', computeFee);
+            document.querySelectorAll('input[name="vehicleType"]').forEach(r => r.addEventListener('change', computeFee));
+
+    
+            computeFee();
+        })();
+    </script>
+
+
+
+
+    </fieldset>
+
+</body>
+</html>

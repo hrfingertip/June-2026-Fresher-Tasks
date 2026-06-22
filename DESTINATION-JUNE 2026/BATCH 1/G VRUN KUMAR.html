@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .div{
+        align-items: center;
+    }
+
+    .form{
+        align-items: center;
+        margin: auto;
+        border-radius: 0%;
+        border-color: aqua;
+        font-display: auto;
+        border-radius: 5px;
+    }
+
+    .two{
+        
+        text-align:left;
+        border-color: black;
+        border-width: 0cap;
+        border-radius: 0%;
+    }
+    
+    </style>
+</head>
+<body>
+     <div class="div"> 
+        <p>NAME:G Varun kumar  mail:gandlavarunkumar@gmail.com</p>  
+    <h1>Parking Fee Calculator</h1>
+    <p> Work out the changes from entry & exit time and vehicle type </p>
+
+
+    <hr>
+    <hr>
+        </div>
+        <form class="form">
+
+
+            <h3>Parking Details</h3>
+            <select class="se">Vehicle Type</select>
+
+
+            <br>
+            <input type="" placeholder="Type">
+
+
+
+
+            <br>
+            <br>
+
+            <input type="datetime" placeholder="Entry Date & time">
+            <br>
+            <br>
+            <input type="datetime" placeholder="Exit Date & time">
+
+
+        <div>
+            <p>
+                CAR_RATE CARD
+                
+            </p>
+
+
+            <p>
+                First hour <strong>$50</strong>
+                
+            </p>
+
+            
+            <p>
+            Each Extra hour (part rounds up) <strong spacing="30px">$30</strong>
+                
+            </p>
+
+
+            <p>
+            Grace 15 min   daily Max $400 
+                
+            </p>
+
+
+        </div>   
+        
+        <hr>
+        <hr>
+        
+        <div class="two">
+
+            <P> ESTIMATED FEE</P>
+            <h2>$</h2>
+
+            <p>car {hour} parked</p>
+            <hr>
+            <strong> Fee Breakdown</strong>
+            <p>Total duration  {hour}</p>
+            <p>Bilable hours(rounded up) {TOTAL hour}</p>
+
+            <p>First hour</p>
+            <p> Extra 3 hours*3 {T}</p>
+            <hr>
+            <h2> Total Payable  {t pay}</h2>
+            <p>Grace period not used (stays exceeds {remain}min) </p>
+
+
+        </div>
+
+        </form>
+
+
+</body>
+
+<script>
+ const RATES ={
+    bike:{label: "two wheeler",firstHour:20,additionalHOUR:15,dailyMax:150},
+    car:{label: "Car",firstHour:50,additionalHOUR:30,dailyMax:400},
+    SUV:{label: "suv/large",firstHour:70,additionalHOUR:40,dailyMax:500},
+
+
+ }
+
+
+</script>            
+            
+
+</html>

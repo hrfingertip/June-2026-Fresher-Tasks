@@ -1,0 +1,50 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+section {
+    border: 2px solid black;
+    width: 800px;
+    display: flex;
+   padding: 10px;
+   
+}
+.card
+{
+    width: auto;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 4px;
+    
+}
+.card .vehicletype {
+    margin: 2px;
+    border: 2px solid black;
+    border-radius: 5px;
+}
+.card .vehicletype input {
+    border: 1px solid black;
+    border: none;
+    text-align: center;
+    color: red;
+}
+.card #entry {
+    width: 99%;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 5px;
+    
+}
+.card #exit {
+    width: 99%;
+     border: 2px solid black;
+     border-radius: 5px;
+     padding: 5px;
+}
+.vehicle-card  {
+    border: 2px solid black;
+    margin-top: 7px;
+    border-radius: 5px;
+}
+

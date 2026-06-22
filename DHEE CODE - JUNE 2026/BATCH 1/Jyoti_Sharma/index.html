@@ -1,0 +1,65 @@
+<!--Jyoti Sharma
+jyotishar6564@gmail.com
+6361386567
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expence Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="detail"><h1>Expence Tracker</h1>
+        <p>Log your spending and see where the money goes</p></div>
+        
+        <div class="searchbar">
+            <input class="js-description" type="text" placeholder="Description (eg. Food)">
+            <input class="js-amount" type="text" placeholder="Amount">
+            <select class="js-category" name="" id="catogories">
+                <option value="category">category</option>
+                <option value="food">food</option>
+                <option value="transport">transport</option>
+                <option value="entertainment">entertainment</option>
+            </select>
+            <input  class="js-date" type="date">
+            <button onclick="addExpence()">+Add Expence</button>
+        </div>
+        <div class="details">
+            <div class="catagories-details">
+                <div class="nav"><div class="nav-left"><h3>Recent Expenses</h3></div>
+                <div class="nav-right"></div>
+                
+                <select name="" id="catogories">
+                <option value="all">All</option>
+                <option value="food">food</option>
+                <option value="transport">transport</option>
+                <option value="entertainment">entertainment</option>
+            </select>
+                </div>
+
+                <div class="list"><span>Description</span><span>Category</span><span>Amount</span><span>Date</span></div>
+            </div>
+            <div class="spent">
+                <h6>Total Spent</h6>
+                <h1>$8,340</h1>
+                <p>7 transection - june 2026</p>
+                <div class="spending-catogories">
+                    Food: <input type="range">
+                    Bills: <input type="range">
+                    Shopping: <input type="range">
+                    Entertainment: <input type="range">
+                    Health: <input type="range">
+                    transport: <input type="range">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

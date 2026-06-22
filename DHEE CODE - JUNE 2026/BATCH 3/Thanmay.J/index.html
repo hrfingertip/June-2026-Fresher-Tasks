@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(224, 233, 236);
+        }
+        header{
+            background-color: rgb(137, 137, 137);
+            padding:5px;
+            border-radius: 5px;
+        }
+        h1{
+            color:white;
+        }
+        .container{
+            display: flex;
+            gap: 50px;
+        }
+        .sec1{
+            border-radius: 5px;
+            box-shadow: 0px 0px 5px black;
+            margin: 10px;
+            padding: 5px;
+            width: 70%;
+        }
+        .sec2{
+            border-radius: 5px;
+            box-shadow: 0px 0px 5px black;
+            margin: 10px;
+            padding: 5px;
+            width: 20%;
+        }
+        input{
+            height: 40px;
+            margin: 10px;
+            width:300px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 2px black;
+
+        }
+        select{
+            height: 40px;
+            margin: 10px;
+            width:300px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 2px black;
+            
+        }
+        .add{
+            height: 40px;
+            width:200px;
+            border-radius: 5px;
+            background-color: blue;
+            color: white;
+            font-size: medium;
+            box-shadow: 0px 0px 2px black;
+        }
+
+        th{
+            padding: 10px;
+        }
+        td{
+            padding: 10px;
+        }
+        tr{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker</h1>
+        <p style="color: white;">Log your spending and see where the money goes</p>
+    </header>
+    <main>
+        <div>
+            <input type="text" placeholder="Description (e.g.Groceries)" id="des">
+            <input type="number" placeholder="Amount" id="amount">
+            <select aria-placeholder="category" id="cat">
+                <option >health</option>
+                <option value="">Food</option>
+                <option value="">Shopping</option>
+                <option value="">Bills</option>
+                <option value="">Entertainment</option>
+                <option value="">Transport</option>
+            </select>
+            <input type="date" id="date">
+            <button class="add" id="btn" onclick="add()">+Add Expense</button>
+        </div>
+        <div class="container">
+            <div class="sec1">
+                <div style="display: flex; justify-content: space-between;">
+                    <h2>Recent Expences</h2>
+                    <select aria-placeholder="All" style="width: 100px; ">
+                        <option >health</option>
+                        <option value="">Food</option>
+                        <option value="">Shopping</option>
+                        <option value="">Bills</option>
+                        <option value="">Entertainment</option>
+                        <option value="">Transport</option>
+                    </select>
+                </div>
+                <div>
+                    <table border="2px solid black" style="background-color: lightgrey;">
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th></th>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                        <tr >
+                            <td class="data">Pharamacy</td>
+                            <td>health</td>
+                            <td>09 july</td>
+                            <td>640</td>
+                            <td>x</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="sec2">
+                <h3>TOTAL SPENT</h3>
+                <h1 style="color: black;">8,340</h1>
+                <p>7 transaction. June 2026</p>
+                <hr>
+                <p>Spending by Category</p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p id="out"></p>
+    </footer>
+
+    <script>
+        let btn = document.getElementById("btn")
+        let des = document.getElementById("des")
+        let amo = document.getElementById("amount")
+        let cat = document.getElementById("cat")
+        let date = document.getElementById("date")
+        let data = document.getElementsByClassName("data")
+
+        function add(){
+            let out = document.getElementById("out")
+            out.innerHTML="des";
+        }
+
+    </script>
+</body>
+</html>

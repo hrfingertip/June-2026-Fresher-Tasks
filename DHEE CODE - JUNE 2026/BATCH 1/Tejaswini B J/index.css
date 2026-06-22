@@ -1,0 +1,72 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+.container{
+
+    .navbar{
+        display: flex;
+        justify-content:space-evenly;
+        gap: 35px;
+        background-color:blantiquewhite;
+      
+
+        input{
+           
+            font-size: 50px;
+            border: none;
+            border-radius: 20px;
+            /* background-color: aqua; */
+        }
+        #t{
+            font-size: 30px;
+
+        }
+        #tt{
+            font-size: 35px;
+        }
+        #ttt{
+            font-size: 35px;
+        }
+        select{
+            /* background-color: aqua; */
+        }
+    }
+    .main{
+        display: flex;
+        width: 100%;
+        gap: 100px;
+
+        .teju{
+            width: 50%;
+            color:wheat;
+        }
+        table{
+            font-size: 45px;
+            padding: 25px;
+            margin: 20px;
+           
+
+        }
+    }
+    .spent{
+        width: 50%;
+        font-size:35px;
+         border: 2px solid black;
+            border-radius: 10px;
+            border: none;
+            align-items: center;
+            justify-content: center;
+            color: honeydew;
+    }
+}
+body{
+    /* border: 2px solid black; */
+    border: none;
+    background-color:black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

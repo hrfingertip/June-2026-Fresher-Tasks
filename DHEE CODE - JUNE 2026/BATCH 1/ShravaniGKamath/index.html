@@ -1,0 +1,161 @@
+<!-- Shravani G Kamath
+8105128209
+kshravani.125@gmail.com -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background-color: rgb(164, 164, 224);">
+        <h1 class="heading1">Expense Tracker</h1>
+        <h6 class="heading2">Log your spending and see where the money goes</h6>
+    </div>
+    <hr>
+    <div class="container">
+        <div class="input">
+            <input type="text" placeholder="Description(eg. Groceries)">
+        </div>
+        <div class="input">
+            <input type="number" placeholder="Rs. Amount">
+        </div>
+        <div class="input">
+            <select name="category" id="category">
+                <option value="#">Category</option>
+                <option value="pharmacy">Health</option>
+                <option value="lunch">Food</option>
+                <option value="shopping">Shopping</option>
+                <option value="electricity-bills">Bills</option>
+                <option value="groceries">Transport</option>
+            </select>
+        </div>
+        <div class="input">
+            <input type="date">
+        </div>
+        <div class="input">
+            <button type="submit">+Add Expense</button>
+        </div>
+    </div>
+    <br>
+    <div class="container2">
+        <div class="box2">
+            <div class="box3">
+                <div class="box1">
+                    <h3>Recent Expenses</h3>
+                <div class="box1">
+                    <select name="recetExpense" id="recetExpense">
+                        <option value="#">All</option>
+                        <option value="last_week">last week</option>
+                        <option value="last_month">Last Month</option>
+                        <option value="last_3month">Last 3 Month</option>
+                        <option value="last_6month">Last 6 Month</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+            <br>
+        </div>
+        <div class="box2" style="display: flex; flex-direction:column">
+            <table border ="1">
+                <thead>
+                    <th>DESCRIPTION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                    <th>CATEGORY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                    <th>DATE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                    <th>AMOUNT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                </thead>
+                
+                <tbody>
+
+                    <tr>
+                        <td>Pharmacy</td>
+                        <td>Health</td>
+                        <td>09 JUN</td>
+                        <td>Rs. 640</td>
+                    </tr>
+                    <tr>
+                        <td>Lunch with Team</td>
+                        <td>Food</td>
+                        <td>08 JUN</td>
+                        <td>Rs. 850</td>
+                    </tr>
+                    <tr>
+                        <td>T-shirt</td>
+                        <td>Shopping</td>
+                        <td>07 JUN</td>
+                        <td>Rs. 1200</td>
+                    </tr>
+                    <tr>
+                        <td>Electricity Bill</td>
+                        <td>Bill</td>
+                        <td>05 JUN</td>
+                        <td>Rs. 1800</td>
+                    </tr>
+                    <tr>
+                        <td>Movie Tickets</td>
+                        <td>Entertainment</td>
+                        <td>05 JUN</td>
+                        <td>Rs. 940</td>
+                    </tr>
+                    <tr>
+                        <td>Groceries</td>
+                        <td>Food</td>
+                        <td>01 JUN</td>
+                        <td>Rs. 1800</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="box">
+            <div>
+                <h4>Total Spent</h4><br>
+                <h2>Rs. 8340</h2><br>
+                <h6>7 Transactions . June 2026</h6><br>
+                <hr>
+                <p>spending by Category</p>
+                <section id="skills">
+
+        <div class="spending">
+            <h4>Food - Rs.3400</h4>
+            <div class="bar">
+                <span style="width:85%"></span>
+            </div>
+        </div>
+        <div class="spending">
+            <h4>Bills - Rs.1800</h4>
+            <div class="bar">
+                <span style="width:75%"></span>
+            </div>
+        </div>
+        <div class="spending">
+            <h4>Shopping - Rs.1200</h4>
+            <div class="bar">
+                <span style="width:55%"></span>
+            </div>
+        </div>
+        <div class="spending">
+            <h4>Health - Rs. 800</h4>
+            <div class="bar">
+                <span style="width:45%"></span>
+            </div>
+        </div>
+        <div class="spending">
+            <h4>Transport - Rs.500</h4>
+            <div class="bar">
+                <span style="width:25%"></span>
+            </div>
+        </div>
+        
+            </section>
+            </div>
+        </div>
+    </div>
+    
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+/*Name : Shreyas H S 
+email : shreyxgowda@gmail.com
+Phone no: 9141857001*\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="heading">
+        <h1>Expense Tracker</h1>
+        <p>Log your spending and see where the money goes</p>
+        <hr>
+        
+    </div>
+    <div class="layout">
+    <input type="text" id="Description" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <input type="date" id="date">
+    <button onclick="Add-Expense">Add Expense</button>
+    
+    
+    </div>
+    <section class="whole">
+    <div class="recent">
+        <h2>Recent Expenses</h2>
+        <table border="2">
+            <tr>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+            </tr>
+            <tr>
+                <td>Pharmacy</td>
+                <td>Health</td>
+                <td>09 Jun</td>
+                <td>640</td>    
+            </tr>
+            <tr>
+                <td>Lunch with team</td>
+                <td>Food</td>
+                <td>08 Jun</td>
+                <td>950</td>
+            </tr>
+            <tr>
+                <td>T-shirt</td>
+                <td>Shopping</td>
+                <td>07 Jun</td>
+                <td>1,200</td>
+            </tr>
+            <tr>
+                <td>Electricity bill</td>
+                <td>Bills</td>
+                <td>06 Jun</td>
+                <td>1,800</td>
+            </tr>
+            <tr>
+                <td>Movie Ticket</td>
+                <td>Entertainment</td>
+                <td>05 Jun</td>
+                <td>800</td>
+            </tr>
+            <tr>
+                <td>Metro card reacharge</td>
+                <td>Transport</td>
+                <td>03 Jun</td>
+                <td>500</td>
+            </tr>
+            <tr>
+                <td>Groceries</td>
+                <td>Food</td>
+                <td>02 Jun</td>
+                <td>2,450</td>
+            </tr> 
+        </table>
+    </div>
+
+    <div class="Total-Spent">
+        <h2>Total Spent</h2>
+        <h1>8,340</h1>
+        <p>7 transaction-june 2026</p>
+        <hr>
+        <h3>Spending by Category</h3>
+        <div id="food">
+        <H3>food</H3>
+        <h3>3400</h3>
+        </div>
+        <div id="Bills">
+            <h3>Bills</h3>
+            <h3>1,800</h3>
+        </div>
+            <div id="Shopping">
+                <h3>Shopping</h3>
+                <h3>1,200</h3>
+            </div>
+
+            <div id="Entertainment">
+                <h3>Entertainment</h3>
+                <h3>800</h3>
+            </div>
+            <div id="Health">
+                <h3>Health</h3>
+                <h3>640</h3>
+
+            </div>
+
+            <div id="Transport">
+                <h3>Transport</h3>
+                <h3>500</h3>
+            </div>
+
+        </div>
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>

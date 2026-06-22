@@ -1,0 +1,61 @@
+<!-- NAME :- KIRAN D T -->
+ <!-- PHONE:- 7483594153 -->
+  <!-- EMAIL ID:- kirand09876@gmail.com -->
+
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Expense Tracker</h2>
+
+    <div class="form">
+      <input type="text" id="desc" placeholder="Description" />
+      <input type="number" id="amount" placeholder="Amount" />
+
+      <select id="category">
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Lunch with team">Luch with team</option>
+
+      </select>
+
+      <input type="date" id="date" />
+
+      <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <h3>Total Spent: ₹<span id="total">0</span></h3>
+    <h4>Filtered Total: ₹<span id="filteredTotal">0</span></h4>
+
+    <select onchange="applyFilters()" id="filterCategory">
+      <option value="All">All Categories</option>
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+    </select>
+
+    <input type="date" id="filterDate" onchange="applyFilters()" />
+
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="expenseTable"></tbody>
+    </table>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+Name:Pavithra G
+Batch:04
+email-id:pavitrag2022@gmail.com
+contact:6363157076
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parking Fee Calculator</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="mainone">
+    <header class="one">
+      <h1>Parking Fee Calculator</h1>
+      <p>Work out the charge from entry, exit time, and vehicle type.</p>
+    </header>
+
+    <main class="two">
+      <section class="card panel-left">
+        <div class="card-header">
+          <h2>Parking Details</h2>
+        </div>
+
+        <div class="input-group">
+          <label>Vehicle Type</label>
+          <div class="vehicle-options">
+            <button class="vehicle-btn active" type="button" data-vehicle="bike">Two-Wheeler</button>
+            <button class="vehicle-btn" type="button" data-vehicle="car">Car</button>
+            <button class="vehicle-btn" type="button" data-vehicle="suv">SUV/Large</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="entry-time">Entry Date & Time</label>
+          <input id="entry-time" type="datetime-local" />
+        </div>
+
+        <div class="input-group">
+          <label for="exit-time">Exit Date & Time</label>
+          <input id="exit-time" type="datetime-local" />
+        </div>
+
+        <div class="rate-card">
+          <h3 id="rate-title">Two-Wheeler Rate Card</h3>
+          <ul>
+            <li><span>First Hour</span><strong id="first-hour-rate">₹20</strong></li>
+            <li><span>Each Extra Hour</span><strong id="extra-hour-rate">₹15</strong></li>
+            <li><span>Daily Max</span><strong id="daily-max-rate">₹150</strong></li>
+            <li><span>Grace Period</span><strong>15 min</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card panel-right">
+        <div class="card-header result-header">
+          <h2>Estimated Fee</h2>
+        </div>
+
+        <div class="result-summary">
+          <h3 id="fee-total">₹0</h3>
+          <p id="fee-context">Choose times to see your parking fee.</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>Fee Breakdown</h3>
+          <ul>
+            <li><span>Total Duration</span><strong id="duration-text">0h 0m</strong></li>
+            <li><span>Billable Hours</span><strong id="billable-text">0 hrs</strong></li>
+            <li><span>First Hour Charge</span><strong id="first-hour-text">₹0</strong></li>
+            <li><span>Extra Hours Charge</span><strong id="extra-hours-text">₹0</strong></li>
+            <li><span>Daily Cap</span><strong id="cap-text">Not Applied</strong></li>
+          </ul>
+
+          Total Payable 
+        </div> 
+        <p id="error-message" class="error-message"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
+

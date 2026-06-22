@@ -1,0 +1,93 @@
+<!-- Mukesh G
+9110595044
+giddaiahgarimukesh@gmail.com -->
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1> Order Management</h1>
+
+<h2>Products</h2>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+    </tr>
+
+    <tr>
+        <td>Coffe Beans</td>
+        <td> ₹ 450</td>
+        <td><input type="number" id="Coffee" value="0"></td>
+        <td id="sTotal">0</td>
+    </tr>
+
+    <tr>
+        <td>Green Tea</td>
+        <td> ₹ 180</td>
+        <td><input type="number" id="Tea" value="0"></td>
+        <td id="cTotal">0</td>
+    </tr>
+
+    <tr>
+        <td>Orange Juice (1L)</td>
+        <td> ₹ 120</td>
+        <td><input type="number" id="Orange" value="0"></td>
+        <td id="bTotal">0</td>
+    </tr>
+
+    <tr>
+        <td>Cola</td>
+        <td>₹ 90</td>
+        <td><input type="number" id="Cola" value="0"></td>
+        <td id="coTotal">0</td>
+    </tr>
+
+</table>
+
+<br>
+
+<button onclick="bill()">Generate Bill</button>
+
+<h2>Order Summary</h2>
+
+<table>
+
+<tr>
+    <th>Items Selected</th>
+    <th>Total Price</th>
+</tr>
+
+<tbody id="summary">
+
+</tbody>
+
+<tr>
+    <th>GST (5%)</th>
+    <td id="gst">0</td>
+
+    
+</tr>
+
+<tr>
+    <th>Final Amount</th>
+    <td id="final">0</td>
+</tr>
+
+</table>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,61 @@
+
+<!-- Nandhushree A
+nandhushree510@gmail.com
+9449566457
+DCL - yelankha -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking calculator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>Parking Fee Calculator</h1>
+    <br>
+    
+    <p> Work out the charge from entry and exit time and the vehicle type</p>
+    <hr>
+    <div id="Big_container">
+    <div id="subcontainer1">
+        <h2> Parking details</h2>
+        <p>Vehicle Type</p>
+        <div>
+            <ol>
+                <li id="two-wheel" onclick="bike()">Two-Wheeler</li>
+                <li id="four-wheel" onclick="car()">Car</li>
+                <li id="bigger" onclick="bigger()">SUV/Large</li>
+            </ol>
+            </div>
+            <p> Entry Date & Time</p>
+            <input id="entry" type="datetime-local" placeholder="enter the entry time">
+            <p>Exit Date & Time</p>
+            <input id="exit" type="datetime-local" placeholder="enter the entry time">
+            <div id="minicard">
+                <p> CAR-RATE CARD</p>
+                <p> First hour ========><span id="fhouramount"></span></p>
+                <p>Each extra hour(part rounds up) =============><span id="add_amt"></span></p>
+                <p> Grace 15 min</p>
+                <p>Daily max:<span id="amount"></span></p>
+            </div>    
+    </div>
+    <div id="subcontainer2">
+     <h4> Estimated fee</h4>
+     <h1 id="feese"> </h1>
+     <p></p>
+     <hr>
+     <h3>Fee Breakdown</h3>
+     <p>Total duration: <span id="p4"></span></p>
+     <p>Biliable hours(rounded up): <span id="p5"></span></p>
+     <p> first hour: <span id="p1"></span></p>
+     <p> Extra hours: <span id="p2"></span></p>
+     <p>Daily Cap: <span id="p3"></span></p>
+     <hr>
+     <h5> Total Payable <span id="Total"></span></h5>
+     <p> Grace periob is not used (stay exceeds 15 min)</p>
+    </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+.rootCard {
+    padding: 20px;
+    border-style : solid;
+    border-radius : 20px;
+    
+    width:500px ;
+}
+
+.entry {
+    height : 30px;
+    width : auto;
+    border-radius: 10px;
+}
+
+.exit {
+    height : 30px;
+    width : auto;
+    border-radius: 10px;
+}
+
+.buttonCard {
+    border-style : solid;
+      border-color : grey;
+      border-radius : 10px;
+    height : auto;
+    width : auto;
+    padding  : 10px;    
+}
+
+.button{
+    background-color: none;
+    border-color : grey;
+    border-radius : 10px;
+    padding : 10px;
+    width : 155px;
+   
+}
+.carRateCard {
+    color : white;
+    border-color : white;
+    margin-top : 10px;
+    padding : 10px;
+    
+    height : auto;
+    width : auto;
+    border-color: grey;
+    border-radius : 10px;
+}
+
+.buttonclickCarRateCard {
+
+    border-color : white;
+    margin-top : 10px;
+    padding : 10px;
+    height : auto;
+    width : auto;
+    border-color: grey;
+    border-radius : 10px;
+}
+
+.span {
+    text-align: left;
+}
+
+.main {
+    text-align: center;
+}
+.EstimatedCard {
+    color : white;
+    margin-top : 20px;
+     padding: 20px;
+    border-style : solid;
+    border-radius : 20px;
+    
+    width:500px ;
+}
+
+.EstimatedCardChange {
+margin-top : 20px;
+     padding: 20px;
+    border-style : solid;
+    border-radius : 20px;
+    
+    width:500px ;
+}

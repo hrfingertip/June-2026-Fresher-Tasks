@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <div class="head">
+            <h2>Expense Tracker</h2>
+            <p>log your spending and see where the money goes</p>
+            <hr>
+        </div>
+        
+
+        <div class="nav">
+            <div class="nav1">
+                <input type="text" id="desp" placeholder="Description(e,g Groceries)">
+                <input type="number" id="amount" placeholder="amount">
+                <select name="" id="category">
+                    <option value="">Category</option>
+                    <option value="">food</option>
+                    <option value="">bills</option>
+                    <option value="">shopping</option>
+                    <option value="">health</option>
+                    <option value="">entertainment</option>
+                </select>
+
+                <input type="date" id="date">
+
+                <button type="button"  onclick="Add()">+Add Expense</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="main1">
+                <div class="mainh">
+                    <h3>Recent Expense</h3>
+                    <select name="" id="">
+                        <option value="">All</option>
+                        <option value="">food</option>
+                        <option value="">bills</option>
+                        <option value="">shopping</option>
+                        <option value="">health</option>
+                        <option value="">entertainment</option>
+                    </select>
+                </div>
+                <hr>
+                <table border="2px" id="table">
+                    <tr>
+                        <th>Description</th>
+                        <th>category</th>
+                        <th>date</th>
+                        <th>amount</th>
+                    </tr>
+
+                    <tr>
+                        <td>Pharmacy</td>
+                        <td>health</td>
+                        <td>08 jun</td>
+                        <td>$960</td>
+                    </tr>
+
+                     <tr>
+                        <td>lunch</td>
+                        <td>food</td>
+                        <td>08 jan</td>
+                        <td>$90</td>
+                    </tr>
+
+                     <tr>
+                        <td>t-shirt</td>
+                        <td>shopping</td>
+                        <td>09 feb</td>
+                        <td>$60</td>
+                    </tr>
+
+                     <tr>
+                        <td>movie</td>
+                        <td>horeer</td>
+                        <td>08 jn</td>
+                        <td>$30</td>
+                    </tr>
+
+                     <tr>
+                        <td>groceries</td>
+                        <td>foodh</td>
+                        <td>08 july</td>
+                        <td>$96</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="main2">
+                <div class="main2h">
+                    <p>TOTAL SPENT</p>
+                    <h2>$2423</h2>
+                    <p>7 transactions ,june 2026</p>
+                    <hr>
+                </div>
+
+                <div class="maindata">
+                    <h3>Spending by Category</h3>
+                    <div class="food">
+                        <h4>food</h4>
+                        <p>$3332</p>
+                    </div>
+                    <input type="range"><br>
+
+                    <div class="bills">
+                        <h4>Bills</h4>
+                        <p>$2323</p>
+                    </div>
+                    <input type="range"><br>
+
+                    <div class="shopping">
+                        <h4>shopping</h4>
+                        <p>3434</p>
+                    </div>
+                    <input type="range"><br>
+
+                    <div class="health">
+                        <h4>health</h4>
+                        <p>$4343</p>
+                    </div>
+                    <input type="range"><br>
+
+                    <div class="trans">
+                        <h4>transport</h4>
+                        <p>$76876</p>
+                    </div>
+                    <input type="range">
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="first.js"></script>
+
+</body>
+
+</html>

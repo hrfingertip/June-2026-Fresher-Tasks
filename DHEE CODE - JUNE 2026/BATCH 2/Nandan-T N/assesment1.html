@@ -1,0 +1,105 @@
+//NANDAN TN
+//nandantn2005@gmail.com
+//7892894411
+<!Doctype html>
+<html>
+    <head>
+        <title>Order Creation Screen</title>
+        <link rel="style.css" href="style.css">
+        <script src="script.js" ></script>
+    </head>
+    <body bgcolor="skyblue">
+        <h1>Create Order</h1>
+        <p>Select a category, set quantities, and review the order total</p>
+        <br><br>
+        <form border="5px">
+            <div class="form-top">
+            <label id="PC">Product Category:</label>
+            <select>
+                <option >Beverages</option>
+                <option >Bakery Products</option>
+                <option >Vegetables</option>
+            </select>
+
+            <label>Order Date:</label>
+            <input type="date">
+            </div>
+            <br><br>
+            <table border="10px">
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Qty</th>
+                    <th>Line Total</th>
+                </tr>
+                <tr>
+                    <td>Cofee Beans(250g)</td>
+                    <td>Rupee 450</td>
+                    <td><button> - </button>  2 <button> + </button></td>
+                    <td>Rupee 900</td>
+                    </tr>
+                    <tr>
+                    <td>Green Tea(25 bags)</td>
+                    <td>Rupee 180</td>
+                    <td><button> - </button>  1 <button> + </button></td>
+                    <td>Rupee 180</td>
+                    </tr>
+                    <tr>
+                    <td>Orange Juice(1L)</td>
+                    <td>Rupee 120</td>
+                    <td><button> - </button>  1 <button> + </button></td>
+                    <td>Rupee 120</td>
+                    </tr>
+                    <tr>
+                    <td>Cola(2L)</td>
+                    <td>Rupee 90</td>
+                    <td><button> - </button>  2 <button> + </button></td>
+                    <td>Rupee 180</td>
+                    </tr>
+                     </table>
+                     <br>
+
+                    <table border="8px">
+                <tr>
+                    <th colspan=2>Order Summary</th>
+                    
+                </tr>
+                <tr>
+                    <td>Items Selected:</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>Subtotal</td>
+                    <td>Rupee 1.380</td>
+
+                </tr>
+                <tr>
+                    <td>GST(5%)</td>
+                    <td>Rupee 69</td>
+                </tr>
+                <tr>
+                    <td colspan="2">_________________________________________</td>
+                    
+                </tr>
+                <tr>
+                    <td>Grand Total</td>
+                    <td>Rupee 1,449</td>
+                </tr>
+                <tr >
+                    <td colspan=2>
+                        <button type="submit">Create Order</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan=2>Quantities are saved when you switch categories</td>
+                </tr>
+            </table>
+           
+            
+
+        </form>   
+    </body>
+
+
+
+</html>

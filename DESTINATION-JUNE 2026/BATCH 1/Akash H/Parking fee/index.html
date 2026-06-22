@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking fee</title>
+</head>
+<body>
+    <h1>Parking Fee Calculator</h1>
+    <p>Work out the charge from entry and exit time and the vehicle type</p>
+<hr>
+
+
+
+<!-- 1st Box -->
+
+
+<div class="mainbox">
+
+
+
+<div class="box1">
+
+
+    <h2>Parking Details</h2><hr>
+
+<p>Vehicle Type</p> 
+    <div class="selection">
+        
+        <button onlclick="Selection" class="selector">Two-Wheeler</button>
+        <button onclick="Selection" class="selector">Car</button>
+        <button onclick="Selection" class="selector">SUV/Large</button>
+    </div>
+
+    <div class="entry">
+        <p>Entry Date and Time</p>
+        <input type="datetime-local">
+    </div>
+
+    <div class="exit">
+        <p>Exit Date and Time</p>
+        <input type="datetime-local">
+    </div>
+
+    <div>
+        <h2>Vehicle -- Rate Card </h2>
+        <input type="text" placeholder="Akash H">
+        <input type="email" placeholder="anuakash193@gmail.com" >
+        <input type="text" placeholder="First Hour"><br>
+        <input type="text" placeholder="Each extra hour (part rounds up)">
+        <p>Grace 15min - Daily max Rs.400/-</p>
+    </div>
+</div>
+
+
+
+
+<!-- 2nd Box -->
+
+
+<div class="box2">
+    <h2>Estimated Fee</h2>
+    <h1>RS.000</h1>
+    <p>Vehicle . 0h 00m Parked</p>
+    <hr>
+
+    <div class="vehicledetails">
+        <h3>Fee Breakdown</h3>
+        <p>Total Duration</p>
+        <p>Billable hours (Rounded Up)</p>
+        <p>First Hour</p>
+        <p>Extra 0 hrs * Rs.30</p>
+        <p>Daily Cap (Rs.400)</p>
+    </div> <hr>
+
+    <div class="">
+        <h2>Total Payable</h2>
+        <h2>RS.000</h2>
+        <p>Grace period not used (Stay exceeds 15min)</p>
+    </div>
+
+
+</body>
+
+
+<script>
+   
+</script>
+
+
+</html>

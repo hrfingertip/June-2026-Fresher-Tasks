@@ -1,0 +1,95 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+.container{
+    padding: 30px;
+    width: 80%;
+    .head{
+        /* border: 1px solid black; */
+        /* width: 700px; */
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        h1{
+            padding: 10px;
+            padding-bottom: 2px;
+            font-size: 40px;
+            
+        }
+        h2{
+            padding:0px 10px 10px 10px;
+            font-size: 15spx;
+        }
+    }
+    
+    .content{
+        justify-content: center;
+        padding: 10px;
+        width: fit-content;
+        position: absolute;
+        left: 200px;
+        border-top: 2px solid black;
+        display: flex;
+        gap: 20px;
+
+        .details{
+            width: 400px;
+            height: 320px;
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 20px;
+            h2{
+                font-size: 20px;
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            }
+            label{
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            }
+            .category{
+                border: 1px solid black;
+                border-radius: 10px;
+                display: flex;
+                justify-content: space-around;
+                li{
+                    display: flex;
+                    gap: 20px;
+                    justify-content: center;
+                    /* border: 1px solid black; */
+                    border-radius: 20px;
+                    height: 20px;
+                    align-items: center;
+                    width: 80px;
+                    list-style: none;
+                    padding: 5px;
+                    font-size: 12px;
+                }
+                li:hover{
+                    background-color: red;
+                    border-radius: 30px;
+                }
+            }
+        }
+        input{
+            border-radius: 15px;
+        }
+        .card{
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 20px;
+            background-color: gray;
+        }
+        .bill{
+            width: 400px;
+            height: 32s0px;
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 20px;
+            li{
+                display: flex;
+                flex-direction: column;
+                list-style: none;
+            }
+        }
+    }
+}

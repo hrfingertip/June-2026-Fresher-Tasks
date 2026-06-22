@@ -1,0 +1,32 @@
+p {
+    text-transform: capitalize;
+}
+
+.box1 {
+    width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgb(0, 0, 0);
+}
+
+.vehicle {
+    width: 450px;
+    /* height: 10px; */
+    background-color: rgb(241, 229, 121);
+    padding: 2px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+#date {
+    width: 450px;
+}
+
+#para1 {
+    width: 450px;
+    background-color: rgb(241, 229, 121);
+    padding: 20px;
+    text-align: left;
+    border-radius: 5px;
+}

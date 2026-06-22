@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="et.css">
+</head>
+<body>
+    <h1>Name : Kruthi B</h1>
+    <h1>Email : kruthib029@gmail.com</h1>
+    <h1>Phone : 6360882669</h1>
+    <hr>
+    <div class="container">
+        <h2>EXPENSE TRACKER</h2>
+        <div class="head-section">
+            <div class="description">
+                <input type="text" placeholder="Description(e.g). Groceries" id="one">
+            </div>
+            <div class="amt">
+                <input type="text" placeholder="Rs. Amount" id="rupee">
+            </div>
+            <div class="category">
+                <input type="text" placeholder="Category " id="ctg">
+            </div>
+            <div class="txt">
+                <input type="date" id="dt">
+            </div>
+            <div class="add_expense">
+                <button id="add_exp">+ Add Expense</button>
+            </div>
+        </div>
+        <div class="main-section">
+            <div class="left-section">
+                <div class="left-top">
+                    <h3>Recent Expenses</h3>
+                    <input type="text" placeholder="All ">
+                </div>
+                <div class="left-main">
+                  <table >
+                    <thead>
+                        <td>DESCRIPTION</td>
+                        <td>CATEGORY</td>
+                        <td>DATE</td>
+                        <td>AMOUNT</td>
+                        <hr>
+                    </thead>
+                    
+                    <tbody>
+                        
+                        <tr>
+                            <td>Pharmacy</td>
+                            <td><span>Health</span></td>
+                            <td>09 June</td>
+                            <td>Rs.640</td>
+                        </tr>
+                         <tr>
+                            <td>Lunch with Team</td>
+                            <td><span>Food</span></td>
+                            <td>08 June</td>
+                            <td>Rs.950</td>
+                        </tr>
+                         <tr>
+                            <td>T-shirt</td>
+                            <td><span>Shopping</span></td>
+                            <td>07 June</td>
+                            <td>Rs.1200</td>
+                        </tr>
+                         <tr>
+                            <td>Electricity Bill</td>
+                            <td><span>Bills</span></td>
+                            <td>06 June</td>
+                            <td>Rs. 1800</td>
+                        </tr>
+                    </tbody>
+                  </table>  
+                  <div class="show-result"></div>
+                </div>
+            </div>
+            <div class="right-section">
+                <h5>TOTAL SPENT</h5>
+                <div id="total"><h2>Rs. 8,340</h2></div>
+                <div class="total-info">
+                    7 transactions . June 2026
+                </div>
+                <hr>
+                <p>Spending by Category</p>
+                <p>Food  </p>
+                <p>Bills</p>
+                <p>Shopping</p>
+                <p>Entertainment</p>
+            </div>
+        </div>
+    </div>
+    <script src="et.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+* {
+  padding: 0%;
+  margin: 0%;
+}
+
+.container {
+  /* text-align: center; */
+  margin-top: 50px;
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 60px;
+  .card1 {
+    border-radius: 20px;
+    padding: 50px;
+    border: 1px solid black;
+    
+    margin: 15px;
+
+      /* display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px; */
+      
+    #check{
+        
+        border-radius: 20px;
+        padding: 10px;
+        margin-top: 10px;
+        border: 1px solid black;
+    }
+    
+    button{
+      margin: 2px
+      ;
+      padding: 6px;
+    }
+    .entry, .exit{
+      margin: 20px;
+
+    }
+  }
+  .card2 {
+    border-radius: 20px;
+    padding: 50px;
+    border: 1px solid black;
+  }
+
+  .part1{
+    border-bottom: 1px solid;
+    padding: 14px;
+  }
+  .summary{
+   
+     
+  }
+}
