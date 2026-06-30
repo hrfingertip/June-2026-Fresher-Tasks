@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Fee Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            width: 900px;
+            max-width: 100%;
+            padding: 30px;
+            border-radius: 18px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .left {
+            flex: 1;
+        }
+
+        .right {
+            width: 300px;
+            background: black;
+            color: white;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: black;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: black;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #e3e2de;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #fff;
+            color: black;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #fff;
+        }
+
+        .cost {
+            margin-bottom: 25px;
+        }
+
+        .cost h2 {
+            font-size: 15px;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .amount {
+            font-size: 42px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .info {
+            margin-top: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .info-row span:first-child {
+            color: #aaa;
+        }
+
+        .info-row span:last-child {
+            font-weight: bold;
+        }
+
+        .vehicle-box {
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .vehicle-box p {
+            color: #ddd;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+        }
+
+        .footer-text h3 {
+            margin-bottom: 8px;
+        }
+
+        .footer-text p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+
+            <h1>Parking Fee Calculator</h1>
+
+            <div class="field">
+                <label>Vehicle Number</label>
+                <input type="text" id="vehicleNumber" placeholder="Enter Vehicle Number">
+            </div>
+
+            <div class="field">
+                <label>Vehicle Type</label>
+                <select id="vehicle">
+                    <option value="20">Bike - ₹20/hr</option>
+                    <option value="50">Car - ₹50/hr</option>
+                    <option value="60">SUV - ₹60/hr</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Entry Date & Time</label>
+                <input type="datetime-local" id="entryTime">
+            </div>
+
+            <div class="field">
+                <label>Exit Date & Time</label>
+                <input type="datetime-local" id="exitTime">
+            </div>
+
+            <button onclick="calculateFee()">
+                Calculate Fee
+            </button>
+
+        </div>
+
+        <div class="right">
+
+            <div>
+
+                <div class="cost">
+                    <h2>ESTIMATED FEE</h2>
+                    <div class="amount" id="fee">₹0</div>
+                </div>
+
+                <div class="info">
+
+                    <div class="info-row">
+                        <span>Total Duration</span>
+                        <span id="hours">0</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Vehicle Type</span>
+                        <span id="vehicleType">-</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Vehicle No</span>
+                        <span id="vehicleNo">-</span>
+                    </div>
+
+                </div>
+
+                
+
+            </div>
+            <button onclick="calculateFee()">
+                Calculate Now
+            </button>
+
+        </div>
+
+    </div>
+     <div>
+        <h2>Name: Dinesh B.K</h2>
+        <h2>MobNo: 8096327233</h2>
+    </div>
+
+
+    <script>
+
+        function calculateFee() {
+
+            const vehicleNumber =
+                document.getElementById("vehicleNumber").value;
+
+            if (vehicleNumber.trim() === "") {
+                alert("Please enter vehicle number");
+                return;
+            }
+
+            const vehicle =
+                document.getElementById("vehicle");
+
+            const vehicleRate =
+                Number(vehicle.value);
+
+            const vehicleText =
+                vehicle.options[vehicle.selectedIndex].text;
+
+            const entryValue =
+                document.getElementById("entryTime").value;
+
+            const exitValue =
+                document.getElementById("exitTime").value;
+
+            if (entryValue === "" || exitValue === "") {
+                alert("Please select both times");
+                return;
+            }
+
+            const entry = new Date(entryValue);
+            const exit = new Date(exitValue);
+
+            if (exit <= entry) {
+                alert("Exit time should be after entry time");
+                return;
+            }
+
+            const hours =
+                Math.ceil((exit - entry) / (1000 * 60 * 60));
+
+            const totalFee =
+                hours * vehicleRate;
+
+            document.getElementById("fee").innerText =
+                "₹" + totalFee;
+
+            document.getElementById("hours").innerText =
+                hours + " hrs";
+
+            document.getElementById("vehicleNo").innerText =
+                vehicleNumber.toUpperCase();
+
+            document.getElementById("vehicleType").innerText =
+                vehicleText.split("-")[0].trim();
+        }
+
+    </script>
+
+</body>
+
+</html>

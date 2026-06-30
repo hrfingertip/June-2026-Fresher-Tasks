@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Creation Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+         <h1>name : Viresh M Tarapur</h1>
+         <h1>number: 6362272321</h1>
+         <h1>email: tarapurviresh@gmail.com</h1>
+
+        <h1>Order Creation Screen</h1>
+
+        <label for="">Producat Category</label>
+        <select name="" id="b">
+            <option value="">Beverages</option>
+            <option value="">breakfast</option>
+        </select>
+
+        <div class="input-box">
+            <input type="text" id="category" placeholder="Enter Producat">
+            <input type="number" id="amount" placeholder="Enter Amount">
+            <input type="number" id="qity" placeholder="Enter qity">
+            <button onclick="addExpense()">Add</button>
+        </div>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Producat</th>
+                    <th>Amount (₹)</th>
+                    <th>qity</th>
+                    <th>link total</th>
+                </tr>
+            </thead>
+
+            <tbody id="expenseTable"></tbody>
+        </table>
+        
+
+        <div class="summary">
+            <div>items selected: <span id="categoryCount">0</span></div>
+            <div>GST: ₹<span id="GST">5%</span></div>
+            <div>Grand total: ₹<span id="total">0</span></div>
+
+        </div>
+
+    </div>
+</body>
+<script src="script.js"></script>
+</html>

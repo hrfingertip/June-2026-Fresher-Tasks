@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+</head>
+<body>
+
+     
+    <div class="main-container">
+    <div class="container">
+        <h1>Daily Expense Tracker</h1>
+        <h4>Log your spending and See where the money goes</h4>
+      
+    </div>
+    <br><br>
+    <div class ="inputs">
+    <input type="text" placeholder="Enter the Description" id ="category"><br><br>
+    <input type="number" placeholder="Enter expense amount" id = "amount"><br><br>
+
+    <select name="type" id="type"><br><br>
+        <option value="Food">Food</option>
+        <option value="Health">Health</option>
+        <option value="shop">shop</option>
+    </select>
+    <br><br>
+    <input type="date" name="date" id="date">
+    <button onclick="addExpense()" class="btn">Add Expense</button>
+        </div>
+    <table border="1" id="expenseTable">
+        <thead >
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <h4 id ="totalExpenses" style="text-align: center;">Total Expenses:</h4>
+
+ 
+
+    </div>
+
+    <script>
+        let total=0;
+
+        function addExpense(){
+         const category= document.getElementById('category').value;
+         console.log(category);
+
+         const amount = Number(document.getElementById("amount").value);
+         console.log(amount);
+
+
+
+         const type = document.getElementById('type').value;
+         console.log(type);
+      
+         const date=document.getElementById('date').value;
+         console.log(date)
+
+         if(category === ""||amount <=0 ){
+            alert("Please enter valid category and amount");
+            return;
+         }
+        
+
+        let table = document.getElementById("expenseTable");
+
+            let row = table.insertRow();
+            row.insertCell(0).innerHTML = category;
+            row.insertCell(1).innerHTML = amount;
+            row.insertCell(2).innerHTML=type;
+            row.insertCell(3).innerHTML=date;
+
+            total += amount;
+            document.getElementById("totalExpenses").innerHTML = "Total Expenses:  $" + total;
+
+            //clear input fields after adding expense
+            document.getElementById('category').value = "";
+            document.getElementById('amount').value = "";
+
+
+
+        }
+    </script>
+    
+    <style>
+       .container{
+        text-align: center;
+        color: white;
+        background-color: Red;
+        border: 1px solid black;
+       }
+       
+       .inputs{
+        text-align: center;
+       }
+
+       .btn{
+        border: 1px solid black;
+        color: white;
+        background-color: greenyellow;
+       }
+
+       .main-container{
+        box-shadow: 1px 2px 3px black;
+       }
+    </style>
+
+    
+ 
+</body>
+</html>

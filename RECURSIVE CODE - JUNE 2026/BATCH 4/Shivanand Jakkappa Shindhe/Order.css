@@ -1,0 +1,72 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    margin:20px 0;
+}
+
+select{
+    padding:8px 15px;
+}
+
+.content{
+    display:flex;
+    gap:25px;
+}
+
+.products{
+    flex:3;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+button{
+    padding:5px 12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin:18px 0;
+}
+
+.grand{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.orderBtn{
+    width:100%;
+    padding:12px;
+    background:#333;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:20px;
+}
+
+.orderBtn:hover{
+    background:black;
+}

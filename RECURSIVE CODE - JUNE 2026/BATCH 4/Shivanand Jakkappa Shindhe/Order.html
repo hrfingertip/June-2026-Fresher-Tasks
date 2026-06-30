@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order</title>
+    <link rel="stylesheet" href="./Order.css">
+</head>
+<body>
+
+<div class="container">
+    <p>Name:Shivanand Jakkappa Shindhe</p>
+    <p>Mob:7899920311</p>
+    <p>email id:shivanandsjs@gmail.com</p>
+
+    <h1>Create Order</h1>
+    
+
+    <div class="top">
+        <div>
+            <label>Product Category</label>
+            <select>
+                <option>Beverages</option>
+                <option>Snacks</option>
+                <option>Dairy</option>
+                <option>Bakery</option>
+            </select>
+        </div>
+
+        <div class="date">
+            <b>Order Date:</b> 09 Jun 2026
+        </div>
+    </div>
+
+    <div class="content">
+
+        <div class="products">
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Qty</th>
+                    <th>Line Total</th>
+                </tr>
+
+                <tr>
+                    <td>Coffee Beans (250g)</td>
+                    <td>450</td>
+                    <td>
+                        <button onclick="changeQty(0,-1)">-</button>
+                        <span id="qty0">2</span>
+                        <button onclick="changeQty(0,1)">+</button>
+                    </td>
+                    <td id="total0">900</td>
+                </tr>
+
+                <tr>
+                    <td>Green Tea (25 bags)</td>
+                    <td>180</td>
+                    <td>
+                        <button onclick="changeQty(1,-1)">-</button>
+                        <span id="qty1">1</span>
+                        <button onclick="changeQty(1,1)">+</button>
+                    </td>
+                    <td id="total1">180</td>
+                </tr>
+
+                <tr>
+                    <td>Orange Juice (1L)</td>
+                    <td>120</td>
+                    <td>
+                        <button onclick="changeQty(2,-1)">-</button>
+                        <span id="qty2">1</span>
+                        <button onclick="changeQty(2,1)">+</button>
+                    </td>
+                    <td id="total2">120</td>
+                </tr>
+
+                <tr>
+                    <td>Cola (2L)</td>
+                    <td>90</td>
+                    <td>
+                        <button onclick="changeQty(3,-1)">-</button>
+                        <span id="qty3">2</span>
+                        <button onclick="changeQty(3,1)">+</button>
+                    </td>
+                    <td id="total3">180</td>
+                </tr>
+
+            </table>
+
+        </div>
+        
+
+        <div class="summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="row">
+                <span>Items Selected</span>
+                <span id="items"></span>
+            </div>
+
+            <div class="row">
+                <span>Subtotal</span>
+                <span id="subtotal"></span>
+            </div>
+
+            <div class="row">
+                <span>GST (5%)</span>
+                <span id="gst"></span>
+            </div>
+
+            <hr>
+
+            <div class="row grand">
+                <span>Grand Total</span>
+                <span id="grand"></span>
+            </div>
+
+            <button class="orderBtn">Create Order </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="Order.js"></script>
+
+</body>
+    
+</html>
+

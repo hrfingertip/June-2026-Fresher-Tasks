@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order</title>
+  </head>
+  <body>
+    <h5>Name: sham Sundar M</h5>
+    <h5>Email:shamthecoder@gmail.com</h5>
+    <h5>Phone: 8618702545</h5>
+
+    <h1>Product Category</h1>
+    <select value="Category" name="Category" id="">
+      <option value="" id="bavid" onclick="productvis()">Beverages</option>
+      <option value="" id="snaksid">Snaks</option></select
+    ><br /><br />
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Product</th>
+        <th>Unit</th>
+        <th>Qty</th>
+        <th>Line_Total</th>
+      </tr>
+
+      <tr>
+        <td>Coffee Beans</td>
+        <td>450</td>
+        <td>
+          <button onclick="decfun()">-</button>
+          <p id="res">0</p>
+          <button onclick="incFuc()">+</button>
+        </td>
+        <td id="total">0</td>
+      </tr>
+
+      <tr>
+        <td>Green Tea</td>
+        <td>180</td>
+        <td>
+          <button onclick="decfun1()">-</button>
+          <p id="res1">0</p>
+
+          <button onclick="incFuc2()">+</button>
+        </td>
+        <td id="total1">0</td>
+      </tr>
+      <tr>
+        <td>Orange juice</td>
+        <td>120</td>
+        <td>
+          <button onclick="decfun3()">-</button>
+          <p id="res2">0</p>
+
+          <button onclick="incFuc4()">+</button>
+        </td>
+        <td id="total2">0</td>
+      </tr>
+
+      <tr>
+        <td>Green Tea</td>
+        <td>90</td>
+        <td>
+          <button onclick="decfun()">-</button>
+          <p id="res3">0</p>
+          <button onclick="incFuc()">+</button>
+        </td>
+        <td id="total3">0</td>
+      </tr>
+
+      <tr></tr>
+
+      <tr></tr>
+
+      <tr>
+        <td>total</td>
+
+        <td id="grandTotal">0</td>
+      </tr>
+    </table>
+    <script>
+      let count = 0;
+      let total = 0;
+      function decfun() {
+        if (count > 0) {
+          count--;
+          document.getElementById("res").innerHTML = count;
+          document.getElementById("total").innerHTML = total -= 450;
+          document.getElementById("grandTotal").innerHTML = total--;
+        }
+      }
+      function incFuc() {
+        count++;
+        document.getElementById("res").innerHTML = count;
+        document.getElementById("total").innerHTML = total += 450;
+        document.getElementById("grandTotal").innerHTML = total;
+      }
+
+      let count1 = 0;
+      let total2 = 0;
+
+      function decfun1() {
+        if (count > 0) {
+          count1--;
+          document.getElementById("res1").innerHTML = count1;
+          document.getElementById("total1").innerHTML = total2 -= 180;
+          document.getElementById("grandTotal").innerHTML = total--;
+        }
+      }
+
+      function incFuc2() {
+        count1++;
+        document.getElementById("res1").innerHTML = count1;
+        document.getElementById("total1").innerHTML = total2 += 180;
+        document.getElementById("grandTotal").innerHTML = total + total2;
+      }
+    </script>
+  </body>
+</html>

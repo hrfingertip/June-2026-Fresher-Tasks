@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>task Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div>
+    <input type="text" placeholder="New task title.." id="task">
+     <select id="priority" class="section1">
+        <option value="Low">Low</option>
+        <option value="medium">medium</option>
+        <option value="high">High</option>
+     </select>
+     <button onclick="increment()" class="add" id="add">+add</button>
+
+     <select name="filter" id="filter" class="section2">
+        <option value="all">All</option>
+        <option value="do">To Do</option>
+        <option value="progress">In Progress</option>
+        <option value="done">Done</option>
+     </select>
+
+     <table id="addtask">
+        <thead>
+            <tr>
+                <th>
+                    <p>To Do</p>
+
+                    <div class="contain">
+                        <p>Design login page</p>
+                    </div>
+                    <button class="taskbtn" onclick="increment1()" id="taskbtn">Add task</button>
+                </th>
+                <th>
+                    <p>To Do</p>
+                    <div class="contain">
+                        <p>Implement auth flow</p>
+                    </div>
+                    <button class="taskbtn">Add task</button>
+                </th>
+                <th><p>To Do</p>
+                    <div class="contain">
+                        <p>Deploy to staying</p>
+                    </div>
+                    <button class="taskbtn">Add task</button>
+                </th>
+            </tr>
+        </thead>
+     </table>
+     </div>
+
+     <script>
+        function increment1(){
+            count++;
+            document.getElementById('taskbtn');
+            let task=document.getElementById('task').value;
+            let prioriy=document.getElementById('priority').value;
+            let filter=document.getElementById('filter').value;
+           let table= document.getElementById('addtask');
+        }
+
+     </script>
+
+
+name: Nandini N
+Ph: 8147617699
+email:nnandini3103@gmail.com
+
+    
+</body>
+</html>

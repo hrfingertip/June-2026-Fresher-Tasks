@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./exp.css">
+</head>
+<body>
+    <div class="container">
+    <h2>Putturu Bhavya</h2>
+    <h2>pbhavya919@gmail.com</h2>
+    <h1>Expense Tracker</h1>
+    <p>Log your spending and see where the money goes</p>
+    <hr>
+    <input type="text" id="description" placeholder="Description">
+    <input type="text" id="amount" placeholder="Amount">
+    <select name="" id="category">
+        <option value="">Category</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Lunch with team">Lunch with team</option>
+        <option value="T-shirt">T-shirt</option>
+        <option value="Electricity Bill">Electricity Bill</option>
+        <option value="Movie Tickets">Movie Tickets</option>
+    </select>
+    <input type="date" id="date">
+    <button onclick="addExpense()">+Add Expense</button>
+    <br>
+    <br>
+    <table>
+        <tr>
+            <th>DESCRIPTION</th>
+            <th>AMOUNT</th>
+            <th>DATE</th>
+            <th>CATEGORY</th>
+        </tr>
+        
+        <tbody id="expenseTable"></tbody>
+
+    </table>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    </div>
+<script src="exp.js"></script>
+
+</body>
+</html>

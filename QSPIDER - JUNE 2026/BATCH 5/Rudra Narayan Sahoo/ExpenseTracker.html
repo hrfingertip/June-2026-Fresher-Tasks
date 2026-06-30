@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Name : Rudra Narayan Sahoo</p>
+    <p>email : rnsahoo2580@gmail.com</p>
+    <p>phone : 9348505920</p>
+    <h1>Expense Tracker</h1>
+    <p>Log your spending and see where the money goes</p>
+    <hr>
+
+    <form id="form">
+    <input type="text" placeholder="Description" id="desc">
+    <input type="text" placeholder="Amount" id="amount">
+    <select name="category" id="category">
+        <option>Category</option>
+        <option value="Food">Food</option>
+        <option value="Bill">Bill</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Health">Health</option>
+        <option value="Transport">Transport</option>
+    </select>
+    <input id="date" type="text" >
+    <button type="submit">+ Add Expense</button>
+
+    </form>
+<div style="display: flex; justify-content: space-between;">
+   <div>
+    <div style="display:flex; justify-content: space-between;"><h2>Recent Categories</h2> <button id="all">All</button></div> 
+    <div id="content"></div>
+  </div>
+  
+  
+  
+   <div>
+        <h2>Total spent</h2>
+        <h1>155445</h1>
+        <p>Transaction.Month 2026</p>
+        <hr>
+        <h2>Spending by category</h2>
+        <p>Food</p>
+        <p>Bills</p>
+        <p>Entertainment</p>
+        <p>Shopping</p>
+        <p>Health</p>
+        <p>Transport</p>
+    </div>
+
+    <script>
+
+    let data=new Array();
+    document.getElementById('date').value=new Date().toLocaleDateString();
+    let form=document.getElementById('form');
+    form.addEventListener('submit',(e)=>{
+         e.preventDefault();
+        let description=document.getElementById('desc').value;
+        let amt=document.getElementById('amount').value;
+        let cate=document.getElementById('category').value;
+        let dt=document.getElementById('date').value;
+        let obj={desc:description, amount:amt,category:cate,date:dt};
+        if(description && (Number(amt)>0) && cate){
+           console.log(obj);
+           data.push(obj)
+        }else
+          alert('You must feel all the blocks');
+       
+          console.log(data);
+          
+       
+    })
+        
+    document.getElementById('all').addEventListener('click',(e)=>{
+        console.log(data);
+        let st="";
+        data.forEach((ele)=>{
+            console.log(ele);
+            
+             st+=`<p>${ele.desc} :: ${ele.amount} ::  ${ele.date}::  ${ele.category}</p>`;
+        })
+
+        document.getElementById('content').innerHTML=st;
+    })
+    
+    // function cal(arr){
+    //     arr.forEach((ele)=>{
+    //      if(ele.category=="Food")
+    //     });
+    // }
+
+    </script>
+</div>
+</body>
+</html>

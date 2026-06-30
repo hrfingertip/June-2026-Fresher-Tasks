@@ -1,0 +1,142 @@
+<!--
+    Name: Mallikarjun Reddy
+    Mobile no: 9972555457
+    email id: reddymallikarjunreddy87@gmail.com
+-->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Parking Fee Calculator</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        .container{
+            max-width:500px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+        }
+
+        select,
+        input,
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #result{
+            margin-top:20px;
+            padding:15px;
+            background:#eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>
+         Name: Mallikarjun Reddy<br>
+    Mobile no: 9972555457<br>
+    email id: reddymallikarjunreddy87@gmail.com<br>
+    </p>
+<div class="container">
+
+    <h2>Parking Fee Calculator</h2>
+
+    <label>Vehicle Type</label>
+    <select id="vehicle">
+        <option value="bike">Bike</option>
+        <option value="car">Car</option>
+        <option value="suv">SUV</option>
+    </select>
+
+    <label>Entry Time</label>
+    <input type="datetime-local" id="entry">
+
+    <label>Exit Time</label>
+    <input type="datetime-local" id="exit">
+
+    <button onclick="calculateFee()">
+        Calculate Fee
+    </button>
+
+    <div id="result">
+        Total Fee: ₹0
+    </div>
+</div>
+
+
+
+<script>
+
+function calculateFee(){
+
+    let vehicle = document.getElementById("vehicle").value;
+    let entry = new Date(document.getElementById("entry").value);
+    let exit = new Date(document.getElementById("exit").value);
+
+    if(exit <= entry){
+        alert("Exit time must be after Entry time");
+        return;
+    }
+
+    let hours = Math.ceil((exit - entry) / (1000 * 60 * 60));
+
+    let firstHour;
+    let extraHour;
+
+    if(vehicle === "bike"){
+        firstHour = 20;
+        extraHour = 15;
+    }
+    else if(vehicle === "car"){
+        firstHour = 50;
+        extraHour = 30;
+    }
+    else{
+        firstHour = 70;
+        extraHour = 40;
+    }
+
+    let fee = firstHour;
+
+    if(hours > 1){
+        fee += (hours - 1) * extraHour;
+    }
+
+    document.getElementById("result").innerHTML = `
+        Vehicle: ${vehicle}<br>
+        Hours: ${hours}<br>
+        Total Fee: ₹${fee}
+    `;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Order</title>
+    <style>
+        #vidya{
+            display: flex;
+            justify-content: center;
+        }
+
+    </style>
+</head>
+<body>
+  
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Create Order</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:20px;
+        }
+
+        table{
+            border-collapse: collapse;
+            width:700px;
+            margin-top:20px;
+        }
+
+        table,th,td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+
+        button{
+            width: 20px;
+            height:20px;
+            font-size:18px;
+        }
+
+        input{
+            width:40px;
+            text-align:center;
+        }
+
+        h3{
+            margin-top:30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Create Order</h2>
+
+<p>Select a category, set quantities and review the order total.</p> <hr>
+
+<label>Product Category :</label>
+
+<select>
+    <option>Beverages</option>
+    <option>Snacks</option>
+</select>
+
+<table>
+
+<tr>
+    <th>Product</th>
+    <th>Unit Price</th>
+    <th>Quantity</th>
+    <th>Line Total</th>
+</tr>
+
+<tr>
+
+<td>Coffee Beans (250g)</td>
+
+<td>450</td>
+
+<td>
+<button onclick="changeQty(0,-1)">-</button>
+
+<input id="qty0" value="1" readonly>
+
+<button onclick="changeQty(0,1)">+</button>
+
+</td>
+
+<td id="total0">450</td>
+
+</tr>
+
+<tr>
+
+<td>Green Tea (25 Bags)</td>
+
+<td>180</td>
+
+<td>
+
+<button onclick="changeQty(1,-1)">-</button>
+
+<input id="qty1" value="1" readonly>
+
+<button onclick="changeQty(1,1)">+</button>
+
+</td>
+
+<td id="total1">180</td>
+
+</tr>
+
+<tr>
+
+<td>Orange Juice (1L)</td>
+
+<td>120</td>
+
+<td>
+
+<button onclick="changeQty(2,-1)">-</button>
+
+<input id="qty2" value="1" readonly>
+
+<button onclick="changeQty(2,1)">+</button>
+
+</td>
+
+<td id="total2">120</td>
+
+</tr>
+
+<tr>
+
+<td>Cola (1L)</td>
+
+<td>90</td>
+
+<td>
+
+<button onclick="changeQty(3,-1)">-</button>
+
+<input id="qty3" value="1" readonly>
+
+<button onclick="changeQty(3,1)">+</button>
+
+</td>
+
+<td id="total3">90</td>
+
+</tr>
+
+</table>
+
+<h3>Order Summary</h3>
+
+<table>
+
+<tr>
+<th>Items Selected</th>
+<td id="items"></td>
+</tr>
+
+<tr>
+<th>Subtotal</th>
+<td id="subtotal"></td>
+</tr>
+
+<tr>
+<th>GST (5%)</th>
+<td id="gst"></td>
+</tr>
+
+<tr>
+<th>Grand Total</th>
+<td id="grand"></td>
+</tr>
+
+</table>
+
+<script>
+
+let prices=[450,180,120,90];
+
+let qty=[1,1,1,1];
+
+function changeQty(index,value){
+
+    qty[index]+=value;
+
+    if(qty[index]<0)
+        qty[index]=0;
+
+    document.getElementById("qty"+index).value=qty[index];
+
+    document.getElementById("total"+index).innerHTML=qty[index]*prices[index];
+
+    orderSummary();
+
+}
+
+function orderSummary(){
+
+    let items=0;
+    let subtotal=0;
+
+    for(let i=0;i<prices.length;i++){
+
+        items+=qty[i];
+
+        subtotal+=qty[i]*prices[i];
+
+    }
+
+    let gst=subtotal*0.05;
+
+    let grand=subtotal+gst;
+
+    document.getElementById("items").innerHTML=items;
+
+    document.getElementById("subtotal").innerHTML="₹"+subtotal;
+
+    document.getElementById("gst").innerHTML="₹"+gst.toFixed(2);
+
+    document.getElementById("grand").innerHTML="₹"+grand.toFixed(2);
+
+}
+
+orderSummary();
+
+</script>
+
+email:vidyashreem086@gmail.com
+phone:7204013437
+name:Vidyashree M
+
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,120 @@
+.main-parent2{
+height: 300px;
+width: 450px;
+display: flex;
+flex-direction: row;
+gap: 8px;
+}
+.parent1{
+border: 1px solid black;
+height: 300px;
+width: 150px;
+display: flex;
+flex-direction: column;
+justify-content: space-around;
+align-items: center;
+}
+.child11{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.high{
+    border: 1px solid black;
+    width: 40px;
+    height: 20px;
+}
+.Medium{
+    border: 1px solid black;
+    width: 60px;
+    height: 20px;
+}
+.Low{
+    border: 1px solid black;
+    width: 40px;
+    height: 20px;
+}
+.child12{
+border: 1px solid black;
+height: 60px;
+width: 130px;
+}
+.high1{
+    border: 1px solid black;
+    width: 40px;
+    height: 20px;
+}
+.Medium1{
+    border: 1px solid black;
+    width: 60px;
+    height: 20px;
+}
+.child13{
+border: 1px solid black;
+height: 60px;
+width: 130px;
+}
+.child14{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.parent2{
+border: 1px solid black;
+height: 300px;
+width: 150px;
+display: flex;
+flex-direction: column;
+justify-content: space-around;
+align-items: center;
+}
+.child21{
+border: 1px solid black;
+height: 70px;
+width: 130px;
+}
+.child22{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.child23{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+
+.parent3{
+border: 1px solid black;
+height: 300px;
+width: 150px;
+display: flex;
+flex-direction: column;
+justify-content: space-around;
+align-items: center;
+}
+.child31{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.child32{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.child33{
+border: 1px solid black;
+height: 50px;
+width: 130px;
+}
+.high3{
+    border: 1px solid black;
+    width: 40px;
+    height: 20px;
+}
+.Low3{
+    border: 1px solid black;
+    width: 60px;
+    height: 20px;
+}

@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#555;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#333;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#eee;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+}
+
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.total{
+    margin-top:20px;
+    font-size:20px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+    <div>
+        <h1>NAME-JEEVAN J H </h1>
+        <h1>PHN NO-8970459123 </h1>
+        <h1>Email-jeevanjh02@gmail.com</h1>
+    </div>
+
+<div class="container">
+
+<h2> Expense Tracker </h2>
+
+<input type="text" id="name" placeholder="Expense Name">
+
+<input type="number" id="amount" placeholder="Amount">
+
+<button onclick="addExpense()">Add Expense</button>
+
+<ul id="expenseList"></ul>
+
+<div class="total">
+Total: ₹ <span id="total">0</span>
+</div>
+
+</div>
+
+<script>
+
+let total = 0;
+
+function addExpense(){
+
+    let name = document.getElementById("name").value;
+    let amount = Number(document.getElementById("amount").value);
+
+    if(name=="" || amount<=0){
+        alert("Enter valid details");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        ${name} - ₹${amount}
+        <button class="delete" onclick="deleteExpense(this,${amount})">
+            Delete
+        </button>
+    `;
+
+    document.getElementById("expenseList").appendChild(li);
+
+    total += amount;
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("name").value="";
+    document.getElementById("amount").value="";
+}
+
+function deleteExpense(button,amount){
+
+    button.parentElement.remove();
+
+    total -= amount;
+
+    document.getElementById("total").innerText = total;
+
+}
+
+</script>
+
+</body>
+</html>

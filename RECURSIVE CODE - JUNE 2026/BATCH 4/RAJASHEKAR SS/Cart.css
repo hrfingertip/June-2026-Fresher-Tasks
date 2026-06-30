@@ -1,0 +1,31 @@
+
+.nav{
+    flex-direction: column-reverse;
+    flex-wrap: wrap;
+text-align: right;
+
+}
+#Order{
+margin: 0;
+padding: 0;
+flex-direction: row;
+flex-wrap: wrap;
+
+
+}
+.Full{
+
+flex-direction: column;
+flex-wrap: wrap;
+text-align: left;
+border: 10px;
+border-color: black;
+border-radius: 5%;
+
+}
+.Orderss{
+flex-direction: row;
+flex-wrap: wrap;
+text-align: left;
+
+}

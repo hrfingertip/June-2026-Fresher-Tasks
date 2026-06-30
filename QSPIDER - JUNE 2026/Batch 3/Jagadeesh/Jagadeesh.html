@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        #span {
+            display: flex;
+            gap:20px;
+        }
+        #span>button:hover{
+            color: green;
+        }
+        #heading{
+            margin-top: 50px;
+        }
+        #person{
+            color: black;
+            background-color: green;
+        }
+            span{
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+     <!-- Name=YELURU JAGADEESH CHOWDARY
+      phone=6302909509
+      email=bunuynani@gmail.com -->
+
+
+    <div id="heading">
+    <h1>PARKING FEE CALCUlATOR</h1>
+    <h1>Select a  Type Of Vehicle</h1>
+    </div>
+    <div id="span">
+
+        <button id="Two" onclick="two();">Two Wheeler</button>
+        <button id="car" onclick="car();">car</button>
+        <button id="suv" onclick="suv();">SUV/LARGE</button>
+    </div>
+    <h1>IF YOU WANT CHECK MORE THAN ONE HOUR YOU CHANGE THE HOURS VALUE IN INSPECT AND  YOU CAN CHECK</h1>
+    <h1 id="type"></h1>
+     <h1>Start the timing</h1>
+    <div id="time">00:00:00</div>
+
+    <button onclick="start()">Start</button>
+    <button onclick="stop(); fee();" >Stop</button>
+    <button onclick="reset()">Reset</button>
+    </div>
+        
+        <h1>ESTIMATED FEE</h1>
+        <h2 id="feeo"></h2>
+
+    <script>
+        
+        let ms = 0;
+        let sec = 0;
+        let min = 0;
+        let hr = 2; 
+        let timer = null;
+
+        function updateDisplay() {
+            let h = hr < 10 ? "0" + hr : hr;
+            let m = min < 10 ? "0" + min : min;
+            let s = sec < 10 ? "0" + sec : sec;
+
+            document.getElementById("time").innerText = h + ":" + m + ":" + s;
+        }
+
+        function start() {
+            if (timer !== null) return;
+
+            timer = setInterval(() => {
+                 sec++;
+                if (sec === 60) {
+                    sec = 0;
+                    min++;
+                }
+
+                if (min === 60) {
+                    min = 0;
+                    hr++;
+                }
+
+                updateDisplay();
+            }, 10);
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function reset() {
+            clearInterval(timer);
+            timer = null;
+            sec = 0;
+            min = 0;
+           hr=0;
+
+            updateDisplay();
+            none();
+        }
+        function car(){
+             document.getElementById("type").innerText = "You selected a Car";
+        }
+        function two(){
+             document.getElementById("type").innerText = "You selected a TWO WHEELER";
+        }
+        function suv(){
+             document.getElementById("type").innerText = "You selected a SUV/LARGE";
+        }
+          function fee(){
+            if(hr<=1){
+                document.getElementById("feeo").innerText = "®️50";
+                reset();
+            }else {
+                if(min>=0){
+                    hr+=1;
+                }
+                --hr;
+                fees=50;
+                 let ho=hr;
+                 for(let i=0;i<ho;i++)fees+=30;
+                 document.getElementById("feeo").innerText = "®️"+fees;
+                reset();
+            }
+          }
+          function none(){
+                document.getElementById("type").innerText ="Select a Vehicle type again";
+                }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+//Devika
+//devikareddy4002@gmail.com
+//9591209893 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parking Fee Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#faebd7;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+select,
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.result{
+    margin-top:15px;
+    line-height:1.8;
+}
+
+.total{
+    color:green;
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Parking Fee Calculator</h1>
+<p>Calculate parking charges based on vehicle type and parking duration</p>
+
+<div class="container">
+
+    <!-- Input Section -->
+    <div class="card">
+        <h2>Parking Details</h2>
+
+        <label>Vehicle Type</label>
+        <select id="vehicle">
+            <option value="bike">Bike</option>
+            <option value="car">Car</option>
+            <option value="suv">SUV</option>
+        </select>
+
+        <label>Entry Date & Time</label>
+        <input type="datetime-local" id="entry">
+
+        <label>Exit Date & Time</label>
+        <input type="datetime-local" id="exit">
+
+        <button onclick="calculateFee()">Calculate Fee</button>
+    </div>
+
+    <!-- Result Section -->
+    <div class="card">
+        <h2>Estimated Fee</h2>
+
+        <div class="total" id="totalFee">₹0</div>
+
+        <div class="result" id="result">
+            Enter parking details to calculate fee.
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const rates = {
+    bike:{
+        firstHour:20,
+        additionalHour:15,
+        dailyMax:150
+    },
+    car:{
+        firstHour:50,
+        additionalHour:30,
+        dailyMax:400
+    },
+    suv:{
+        firstHour:70,
+        additionalHour:40,
+        dailyMax:500
+    }
+};
+
+function calculateFee(){
+
+    const vehicle = document.getElementById("vehicle").value;
+    const entry = new Date(document.getElementById("entry").value);
+    const exit = new Date(document.getElementById("exit").value);
+
+    if(!entry.getTime() || !exit.getTime()){
+        alert("Please select entry and exit date/time");
+        return;
+    }
+
+    if(exit <= entry){
+        alert("Exit time must be after entry time");
+        return;
+    }
+
+    const diffMs = exit - entry;
+    const hours = Math.ceil(diffMs / (1000 * 60 * 60));
+
+    const rate = rates[vehicle];
+
+    let fee;
+
+    if(hours <= 1){
+        fee = rate.firstHour;
+    }else{
+        fee =
+            rate.firstHour +
+            (hours - 1) * rate.additionalHour;
+    }
+
+    fee = Math.min(fee, rate.dailyMax);
+
+    document.getElementById("totalFee").innerHTML = `₹${fee}`;
+
+    document.getElementById("result").innerHTML = `
+        <strong>Vehicle:</strong> ${vehicle.toUpperCase()} <br>
+        <strong>Total Duration:</strong> ${hours} Hour(s) <br>
+        <strong>First Hour:</strong> ₹${rate.firstHour} <br>
+        <strong>Additional Rate:</strong> ₹${rate.additionalHour}/hour <br>
+        <strong>Daily Max:</strong> ₹${rate.dailyMax} <br>
+        <hr>
+        <strong>Total Payable:</strong> ₹${fee}
+    `;
+}
+
+</script>
+
+</body>
+</html>

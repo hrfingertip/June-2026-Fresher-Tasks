@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .body{
+                margin: 0%;
+                padding: 0%;
+                
+            }
+            .flex{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                
+            }
+            .park{
+                width: 20%;
+                height: 70vh;
+                border: 1px solid black;
+                margin-right: 15px;
+                border-radius: 5%;
+            }
+            .charge{
+                width: 20%;
+                height: 70vh;
+                border: 1px solid black;
+                margin-right: 15px;
+                border-radius: 5%;
+            }
+            .display{
+                border: 1px solid blue;
+                border-radius: 10%;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="flex">
+        <div class="park">
+            <h1>Parking Details</h1>
+            <p>vehicle type</p>
+            <div class="type">
+                <button id="Two-wheeler" data-first="20" data-add="15" data-max="150" onclick="twoWheeler()">Two-wheeler</button>
+                <button id="car" data-first="50" data-add="30" data-max="400" onclick="Car()">car</button>
+                <button id="suv" data-first="70" data-add="40" data-max="500" onclick="Suv()">SUV</button>
+            </div>
+            <p> Enter Time in mins</p>
+            <input type="text" id="start" style="margin-bottom: 15px;">
+            <div class="display">
+                <h1 id="h1displayvehicle"></h1>
+                <h2 id="h2displayvehicle">first hour</h2>
+                <h2 id="h3displayvehicle">Extra Charge</h2>
+                <h3>Grace 15min</h3>
+            </div>
+        </div>
+        <div class="charge">
+            <h1>Estimated Fee</h1>
+            <h1 id="h1pay">$</h1>
+            <p class="parked"></p>
+            <hr>
+            <p style="color: red;">Coming Soon </p>
+            <h2>Fee Breakdown</h2>
+            <p>Total Duration</p>
+            <p>Billable hours</p>
+            <p>first hour</p>
+            <p>Extra</p>
+            <hr>
+            <h1 id="totalAmount">Total</h1>
+
+        </div>
+        </div>
+        <script>
+            let twoWheel= document.getElementById("Two-wheeler");
+
+            function twoWheeler(){
+                let TotalBill=0;
+                let firsthr=Number(twoWheel.dataset.first);
+                let addhr = Number(twoWheel.dataset.add);
+                let dailyMax = Number(twoWheel.dataset.max);  
+                document.getElementById("h1displayvehicle").innerText="Two wheeler card";
+                document.getElementById("h2displayvehicle").innerText="First Hour               $20";
+                document.getElementById("h3displayvehicle").innerText="Each Extra Hour          $15";
+                
+                let stTime =document.getElementById("start").value;
+                document.getElementById("h1pay").innerText=`${firsthr}`;
+                if(stTime>75){
+                    TotalBill=firsthr+addhr*Math.floor(stTime/60);
+                    document.getElementById("h1pay").innerText=`${TotalBill}`;
+                }
+                document.getElementById("totalAmount").innerText=`Total:${TotalBill}`;
+
+            }
+            function Car(){
+                let TotalBill=0;
+                let firsthr=Number(car.dataset.first);
+                let addhr = Number(car.dataset.add);
+                let dailyMax = Number(car.dataset.max);  
+                document.getElementById("h1displayvehicle").innerText="Two wheeler card";
+                document.getElementById("h2displayvehicle").innerText="First Hour               $50";
+                document.getElementById("h3displayvehicle").innerText="Each Extra Hour          $30";
+                
+                let stTime =document.getElementById("start").value;
+                document.getElementById("h1pay").innerText=`${firsthr}`;
+                if(stTime>75){
+                    TotalBill=firsthr+addhr*Math.floor(stTime/60);
+                    document.getElementById("h1pay").innerText=`${TotalBill}`;
+                }
+                                document.getElementById("totalAmount").innerText=`Total:${TotalBill}`;
+
+
+            }
+            function Suv(){
+                let TotalBill=0;
+                let firsthr=Number(suv.dataset.first);
+                let addhr = Number(suv.dataset.add);
+                let dailyMax = Number(suv.dataset.max);  
+                document.getElementById("h1displayvehicle").innerText="Two wheeler card";
+                document.getElementById("h2displayvehicle").innerText="First Hour               $70";
+                document.getElementById("h3displayvehicle").innerText="Each Extra Hour          $40";
+                
+                let stTime =document.getElementById("start").value;
+                document.getElementById("h1pay").innerText=`${firsthr}`;
+                if(stTime>75){
+                    TotalBill=firsthr+addhr*Math.floor(stTime/60);
+                    document.getElementById("h1pay").innerText=`${TotalBill}`;
+                }
+                document.getElementById("totalAmount").innerText=`Total:${TotalBill}`;
+            }
+        </script>
+    </body>
+</html>

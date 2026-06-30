@@ -1,0 +1,91 @@
+<applet><!DOCTYPE html>
+<html>
+<head>
+    <h1>Supriya Suresh Naik</h1>
+    <h1>naiksupriya059@gmail.com</h1>
+    <h1>8073289329</h1>
+
+<title>Food Order</title>
+
+<style>
+
+body{font-family:Arial}
+
+.item{
+border:1px solid;
+padding:15px;
+margin:10px
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<h2>Food Ordering</h2>
+
+
+<div class="item">
+cofee beans ₹200
+<button onclick="add(200)">Add</button>
+</div>
+
+
+<div class="item">
+green tea ₹100
+<button onclick="add(100)">Add</button>
+</div>
+
+
+<div class="item">
+orange juice₹50
+<button onclick="add(50)">Add</button>
+</div>
+
+
+<h3 id="show">
+Total ₹0
+</h3>
+
+
+<button onclick="order()">
+Place Order
+</button>
+
+
+<script>
+
+
+let total=0;
+
+
+function add(price){
+
+total+=price;
+
+show.innerHTML="Total ₹"+total;
+
+}
+
+
+function order(){
+
+alert(
+"Order Placed\nAmount ₹"+total
+);
+
+}
+
+
+</script>
+
+
+</body>
+</html></applet>
+
+
+
+
+

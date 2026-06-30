@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+          
+</head>
+<body>
+
+    <h1>Name:Iranna Ammanagi
+        contact no:8088150688
+        email:irannaammanagi27gmail.com
+    </h1>
+    <h1>Parking Fee Calculator</h1>
+    <p>work out the charge from entry and exit time and the vehicle type</p>
+    <div class="container">
+        <section class="form-panel">
+            <h4>Parking details</h4>
+            <label for="vehicleType">Vehicle type</label>
+            <select id="vehicleType">
+                <option value="twoWheeler">Two wheeler</option>
+                <option value="car" selected>Car</option>
+                <option value="suv">SUV / Large</option>
+            </select>
+
+            <label for="entryTime">Entry time and date</label>
+        <input type="datetime-local" id="entryTime">
+
+            <label for="exitTime">Exit time and date</label>
+          <input type="datetime-local" id="exitTime">
+
+  <button id="calculateBtn" type="button">Calculate Fee</button>
+
+            <div class="rate-card">
+             <p><strong>Rate card</strong></p>
+        <p>Two wheeler: first hour $30, each additional hour $20, daily cap $200</p>
+             <p>Car: first hour $50, each additional hour $30, daily cap $400</p>
+                <p>SUV / Large: first hour $80, each additional hour $50, daily cap $600</p>
+            <p>Grace period: 15 minutes free</p>
+            </div>
+        </section>
+
+        <aside class="results-panel">
+            <h2>Estimated fee</h2>
+            <p id="totalFee" class="summary">Amount will be shown here</p>
+
+            <div class="breakdown">
+                <p><strong>Fee breakdown</strong></p>
+        <p>Total duration: <span id="durationText">         </span></p>
+                    <p>Rounded hours: <span id="roundedHours">         </span></p>
+             <p>First hour charge<span id="firstHourCharge">      </span></p>
+                  <p>Extra hours charge <span id="extraHourCharge">        </span></p>
+                <p>Daily cap applied<span id="dailyCapApplied">         </span></p>
+             <p>Total payable: <span id="totalPayable">              </span></p>
+            </div>
+        </aside>
+    </div>
+    <script>
+        const rates = {
+            twoWheeler: { firstHour: 20, extraHour: 15, dailyCap: 150 },
+            car:{ firstHour: 50, extraHour: 30, dailyCap: 400 },
+            suv:{ firstHour: 70, extraHour: 40, dailyCap: 500 }
+        };
+        const entryInput = document.getElementById('entryTime');
+        const exitInput = document.getElementById('exitTime');
+
+        const typeSelect = document.getElementById('vehicleType');
+            const calculateBtn = document.getElementById('calculateBtn');
+        const totalFee = document.getElementById('totalFee');
+
+        const durationText = document.getElementById('durationText');
+        const roundedHoursText = document.getElementById('roundedHours');
+             const firstHourChargeText = document.getElementById('firstHourCharge');
+        const extraHourChargeText = document.getElementById('extraHourCharge');
+
+        const dailyCapAppliedText = document.getElementById('dailyCapApplied');
+        const totalPayableText = document.getElementById('totalPayable');
+
+        calculateBtn.addEventListener('click', () => {
+            const entryDate = new Date(entryInput.value);
+
+            const exitDate = new Date(exitInput.value);
+            const vehicleType = typeSelect.value;
+
+            const rate = rates[vehicleType];
+
+        
+            const totalMinutes = Math.round((exitDate - entryDate) / 60000);
+            durationText.textContent = formatDuration(totalMinutes);
+
+            if (totalMinutes <= 15) {
+                totalFee.textContent = '$0 (within grace period)';
+                roundedHoursText.textContent = '0';
+                 firstHourChargeText.textContent = '$0';
+
+                extraHourChargeText.textContent = '$0';
+
+                dailyCapAppliedText.textContent = '$0';
+                  totalPayableText.textContent = '$0';
+                return;
+            }
+
+            const days = Math.floor(totalMinutes / 1440);
+            const remainderMinutes = totalMinutes % 1440;
+            let fee = 0;
+              let roundedHours = 0;
+
+            let firstHourCharge = 0;
+            let extraHourCharge = 0;
+             let dailyCapApplied = 0;
+
+            fee += days * rate.dailyCap;
+            if (days > 0) {
+                dailyCapApplied += days * rate.dailyCap;
+            }
+
+            if (remainderMinutes > 0) {
+                if (remainderMinutes <= 15) {
+
+                } else {
+                    roundedHours = Math.ceil(remainderMinutes / 60);
+                        firstHourCharge = rate.firstHour;
+                    extraHourCharge = Math.max(0, roundedHours - 1) * rate.extraHour;
+                        let remainderFee = firstHourCharge + extraHourCharge;
+                    if (remainderFee > rate.dailyCap) {
+                        remainderFee = rate.dailyCap;
+                        dailyCapApplied += rate.dailyCap;
+                    }
+                    fee += remainderFee;
+                }
+            }
+
+                  totalFee.textContent = '$' + fee;
+            roundedHoursText.textContent = roundedHours.toString();
+                 firstHourChargeText.textContent = '$' + firstHourCharge;
+            extraHourChargeText.textContent = '$' + extraHourCharge;
+            dailyCapAppliedText.textContent = '$' + dailyCapApplied;
+            totalPayableText.textContent = '$' + fee;
+        });
+
+        function formatDuration(totalMinutes) {
+            const days = Math.floor(totalMinutes / 1440);
+            const hours = Math.floor((totalMinutes % 1440) / 60);
+            const minutes = totalMinutes % 60;
+            const parts = [];
+            if (days) parts.push(`${days} day${days === 1 ? '' : 's'}`);
+            if (hours) parts.push(`${hours} hour${hours === 1 ? '' : 's'}`);
+            if (minutes) parts.push(`${minutes} minute${minutes === 1 ? '' : 's'}`);
+            return parts.length ? parts.join(', ') : '0 minutes';
+        }
+    </script>
+</body>
+</html>

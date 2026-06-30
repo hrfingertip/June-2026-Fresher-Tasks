@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="task.css">
+</head>
+<body>
+    <p>Name:Tanushree T</p>
+    <p>Email:tanutanut13@gmail.com</p>
+    <p>Ph no:6362879959</p>
+    <!-- <label for="task title"></label> -->
+     <section class="full">
+     <section class="nav">
+        <input type="text" placeholder="New task title" id="task">
+
+        <label for="priority" id="priority"></label>
+        <select>
+            <option>Priority:Medium</option>
+            <option>Priority:low</option>
+            <option>Priority:high</option>
+        </select>
+        <button id="button">+Add</button>
+        <div class="new">
+            <label for="filetr">FILTER BY PRIORITY</label>
+            <br>
+            <select>
+                <option>All</option>
+                <option>To Do</option>
+                <option>In progress</option>
+                <option>Done</option>
+            </select>
+        </div>
+    </section>
+    <br>
+    <section class="main">
+    <section class="section">
+        <h2 id="todo">To Do</h2>
+        <div class="Progess">
+            <h4>Design login page</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <div class="Progess">
+            <h4>Set up database schema</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <div class="Progess">
+            <h4>Write API documentation</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <br>
+        <button>+Add task</button>
+    </section>
+    <section class="section">
+        <h2 id inprogress>In Progress</h2>
+        <div class="Progess">
+            <h4>Implement auth flow</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <div class="Progess">
+            <h4>Build dashboard UI</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <br>
+        <button>+Add task</button>
+    </section>
+    
+    <section class="section">
+        <h2 id="done">Done</h2>
+        <div class="Progess">
+            <h4>Deploy to staging</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <div class="Progess">
+            <h4>Fix navbar responsiveness</h4>
+            <select>
+                <option>Medium</option>
+                <option>low</option>
+                <option>high</option>
+            </select>
+        </div>
+        <br>
+        <button>+Add task</button>
+    </section>
+    </section>
+    </section>
+    
+    <script>
+        let task=document.getElementById(task).value;
+        if(task=="")
+    {
+        alert("please enter the task");
+        return;
+    }
+    const Columns=[
+        {id:"todo",title:"To Do"},
+        {id:"inprogress",title:"In Progress"},
+        {id:"done", title:"Done"},
+];
+    function Add(){
+        let add=document.getElementById(button);
+    }
+    On
+    </script>
+</body>
+</html>

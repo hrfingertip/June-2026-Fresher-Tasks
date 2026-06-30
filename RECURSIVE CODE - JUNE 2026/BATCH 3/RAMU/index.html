@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Creation Section</title>
+</head>
+<body>
+
+    <h1>Create Order</h1>
+    <p>Select a category, set quantities, and review the order total</p>
+
+    <label for="category">Product Category:</label>
+    <select id="category">
+        <option value="">-- Please select a category --</option>
+        <option value="Beverages">Beverages</option>
+        <option value="Snacks">Snacks</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Bakery">Bakery</option>
+    </select>
+
+    <div id="products-container" style="display:none; margin-top: 1rem;">
+        <table border="1" cellspacing="0" cellpadding="8" width="100%">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Line Total</th>
+                </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+        </table>
+    </div>
+
+    <div id="order-summary" style="display:none; margin-top: 1rem;">
+        <h2>Order Summary</h2>
+        <p id="summary-items">Items selected: 0</p>
+        <p id="summary-subtotal">Subtotal: 0</p>
+        <p id="summary-gst">GST: 0</p>
+        <p id="summary-total">Grand total: 0</p>
+    </div>
+
+    <button id="create-order-btn" style="display:none; margin-top: 1rem;">Create Order</button>
+
+<script>
+    const PRODUCTS = [
+        { id: 1, name: "beans", category: "Beverages", unitPrice: 450 },
+        { id: 2, name: "green tea", category: "Beverages", unitPrice: 50 },
+        { id: 3, name: "cocacola", category: "Beverages", unitPrice: 45 },
+        
+    ];
+
+    const GST_RATE = 0.05;
+    const order = {};
+
+    const categorySelect = document.getElementById('category');
+    const productsContainer = document.getElementById('products-container');
+    const productRows = document.getElementById('product-rows');
+    const summaryItems = document.getElementById('summary-items');
+    const summarySubtotal = document.getElementById('summary-subtotal');
+    const summaryGst = document.getElementById('summary-gst');
+    const summaryTotal = document.getElementById('summary-total');
+    const orderSummary = document.getElementById('order-summary');
+    const createOrderBtn = document.getElementById('create-order-btn');
+
+    categorySelect.addEventListener('change', function() {
+        const selectedCategory = categorySelect.value;
+        if (!selectedCategory) {
+            productsContainer.style.display = 'none';
+            orderSummary.style.display = 'none';
+            createOrderBtn.style.display = 'none';
+            productRows.innerHTML = '';
+            return;
+        }
+
+        const filtered = PRODUCTS.filter(product => product.category === selectedCategory);
+        productRows.innerHTML = '';
+        filtered.forEach(product => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${product.name}</td>
+                <td>${product.unitPrice.toFixed(2)}</td>
+                <td>
+                    <button type="button" data-id="${product.id}" class="quantity-button" data-action="decrease">-</button>
+                    <span id="qty-${product.id}">0</span>
+                    <button type="button" data-id="${product.id}" class="quantity-button" data-action="increase">+</button>
+                </td>
+                <td><span id="line-${product.id}">0.00</span></td>
+            `;
+            productRows.appendChild(row);
+        });
+
+        productsContainer.style.display = 'block';
+        orderSummary.style.display = 'block';
+        createOrderBtn.style.display = 'inline-block';
+        updateSummary();
+    });
+
+    productRows.addEventListener('click', function(event) {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const productId = Number(button.dataset.id);
+        const action = button.dataset.action;
+        if (!productId || !action) return;
+
+        const currentQty = order[productId] || 0;
+        if (action === 'increase') {
+            order[productId] = currentQty + 1;
+        } else if (action === 'decrease' && currentQty > 0) {
+            order[productId] = currentQty - 1;
+        }
+        const quantityElement = document.getElementById(`qty-${productId}`);
+        const lineElement = document.getElementById(`line-${productId}`);
+        const product = PRODUCTS.find(item => item.id === productId);
+        const lineTotal = (order[productId] || 0) * product.unitPrice;
+        quantityElement.textContent = order[productId] || 0;
+        lineElement.textContent = lineTotal.toFixed(2);
+        updateSummary();
+    });
+
+    function updateSummary() {
+        const selectedItems = Object.values(order).reduce((sum, qty) => sum + qty, 0);
+        const subtotal = Object.entries(order).reduce((sum, [id, qty]) => {
+            const product = PRODUCTS.find(item => item.id === Number(id));
+            return sum + (product ? product.unitPrice * qty : 0);
+        }, 0);
+        const gst = subtotal * GST_RATE;
+        const grandTotal = subtotal + gst;
+
+        summaryItems.textContent = `Items selected: ${selectedItems}`;
+        summarySubtotal.textContent = `Subtotal: ${subtotal.toFixed(2)}`;
+        summaryGst.textContent = `GST: ${gst.toFixed(2)}`;
+        summaryTotal.textContent = `Grand total: ${grandTotal.toFixed(2)}`;
+    }
+
+    createOrderBtn.addEventListener('click', function() {
+        const selectedProducts = Object.entries(order)
+            .filter(([_, qty]) => qty > 0)
+            .map(([id, qty]) => {
+                const product = PRODUCTS.find(item => item.id === Number(id));
+                return product ? `${product.name} x ${qty}` : null;
+            })
+            .filter(Boolean);
+
+        if (selectedProducts.length === 0) {
+            alert('Please select at least one product.');
+            return;
+        }
+
+        const subtotal = Object.entries(order).reduce((sum, [id, qty]) => {
+            const product = PRODUCTS.find(item => item.id === Number(id));
+            return sum + (product ? product.unitPrice * qty : 0);
+        }, 0);
+        const gst = subtotal * GST_RATE;
+        const grandTotal = subtotal + gst;
+
+        alert(`Order created:\n${selectedProducts.join('\n')}\n\nSubtotal: ${subtotal.toFixed(2)}\nGST: ${gst.toFixed(2)}\nGrand Total: ${grandTotal.toFixed(2)}`);
+    });
+</script>
+</body>
+
+<footer>
+    <p>Name : Kathi Ramu</p>
+    <p>Email: ramukathi18@gmail.com</p>
+    <p>Conatct : 6302599608</p>
+</footer>
+</html>
