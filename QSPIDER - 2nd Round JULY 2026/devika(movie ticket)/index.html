@@ -1,0 +1,78 @@
+Devika Reddy
+devikareddy4002@gmail.com
+9591209893 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINESEAT</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>CINESEAT</h1>
+
+<div class="container">
+
+    <div class="left">
+
+        <h2>Select Seats</h2>
+
+        <div id="seats"></div>
+
+        <br>
+
+        <div class="legend">
+
+            <div><span class="box available"></span> Available</div>
+            <div><span class="box selected"></span> Selected</div>
+            <div><span class="box held"></span> Held</div>
+            <div><span class="box booked"></span> Booked</div>
+
+            <br><br>
+
+            <b>
+                Premium ₹350 |
+                Standard ₹250 |
+                Economy ₹150
+            </b>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <h2>Your Selection</h2>
+
+        <p>🎬 Interstellar - Screen 1</p>
+
+        <p id="seatList">Seats :</p>
+
+        <p id="subtotal">Subtotal : ₹0</p>
+
+        <p id="fee">Convenience Fee : ₹0</p>
+
+        <p id="gst">GST : ₹0</p>
+
+        <h3 id="total">Total : ₹0</h3>
+
+        <p id="timer"></p>
+
+        <button onclick="holdSeats()">
+            Hold Seats & Continue
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

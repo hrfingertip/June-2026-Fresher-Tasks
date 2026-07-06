@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINESEAT - A Movie Ticket Booking Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <h1>CINESEAT - Movie Ticket Booking Platform</h1>
+        <p>Select your seats, book safely, and cancel tickets when needed.</p>
+    </header>
+    <main>
+        <div class="row">
+            <section class="card">
+                <h2>Seat Map</h2>
+                <div class="legend">
+                    <span><span class="box" style="background:#4c00ff"></span>Premium - 350</span>
+                    <span><span class="box" style="background:#b9e724"></span>Standard - 250</span>
+                    <span><span class="box" style="background:#15bc52"></span>Economy - 150</span>
+                    <span><span class="box" style="background:#00d0ff"></span>Booked</span>
+                </div>
+                <div class="seat-map" id="seatMap"></div>
+                <p><strong>Selected Seats:</strong> <span id="selectedList">None</span></p>
+                <p><strong>Sub Total:</strong> ₹<span id="subTotal">0</span></p>
+                <p><strong>Convenience Fee:</strong> ₹<span id="convenienceFee">0</span></p>
+                <p><strong>GST (5%):</strong> ₹<span id="gstAmount">0</span></p>
+                <p><strong>Total Price:</strong> ₹<span id="totalPrice">0</span></p>
+                <p><strong>Booking Timer:</strong> <span id="timerDisplay">None</span></p> <br>
+                <button class="primary" id="confirmBtn" disabled>Confirm Booking</button>
+            </section>
+            <section class="card">
+                <h2>Booking Status</h2>
+                <div class="status" id="bookingStatus">No seats selected yet.</div>
+                <h2>Cancel Ticket</h2>
+                <label for="cancelInput">Enter seat numbers  (e.g., A1, B3)</label>
+                <input id="cancelInput" placeholder="A1, B3" /> <br><br>
+                <button class="primary" id="cancelBtn">Cancel Ticket</button>
+                <p style="margin-top: 16px;"><strong>Booked Seats:</strong> <span id="bookedSeatsDisplay">None</span></p>
+            </section>
+        </div> <br>
+        <footer>
+            <p>Name: <strong> Ramu Kathi</strong></p>
+            <p>Email:<strong>ramukathi18@gmail.com</strong></p>
+            <p>Mobile: <strong>6302599608</strong></p>
+        </footer>
+    </main>
+    <script>
+        const seatData = [];
+        const showRows = ['A', 'B', 'C', 'D', 'E'];
+        const seatCount = 8;
+        const classPrices = { premium: 350, standard: 250, economy: 150 };
+        const convenienceFee = 25;
+        const gstRate = 0.05;
+        const initialBooked = [];
+        const selectedSeats = new Set();
+        const bookedSeats = new Set(initialBooked);
+        const bookingTimers = new Map();
+
+        const seatMapEl = document.getElementById('seatMap');
+        const selectedListEl = document.getElementById('selectedList');
+        const subTotalEl = document.getElementById('subTotal');
+        const convenienceFeeEl = document.getElementById('convenienceFee');
+        const gstAmountEl = document.getElementById('gstAmount');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const bookingStatusEl = document.getElementById('bookingStatus');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const cancelInput = document.getElementById('cancelInput');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const bookedSeatsDisplay = document.getElementById('bookedSeatsDisplay');
+        const timerDisplayEl = document.getElementById('timerDisplay');
+
+        function getSeatClass(rowIndex) {
+            if (rowIndex === 0) return 'premium';
+            if (rowIndex === 1) return 'standard';
+            return 'economy';
+        }
+
+        function formatTime(ms) {
+            const totalSeconds = Math.ceil(ms / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function expireBooking(seat) {
+            const timer = bookingTimers.get(seat);
+            if (timer) {
+                clearTimeout(timer.timeoutId);
+                bookingTimers.delete(seat);
+            }
+            if (bookedSeats.has(seat)) {
+                bookedSeats.delete(seat);
+                renderSeats();
+                bookingStatusEl.textContent = `Booking expired: ${seat} has been unblocked.`;
+            }
+        }
+
+        function clearBookingTimer(seat) {
+            const timer = bookingTimers.get(seat);
+            if (timer) {
+                clearTimeout(timer.timeoutId);
+                bookingTimers.delete(seat);
+            }
+        }
+
+        function updateTimerDisplay() {
+            if (bookingTimers.size === 0) {
+                timerDisplayEl.textContent = 'None';
+                return;
+            }
+
+            const now = Date.now();
+            const expired = [];
+            const lines = [];
+
+            bookingTimers.forEach((data, seat) => {
+                const remaining = data.expiry - now;
+                if (remaining <= 0) {
+                    expired.push(seat);
+                } else {
+                    lines.push(`${seat}: ${formatTime(remaining)}`);
+                }
+            });
+
+            if (expired.length) {
+                expired.forEach(seat => {
+                    const data = bookingTimers.get(seat);
+                    if (data) {
+                        clearTimeout(data.timeoutId);
+                        bookingTimers.delete(seat);
+                    }
+                    bookedSeats.delete(seat);
+                });
+                renderSeats();
+                bookingStatusEl.textContent = `Booking expired: ${expired.join(', ')} has been unblocked.`;
+            }
+
+            timerDisplayEl.textContent = lines.length ? lines.join(' | ') : 'None';
+        }
+
+        function renderSeats() {
+            seatMapEl.innerHTML = '';
+            seatData.length = 0;
+            showRows.forEach((row, rowIndex) => {
+                const seatClass = getSeatClass(rowIndex);
+                for (let num = 1; num <= seatCount; num++) {
+                    const label = `${row}${num}`;
+                    const seat = {
+                        label,
+                        seatClass,
+                        price: classPrices[seatClass],
+                        booked: bookedSeats.has(label)
+                    };
+                    seatData.push(seat);
+                    const button = document.createElement('button');
+                    button.textContent = label;
+                    button.type = 'button';
+                    button.className = `seat ${seatClass}`;
+                    if (seat.booked) {
+                        button.classList.add('booked');
+                        button.disabled = true;
+                    }
+                    button.dataset.seat = label;
+                    button.addEventListener('click', () => toggleSelection(label, button));
+                    seatMapEl.appendChild(button);
+                }
+            });
+            updateStatus();
+        }
+
+        function toggleSelection(label, button) {
+            if (bookedSeats.has(label)) return;
+            if (selectedSeats.has(label)) {
+                selectedSeats.delete(label);
+                button.classList.remove('selected');
+            } else {
+                selectedSeats.add(label);
+                button.classList.add('selected');
+            }
+            updateStatus();
+        }
+
+        function updateStatus(message) {
+            const seats = Array.from(selectedSeats).sort();
+            if (seats.length === 0) {
+                selectedListEl.textContent = 'None';
+                subTotalEl.textContent = '0';
+                convenienceFeeEl.textContent = '0';
+                gstAmountEl.textContent = '0';
+                totalPriceEl.textContent = '0';
+                confirmBtn.disabled = true;
+                bookingStatusEl.textContent = message || 'No seats selected yet.';
+            } else {
+                const subTotal = seats.reduce((sum, seatLabel) => {
+                    const seat = seatData.find(s => s.label === seatLabel);
+                    return sum + (seat ? seat.price : 0);
+                }, 0);
+                const gstAmount = Math.round((subTotal + convenienceFee) * gstRate);
+                const total = subTotal + convenienceFee + gstAmount;
+
+                selectedListEl.textContent = seats.join(', ');
+                subTotalEl.textContent = subTotal;
+                convenienceFeeEl.textContent = convenienceFee;
+                gstAmountEl.textContent = gstAmount;
+                totalPriceEl.textContent = total;
+                confirmBtn.disabled = false;
+                bookingStatusEl.textContent = `Selected seats: ${seats.join(', ')}.`;
+            }
+            bookedSeatsDisplay.textContent = bookedSeats.size ? Array.from(bookedSeats).sort().join(', ') : 'None';
+            updateTimerDisplay();
+        }
+
+        function confirmBooking() {
+            if (!selectedSeats.size) return;
+            selectedSeats.forEach(seat => {
+                bookedSeats.add(seat);
+                const expiry = Date.now() + 5 * 60 * 1000;
+                const timeoutId = setTimeout(() => expireBooking(seat), 5 * 60 * 1000);
+                bookingTimers.set(seat, { expiry, timeoutId });
+            });
+            selectedSeats.clear();
+            renderSeats();
+            bookingStatusEl.textContent = 'Booking confirmed. Seats are now marked as booked for 5 minutes.';
+        }
+
+        function cancelTicket() {
+            const raw = cancelInput.value.trim();
+            if (!raw) {
+                bookingStatusEl.textContent = 'Enter seat numbers to cancel.';
+                return;
+            }
+            const entries = raw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+            const failed = [];
+            entries.forEach(entry => {
+                if (bookedSeats.has(entry)) {
+                    bookedSeats.delete(entry);
+                    clearBookingTimer(entry);
+                } else {
+                    failed.push(entry);
+                }
+            });
+            renderSeats();
+            if (failed.length) {
+                bookingStatusEl.textContent = `Could not cancel: ${failed.join(', ')}. Only booked seats can be cancelled.`;
+            } else {
+                bookingStatusEl.textContent = `Cancelled: ${entries.join(', ')}. Seats are now available.`;
+            }
+            cancelInput.value = '';
+        }
+
+        confirmBtn.addEventListener('click', confirmBooking);
+        cancelBtn.addEventListener('click', cancelTicket);
+
+        setInterval(updateTimerDisplay, 1000);
+        renderSeats();
+    </script>
+</body>
+</html>

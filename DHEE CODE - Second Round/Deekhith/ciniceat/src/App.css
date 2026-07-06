@@ -1,0 +1,123 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: #16181f;
+  border-bottom: 1px solid #262a35;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.brand-accent {
+  color: #ff4d67;
+}
+
+.navbar nav a {
+  color: #b7bcc9;
+  text-decoration: none;
+  margin-left: 24px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.navbar nav a:hover {
+  color: #fff;
+}
+
+.content {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.card {
+  background: #191b22;
+  border: 1px solid #262a35;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff4d67, #ff2e57);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #262a35;
+  color: #eaeaea;
+}
+
+.btn-danger {
+  background: #3a1f24;
+  color: #ff8a95;
+  border: 1px solid #5a2a32;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.muted {
+  color: #8a8f9c;
+  font-size: 14px;
+}
+
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.status-error {
+  background: #331c20;
+  color: #ff8a95;
+  border: 1px solid #5a2a32;
+}
+
+.status-success {
+  background: #17301f;
+  color: #7be0a0;
+  border: 1px solid #275a37;
+}

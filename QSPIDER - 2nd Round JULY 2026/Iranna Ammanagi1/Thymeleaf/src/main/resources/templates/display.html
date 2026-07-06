@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Cinemas</title>
+<style>
+ body{
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+  text-align:center;
+  }
+ .container{
+ display:flex;
+ justify-content:center;
+ gap:40px;
+ margin-top:20px;
+ }
+ .seat-grid{
+  display:grid;
+ grid-template-columns:repeat(4,70px);
+ gap:10px;
+ }
+.seat{
+  height:60px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  background:white;
+  }
+ .summary{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:250px;
+  }
+ </style>
+</head>
+<body>
+
+<h1>name:Iranna Ammanagi</h1>
+<h1>email:irannaammanagi27@gmail.com</h1>
+<h1>phno:8088150688</h1>
+<h1>cineseat</h1>
+<p>book your seat</p>
+<button>intesteller</button>
+<button>inception</button>
+<button>bune part to</button>
+<div class="container">
+    <div class="seat-grid" id="seatGrid"></div>
+    <div class="summary">
+        <h2>confirm and pay</h2>
+        <p><b>Seats name:</b>
+            <span id="selectedSeats">None</span></p>
+        <p><b>Total Seats:</b>
+            <span id="seatCount">0</span>  </p>
+            <p><b>convention fee</b>
+             <span id="conventionfee">0</span></p>
+             
+             <p><b>gst</b>
+             <span id="gst" >0</span></p>
+            
+        <p><b>Total Price:</b>
+            <span id="totalPrice">0</span>
+        </p>
+        <button onclick="clearSeats()">
+            seat held
+        </button>
+        <button onclick="bookSeats()">
+            confirm booking
+        </button>
+    </div>
+</div>
+<script>
+const rows = 10;
+const columns = ["A","B","C","D"];
+const bookedSeats = [
+    "1A","2B","3D","4A","5C"
+];
+let selectedSeats = new Set();
+const seatGrid =document.getElementById("seatGrid");
+function createSeats(){
+for(let row=1; row<=rows; row++){
+columns.forEach(col=>{
+            let seatId = row + col;
+            let btn =document.createElement("button");
+            btn.innerText = seatId;
+            btn.classList.add("seat");
+            if(col==="A" || col==="D"){
+                btn.classList.add("balcony");
+            }
+            if(bookedSeats.includes(seatId)){
+                btn.classList.add("front");
+                btn.disabled = true;
+            }
+            btn.addEventListener("click",()=>{
+                toggleSeat(seatId,btn);
+            });
+            seatGrid.appendChild(btn);
+        });
+    }
+}
+function toggleSeat(seatId,btn){
+    if(selectedSeats.has(seatId)){
+        selectedSeats.delete(seatId);
+        btn.classList.remove("selected");
+    }
+    else{
+        selectedSeats.add(seatId);
+        btn.classList.add("selected");
+    }
+    updateSummary();
+}
+function updateSummary(){
+    let seats = [...selectedSeats];
+    let total = 0;
+    seats.forEach(seat=>{
+        let col = seat.slice(-1);
+        if(col==="A" || col==="D"){
+            total += 650;
+        }
+        else{
+            total += 500;
+        }
+    });
+   document.getElementById("selectedSeats").innerText =seats.length ? seats.join(", ") : "None";
+   document.getElementById("seatCount").innerText = seats.length;
+   document.getElementById("conventionfee").innerText = seats.length*25;
+   let d= document.getElementById("gst").innerText =(total+seats.length*4)/180;
+   document.getElementById("totalPrice").innerText =total;
+}
+function clearSeats(){
+    selectedSeats.clear();
+    document.querySelectorAll(".seat")
+    .forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+    updateSummary();
+}
+function bookSeats(){
+    if(selectedSeats.size===0){
+        alert("Please select seats.");
+        return;
+    }
+    alert(
+        "Booking Confirmed\n\n" +
+        "Seats : " +
+        [...selectedSeats].join(", ")
+    );
+}
+createSeats();
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>movie booking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        .main {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .seat-section {
+            flex: 2;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .summary {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .front {
+            width: 500px;
+            text-align: center;
+            background: #fad996;
+            color: rgb(250, 163, 3);
+            padding: 8px;
+            border-radius: 20px;
+            margin: 20px auto;
+            font-weight: bold;
+        }
+
+        .seat-layout {
+            display: grid;
+            grid-template-columns: repeat(8, 70px);
+            gap: 15px 25px;
+            justify-content: center;
+        }
+
+        .seat {
+            width: 60px;
+            height: 40px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+        }
+        .booked {
+            background: #d9dde6 !important;
+            cursor: not-allowed;
+        }
+
+        .selected {
+            background: orange !important;
+            color: white;
+        }
+        .premium {
+            border: 2px solid orange !important;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .box {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .available {
+            background: white;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div align="center">
+            <h3>B.K Dinesh</h3>
+            <h3>8096327233</h3>
+            <h3>dineshbk5002@gmail.com</h3>
+            <br>
+            <h1>CINESEAT</h1>
+            <p>Booking Your Seat</p>
+        </div>
+        <div class="main">
+            <div class="seat-section">
+                <h4>Seat Layout</h4>
+                <div align="center"><h5>SCREEN</h5></div>
+                <div class="front"> __________________________________________</div>
+                <div id="seatLayout" class="seat-layout"></div>
+            </div>
+            <div class="summary">
+                <h3>Your selection</h3>
+            
+                <br>
+                <hr>
+                <br>
+                <p><b>Interstellar.Screen</b></p>
+                <div id="selectedSeats">
+                    <br>
+                    None</div>
+                <br>
+                <hr>
+                <div id="priceDetails">GST 18%</div>
+                <br>
+                <hr>
+                <br>
+                <h2>Total: ₹<span id="total">0</span></h2>
+                <div id="pay">
+                <button >Hold Seats & continue ></button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="legend">
+            <div><span class="box available"></span>Available </div>
+            <div><span class="box selected"></span> Selected</div>
+            <div><span class="box booked"></span>Standard(₹250)</div>
+            <div><span class="box premium"></span> Premium (₹350)</div>
+        </div>
+    </div>
+    <script>
+        const seatLayout = document.getElementById("seatLayout");
+        const selectedSeatsDiv = document.getElementById("selectedSeats");
+        const priceDetails = document.getElementById("priceDetails");
+        const totalSpan = document.getElementById("total");
+        const rows = 10;
+        const cols = ["A", "B", "C", "D","E","F", "G", "H"];
+        const bookedSeats = ["1A", "1D", "2B", "4C", "6D", "8C","4F","2G","6H","8G","10E"];
+        const premiumSeats = ["10A","10B", "10C", "10E", "10D", "10E", "10F","10G", "10H",
+         "9A","9B", "9C", "9E", "9D", "9E", "9F","9G", "9H", 
+         "8A","8B", "8C", "8E", "8D", "8E", "8F","8G", "8H",
+         "7A","7B", "7C", "7E", "7D", "7E", "7F","7G", "7H",
+        ];
+        let selectedSeats = [];
+        function renderSeats() {
+            seatLayout.innerHTML = "";
+            for (let row=1; row<=rows;row++) {
+                cols.forEach(col => {
+                    let seatNo=row+col;
+                    let seat=document.createElement("div");
+                    seat.classList.add("seat");
+                    seat.innerText=seatNo;
+                    if (bookedSeats.includes(seatNo)) {
+                        seat.classList.add("booked");
+                    }
+                    if (premiumSeats.includes(seatNo)) {
+                        seat.classList.add("premium");
+                    }
+                    if (!bookedSeats.includes(seatNo)) {
+                        seat.addEventListener("click", () => toggleSeat(seatNo, seat));
+                    }
+                    seatLayout.appendChild(seat);
+                });
+            }
+        }
+        function toggleSeat(seatNo, seatElement) {
+            if (selectedSeats.includes(seatNo)) {
+                selectedSeats=selectedSeats.filter(s => s !== seatNo);
+                seatElement.classList.remove("selected");
+            } else {
+                selectedSeats.push(seatNo);
+                seatElement.classList.add("selected");
+            }
+            updateSummary();
+        }
+        function updateSummary() {
+            if (selectedSeats.length===0) {
+                selectedSeatsDiv.innerHTML="None";
+                priceDetails.innerHTML="";
+                totalSpan.innerText="0";
+                return;
+            }
+            selectedSeatsDiv.innerHTML=selectedSeats.join(", ");
+            let regularCount=0;
+            let premiumCount=0;
+            selectedSeats.forEach(seat => {
+                if (premiumSeats.includes(seat)) premiumCount++;
+                else regularCount++;
+            });
+            let total=regularCount*250+premiumCount*350;
+            priceDetails.innerHTML = `
+            <div class="price-row">
+            <span>Standard seat × ${regularCount}</span>
+            <span>₹${regularCount*250}</span>
+        </div>
+        <div class="price-row">
+            <span>Premium seat × ${premiumCount}</span>
+            <span>₹${premiumCount*350}</span>
+        </div>
+    `;
+            totalSpan.innerText = total;
+        }
+    renderSeats();
+    
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+.screen-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.screen {
+  height: 8px;
+  width: 70%;
+  margin: 0 auto 8px;
+  background: linear-gradient(180deg, #4c5568, #1a1d24);
+  border-radius: 50%;
+  box-shadow: 0 12px 24px -6px rgba(120, 150, 255, 0.35);
+}
+
+.screen-label {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row-label {
+  width: 20px;
+  font-size: 12px;
+  color: #8a8f9c;
+  text-align: center;
+  font-weight: 700;
+}
+
+.seat {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px 6px 2px 2px;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #14161c;
+}
+
+.seat-available.seat-premium { background: #f5c542; }
+.seat-available.seat-standard { background: #6ecbff; }
+.seat-available.seat-economy { background: #9ee6a8; }
+
+.seat-selected {
+  background: #ff4d67;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.seat-held, .seat-booked {
+  background: #3a3d47;
+  color: #6b6f7a;
+  cursor: not-allowed;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #b7bcc9;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot-premium { background: #f5c542; }
+.dot-standard { background: #6ecbff; }
+.dot-economy { background: #9ee6a8; }
+.dot-selected { background: #ff4d67; }
+.dot-held { background: #3a3d47; }
+
+.summary-bar {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}

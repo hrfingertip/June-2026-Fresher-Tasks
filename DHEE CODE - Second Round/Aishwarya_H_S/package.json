@@ -1,0 +1,12 @@
+{
+  "name": "cineseat",
+  "version": "1.0.0",
+  "description": "Real-time movie ticket booking website with concurrent seat locking",
+  "main": "server.js",
+  "scripts": {
+    "start": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

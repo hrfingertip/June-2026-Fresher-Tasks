@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSeat | Premium Seat Reservation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <h1>CINE<span class="highlight">SEAT</span></h1>
+                <p class="logo-subtitle">Booking your seat</p>
+            </div>
+            
+            <div class="user-switcher">
+                <label for="user-profile"> Booking as:</label>
+                <select id="user-profile" class="profile-select">
+                    <option value="Asha">Booking as(Asha)</option>
+                    <option value="Vikram">Booking as (Vikram)</option>
+                    <option value="Rahul">Booking as (Rahul)</option>
+                </select>
+            </div>
+
+            <div class="nav-tabs">
+                <button class="nav-tab active" id="btn-tab-book">Book tickets</button>
+                <button class="nav-tab" id="btn-tab-bookings"> My bookings</button>
+            </div>
+        </header>
+
+        <main class="main-workspace">
+            <div id="booking-workspace" class="workspace-section booking-layout">
+                <div class="left-panel">
+                    <div class="movies-row" id="movies-row"></div>
+
+                    <div class="theater-card">
+                        <div class="screen-indicator">
+                            <div class="screen-line"></div>
+                            <span class="screen-text">SCREEN</span>
+                        </div>
+
+                        <div class="seat-map-wrapper">
+                            <div class="row-labels" id="row-labels-left"></div>
+                            <div class="seats-grid" id="seats-grid"></div>
+                            <div class="row-labels" id="row-labels-right"></div>
+                        </div>
+
+                        <div class="legends-container">
+                            <div class="legend-group">
+                                <span class="group-title">Categories:</span>
+                               
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color seat-premium"></span>
+                                    <span>Premium (Row A-B) · ₹350</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color seat-standard"></span>
+                                    <span>Standard (Row C-G) · ₹250</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color seat-economy"></span>
+                                    <span>Economy (Row H) · ₹150 
+                                    </span>
+                                </div>
+                            </div>
+                            
+
+                            <div class="legend-group">
+                                <span class="group-title">Status:</span>
+                                <div class="legend-item">
+                                    <span class="legend-color state-available"></span>
+                                    <span>Available</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color state-selected"></span>
+                                    <span>Selected</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color state-held"></span>
+                                    <span>Held</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color state-booked"></span>
+                                    <span>Booked</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="billing-card" id="billing-card">
+                        <h2 id="billing-card-title">Your selection</h2>
+                        <p class="billing-movie-info" id="billing-movie-info">Select a show and seats to continue</p>
+
+                        <div class="divider"></div>
+
+                        <div class="billing-section">
+                            <h4>Selected Seats</h4>
+                            <div class="badges-container" id="selected-badges-container">
+                                <span class="no-selection">No seats selected</span>
+                            </div>
+                        </div>
+
+                        <div class="timer-widget hidden" id="hold-timer-widget">
+                            <div class="timer-label">
+                                <span> Seats held · <strong id="countdown-text">05:00</strong> left</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="timer-progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span>Seats subtotal (<span id="calc-seat-count">0</span>)</span>
+                                <span id="calc-subtotal">₹0</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Convenience fee (₹25/seat)</span>
+                                <span id="calc-convenience">₹0</span>
+                            </div>
+                            <div class="price-row">
+                                <span>GST (18%)</span>
+                                <span id="calc-gst">₹0</span>
+                            </div>
+                            <div class="price-row total-row">
+                                <span>Total</span>
+                                <span id="calc-total">₹0</span>
+                            </div>
+                        </div>
+
+                        <div class="alert-banner hidden" id="concurrency-alert">
+                            <span><span id="concurrency-alert-text">SEAT_TAKEN</span></span>
+                        </div>
+
+                        <button class="btn-primary btn-block" id="btn-primary-action" disabled>
+                            <span>Hold seats & continue &gt;</span>
+                        </button>
+
+                        <button class="btn-secondary btn-block hidden" id="btn-cancel-checkout">
+                            Cancel selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bookings-workspace" class="workspace-section hidden">
+                <div class="bookings-tab-content">
+                    <div class="bookings-tab-header">
+                        <h2>My bookings - <span id="bookings-profile-name" class="highlight">Asha</span></h2>
+                        <p class="bookings-notice">Shows starting in less than 2 hours are locked and cannot be
+                            canceled.</p>
+                    </div>
+
+                    <div class="bookings-grid-list" id="bookings-grid-list">
+                        <span class="no-bookings">No bookings recorded yet.</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="success-modal" class="modal-backdrop hidden">
+        <div class="modal-content receipt-modal">
+            <div class="ticket-receipt">
+                <div class="receipt-header">
+                    <h4>CINESEAT ENTRY TICKET</h4>
+                    <span class="status-badge">PAID</span>
+                </div>
+                <div class="receipt-body">
+                    <h3 id="receipt-movie-title">Movie Title</h3>
+                    <div class="receipt-details">
+                        <div class="detail-col">
+                            <span class="d-label">SEATS</span>
+                            <span id="receipt-seats-val" class="d-val">-</span>
+                        </div>
+                        <div class="detail-col">
+                            <span class="d-label">SHOWTIME</span>
+                            <span id="receipt-time-val" class="d-val">-</span>
+                        </div>
+                        <div class="detail-col-wide">
+                            <span class="d-label">BOOKING REFERENCE</span>
+                            <span id="receipt-id-val" class="d-val-code">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="receipt-buttons">
+                <button class="btn-primary" id="btn-close-receipt">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+
+     <div>
+            <fieldset>
+                                        <p>Name: Aishwarya H S</p>
+                                        <p>email : aishwaryahs14123@gmail.com</p>
+                                    </fieldset>
+
+    
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="app-header">
+        <h1>MOVIE TICKET BOOKING</h1>
+        <h1>viresh m tarapur </h1>
+        <h1>6362272321</h1>
+        <h1>tarapurviresh@gmail.com</h1>
+    </header>
+
+    <main class="container">
+        <div class="booking-widget">
+            <h2 class="widget-title">Screen 1 movie:viresh is hero</h2>
+            
+            <div class="widget-content">
+                <div class="seats-section">
+                    <div class="screen-container">
+                        <div class="screen-banner">SCREEN</div>
+                    </div>
+                    
+                    <div id="seats-grid" class="seats-grid">
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="details-card">
+                        <div class="detail-row">
+                            <span class="detail-label">movie</span>
+                            <span class="detail-value highlighted">viresh is hero</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">time</span>
+                            <span class="detail-value">April 3, 21:00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">tickets</span>
+                            <span class="detail-value highlighted" id="ticket-count">0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total</span>
+                            <span class="detail-value price-tag" id="total-price">0</span>
+                        </div>
+                        <div class="detail-row flex-column">
+                            <span class="detail-label mb-5">Seats :</span>
+                            <div class="selected-seats-chips" id="selected-seats-list">None</div>
+                        </div>
+                    </div>
+
+                    <button id="book-btn" class="btn btn-primary" disabled>
+                        book now
+                    </button>
+
+                    <div class="legend-container">
+                        <div class="legend-item">
+                            <span class="legend-color available"></span>
+                            <span class="legend-label">available</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color sold"></span>
+                            <span class="legend-label">sold</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color selected"></span>
+                            <span class="legend-label">Selected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

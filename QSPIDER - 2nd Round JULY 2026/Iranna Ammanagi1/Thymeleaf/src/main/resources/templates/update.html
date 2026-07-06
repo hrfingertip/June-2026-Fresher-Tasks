@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<form th:action="@{/update}" th:object="${cinema}" method="post">
+ID :
+<input type="text" th:field="*{id}" readonly>
+<br><br>
+Name :
+<input type="text" th:field="*{name}">
+<br><br>
+Email :
+<input type="email" th:field="*{email}">
+<br><br>
+Age :
+<input type="number" th:field="*{phno}">
+<br><br>
+<button type="submit">Update</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+.container{
+    width:900px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.legend{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-bottom:20px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.price-details{
+    display:flex;
+    justify-content:space-around;
+    background:#eeeeee;
+    padding:12px;
+    border-radius:5px;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+.screen{
+    width:100%;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-bottom:30px;
+    border-radius:6px;
+    letter-spacing:2px;
+    font-size:18px;
+}
+
+.seat-container{
+    display:grid;
+    grid-template-columns:repeat(8,60px);
+    gap:15px;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.seat{
+    width:50px;
+    height:50px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+    transition:0.3s;
+}
+.available{
+    background:#bdbdbd;
+}
+.available:hover{
+    transform:scale(1.08);
+    background:#9e9e9e;
+}
+.selected{
+    background:#4CAF50;
+    color:white;
+}
+
+.booked{
+    background:#d32f2f;
+    color:white;
+    cursor:not-allowed;
+}
+
+.booking-info{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:25px;
+}
+.info-card{
+    flex:1;
+    background:#fafafa;
+    border:1px solid #dddddd;
+    border-radius:8px;
+    padding:20px;
+    text-align:center;
+}
+
+.info-card h3{
+    margin-bottom:12px;
+    color:#333;
+}
+
+.info-card p{
+    font-size:18px;
+    font-weight:bold;
+}
+
+#timer{
+    color:#e53935;
+}
+
+.button-container{
+    text-align:center;
+}
+#payBtn{
+    background:#1976d2;
+    color:white;
+    border:none;
+    padding:12px 35px;
+    font-size:17px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+#payBtn:hover{
+    background:#125ea7;
+}
+
+.modal{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:350px;
+    background:white;
+    border-radius:8px;
+    padding:30px;
+    text-align:center;
+}
+
+.modal-content h2{
+    color:green;
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    margin:15px 0;
+    font-size:18px;
+}
+#closeBtn{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    background:#1976d2;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+#closeBtn:hover{
+    background:#125ea7;
+}
+@media(max-width:900px){
+
+    .container{
+        width:100%;
+    }
+
+    .seat-container{
+        grid-template-columns:repeat(4,60px);
+    }
+
+    .booking-info{
+        flex-direction:column;
+    }
+
+    .price-details{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .legend{
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    }
+}

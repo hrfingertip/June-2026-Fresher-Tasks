@@ -1,0 +1,71 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  margin: 20px;
+  color: #1f2937;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.page {
+  max-width: 800px;
+  margin: auto;
+}
+
+.section {
+  margin-top: 20px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #d7dce5;
+  border-radius: 8px;
+}
+
+.small-note {
+  margin-top: 10px;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.seat {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.seat.available { background: #e92f0a; }   
+.seat.held { background: #3f18dc; }        
+.seat.booked { background: #ddd; cursor: not-allowed; color: #666; }
+.seat.selected { border: 2px solid #2563eb; }
+
+button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: bold;
+}

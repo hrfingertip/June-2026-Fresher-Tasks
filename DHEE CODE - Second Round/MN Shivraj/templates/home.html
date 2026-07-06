@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <style>
+        .container {
+            background-color: rgb(44, 156, 100);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+
+            .heading {
+                text-transform: uppercase;
+                color: rgb(14, 40, 173);
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-size: 20px;
+            }
+
+            .head2 {
+                text-transform: uppercase;
+                color: rgb(11, 19, 58);
+                font-family: Georgia, 'Times New Roman', Times, serif;
+
+            }
+
+            .elements {}
+
+            .page {
+                .container {
+                    height: 10px;
+
+
+                    .tables {
+                        display: flex;
+                        flex-direction: column;
+                        text-align: center;
+                        
+
+                        td {
+                            border: 1px solid grey;
+                            background-color: chartreuse;
+                            height: 10px;
+                            
+                        }
+
+                    }
+                }
+            }
+           
+            }
+        
+    </style>
+
+</head>
+
+<body>
+
+    <body>
+        <div class="container">
+            <div class="heading">
+                <h4>M N SHIVARAJ ( mnshivusuraj@gmail.com ) [ 7483270188 ]</h4>
+                <h1>CINESEAT</h1>
+            </div>
+            <div class="head2">
+                <h3>Movie Ticket Booking</h3>
+            </div>
+            <div class="elements">
+                <a href="{% url 'tickets' %}"><button>Book Tickets</button></a>
+                <a href="{% url 'tickets' %}"><button>Tickets Page</button></a>
+                <a href="{% url 'booking' %}"><button>My Bookings</button></a>
+            </div>
+            <div class="page">
+                {% block content %}
+                <div class="container">
+                    <div class="tables">
+                        <table style="border: 2px solid rgb(16, 19, 238);">
+                            <thead>
+                                <tr>
+                                    <th>a</th>
+                                    <th>b</th>
+                                    <th>c</th>
+                                    <th>d</th>
+                                    <th>e</th>
+                                    <th>f</th>
+                                    <th>g</th>
+                                </tr>
+                            </thead>
+                            <hr>
+                            <tbody>
+                                <tr>
+                                    <td>a1</td>
+                                    <td>a2</td>
+                                    <td>a3</td>
+                                    <td>a4</td>
+                                    <td>a5</td>
+                                    <td>a6</td>
+                                    <td>a7</td>
+                                </tr>
+                                <tr>
+                                    <td>b1</td>
+                                    <td>b2</td>
+                                    <td>b3</td>
+                                    <td>b4</td>
+                                    <td>b5</td>
+                                    <td>b6</td>
+                                    <td>b7</td>
+                                </tr>
+                                <tr>
+                                    <td>c1</td>
+                                    <td>c2</td>
+                                    <td>c3</td>
+                                    <td>c4</td>
+                                    <td>c5</td>
+                                    <td>c6</td>
+                                    <td>c7</td>
+                                </tr>
+                                <tr>
+                                    <td>d1</td>
+                                    <td>d2</td>
+                                    <td>d3</td>
+                                    <td>d4</td>
+                                    <td>d5</td>
+                                    <td>d6</td>
+                                    <td>d7</td>
+                                </tr>
+                                <tr>
+                                    <td>f1</td>
+                                    <td>f2</td>
+                                    <td>f3</td>
+                                    <td>f4</td>
+                                    <td>f5</td>
+                                    <td>f6</td>
+                                    <td>f7</td>
+                                </tr>
+                                <tr>
+                                    <td>g1</td>
+                                    <td>g2</td>
+                                    <td>g3</td>
+                                    <td>g4</td>
+                                    <td>g5</td>
+                                    <td>g6</td>
+                                    <td>g7</td>
+                                </tr>
+                                <tr>
+                                    <td>h1</td>
+                                    <td>h2</td>
+                                    <td>h3</td>
+                                    <td>h4</td>
+                                    <td>h5</td>
+                                    <td>h6</td>
+                                    <td>h7</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+                {% endblock content %}
+            </div>
+        </div>
+
+
+
+    </body>
+
+</html>

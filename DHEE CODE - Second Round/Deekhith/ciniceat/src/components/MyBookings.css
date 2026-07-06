@@ -1,0 +1,45 @@
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.booking-item-main h3 {
+  margin: 0 0 4px;
+}
+
+.booking-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 160px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.badge-success {
+  background: #17301f;
+  color: #7be0a0;
+}
+
+.badge-danger {
+  background: #331c20;
+  color: #ff8a95;
+}

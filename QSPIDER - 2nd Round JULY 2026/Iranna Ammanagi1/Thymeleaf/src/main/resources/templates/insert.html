@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Cinema Form</title>
+</head>
+<body>
+
+<h2></h2>
+<form th:action="@{/insertData}" method="post">
+<label>ID:</label>
+<input type="text" name="id"><br><br>
+<label>Name:</label>
+<input type="text" name="name"><br><br>
+<label>Email:</label>
+<input type="email" name="email"><br><br>
+<label>Age:</label>
+<input type="number" name="phno"><br><br>
+<button type="submit">Submit</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard  movie booking system</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header class="app-header admin-header">
+        <div class="header-container">
+            <h1>ADMIN CONTROL CENTER</h1>
+            <div class="user-info">
+                <span>Welcome, <strong>Admin</strong></span>
+                <a href="/admin/logout" class="btn btn-secondary btn-sm">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">total bookings</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card active-card">
+                <div class="stat-info">
+                    <span class="stat-label">active booking</span>
+                    <span class="stat-value" id="stat-active">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card expired-card">
+                <div class="stat-info">
+                    <span class="stat-label">expired Bookings</span>
+                    <span class="stat-value" id="stat-expired">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card revenue-card">
+                <div class="stat-info">
+                    <span class="stat-label">total reven</span>
+                    <span class="stat-value" id="stat-revenue">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <h2>Actions</h2>
+            <div class="button-group">
+                <button id="clear-btn" class="btn btn-danger">
+                    Clear All Bookings
+                </button>
+                <a href="/" class="btn btn-info">
+                    View Live Seating
+                </a>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="log-header">
+                <h2>Booking History & Expiry Logs</h2>
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span> Live Polling Enabled
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>seat Location</th>
+                            <th>Booked At</th>
+                            <th>Expires At</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-log-body">
+                        <tr>
+                            <td colspan="4" class="no-data">Loading logs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p> you sure you want to clear aLL bookings , release all seats back to available.</p>
+            <div class="modal-buttons">
+                <button id="confirm-yes" class="btn btn-danger">yes, Clear All</button>
+                <button id="confirm-no" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSeat - Seat Booking</title>
+
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a href="index.html" class="navbar-brand fw-bold text-warning">
+            CineSeat
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="row">
+
+
+        <div class="col-lg-8">
+
+            <h3>Select Your Seats</h3>
+
+            <div class="legend mt-3 mb-3">
+
+                <span class="available-box"></span> Available
+
+                <span class="selected-box ms-4"></span> Selected
+
+                <span class="booked-box ms-4"></span> Booked
+
+            </div>
+
+            <div class="screen">
+                SCREEN
+            </div>
+
+
+            <div class="seat-row">
+
+                <span class="row-name">A</span>
+
+                <div class="seat premium">A1</div>
+                <div class="seat premium">A2</div>
+                <div class="seat premium">A3</div>
+                <div class="seat premium">A4</div>
+                <div class="seat premium">A5</div>
+
+                <div class="gap"></div>
+
+                <div class="seat premium">A6</div>
+                <div class="seat premium">A7</div>
+                <div class="seat premium booked">A8</div>
+                <div class="seat premium">A9</div>
+                <div class="seat premium">A10</div>
+
+            </div>
+
+
+            <div class="seat-row">
+
+                <span class="row-name">B</span>
+
+                <div class="seat gold">B1</div>
+                <div class="seat gold">B2</div>
+                <div class="seat gold">B3</div>
+                <div class="seat gold booked">B4</div>
+                <div class="seat gold">B5</div>
+
+                <div class="gap"></div>
+
+                <div class="seat gold">B6</div>
+                <div class="seat gold">B7</div>
+                <div class="seat gold">B8</div>
+                <div class="seat gold">B9</div>
+                <div class="seat gold">B10</div>
+
+            </div>
+
+
+            <div class="seat-row">
+
+                <span class="row-name">C</span>
+
+                <div class="seat silver">C1</div>
+                <div class="seat silver">C2</div>
+                <div class="seat silver">C3</div>
+                <div class="seat silver">C4</div>
+                <div class="seat silver">C5</div>
+
+                <div class="gap"></div>
+
+                <div class="seat silver">C6</div>
+                <div class="seat silver">C7</div>
+                <div class="seat silver">C8</div>
+                <div class="seat silver">C9</div>
+                <div class="seat silver">C10</div>
+
+            </div>
+
+
+            <div class="seat-row">
+
+                <span class="row-name">D</span>
+
+                <div class="seat economy">D1</div>
+                <div class="seat economy">D2</div>
+                <div class="seat economy">D3</div>
+                <div class="seat economy">D4</div>
+                <div class="seat economy">D5</div>
+
+                <div class="gap"></div>
+
+                <div class="seat economy">D6</div>
+                <div class="seat economy">D7</div>
+                <div class="seat economy">D8</div>
+                <div class="seat economy">D9</div>
+                <div class="seat economy">D10</div>
+
+            </div>
+
+
+            <div class="seat-row">
+
+                <span class="row-name">E</span>
+
+                <div class="seat economy">E1</div>
+                <div class="seat economy">E2</div>
+                <div class="seat economy">E3</div>
+                <div class="seat economy">E4</div>
+                <div class="seat economy">E5</div>
+
+                <div class="gap"></div>
+
+                <div class="seat economy">E6</div>
+                <div class="seat economy">E7</div>
+                <div class="seat economy booked">E8</div>
+                <div class="seat economy">E9</div>
+                <div class="seat economy">E10</div>
+
+            </div>
+
+        </div>
+
+      
+ <div class="booking-seat">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h4>Booking Summary</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h5>Movie</h5>
+
+                    <p>Avenger Game</p>
+
+                    <h5>Show Time</h5>
+
+                    <p>7:30 PM</p>
+
+                    <h5>Selected Seats</h5>
+
+                    <p id="selectedSeats">
+                        None
+                    </p>
+
+                    <h5>Total Price</h5>
+
+                    <h3 id="totalPrice">
+                        ₹0
+                    </h3>
+
+                    <h5 class="mt-4">
+                        Seat Hold Timer
+                    </h5>
+
+                    <div id="timer" class="text-danger fw-bold fs-5">
+                        05:00
+                    </div>
+
+                    <button class="btn btn-success w-100 mt-4" id="bookBtn">
+                        Hold Seats & continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

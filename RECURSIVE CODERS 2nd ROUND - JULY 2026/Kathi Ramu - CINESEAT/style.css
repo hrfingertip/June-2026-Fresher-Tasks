@@ -1,0 +1,134 @@
+body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            background-color: #00d0ff;
+            padding: 20px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        header h1 {
+            font-size: 24px;
+            margin: 0;
+            font-size: 30px;
+        }
+        header p {
+            color: #4b5563;
+            margin: 8px 0 0;
+            font-size: 20px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #111827;
+            font-size: 14px;
+        }
+        .box {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .seat-map {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .seat {
+            border: 1px solid #9ca3af;
+            border-radius: 10px;
+            padding: 10px 0;
+            color: #111827;
+            cursor: pointer;
+            font-weight: 600;
+            background: #e5e7eb;
+        }
+        .seat.premium {
+            background: #6238c5;
+        }
+        .seat.standard {
+            background: #98b637;
+        }
+        .seat.economy {
+            background: #13c755;
+        }
+        .seat.booked {
+            background: #d1d5db;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+        .seat.selected {
+            outline: 2px solid #2563eb;
+        }
+        .primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+        .primary:hover {
+            background: #1d4ed8;
+        }
+        .primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .status {
+            background: #f8fafc;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+            color: #111827;
+        }
+        label,
+        p {
+            color: #111827;
+            font-size: 14px;
+            margin: 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        input::placeholder {
+            color: #6b7280;
+        }
+        @media (max-width: 850px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }

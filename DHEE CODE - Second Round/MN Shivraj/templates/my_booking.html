@@ -1,0 +1,49 @@
+{% extends "home.html" %}
+
+{% block title %}My Bookings{% endblock title%}
+
+{% block content %}
+<h2>My Bookings</h2>
+{% if bookings %}
+<table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse: collapse; margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th>Reference</th>
+            <th>Name</th>
+            <th>Movie</th>
+            <th>Tickets</th>
+            <th>Booked At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.reference_code }}</td>
+            <td>{{ booking.name }}</td>
+            <td>{{ booking.get_movie_display }}</td>
+            <td>{{ booking.tickets }}</td>
+            <td>{{ booking.created_at|date:"M d, Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="cards" style="display:flex; flex-wrap:wrap; gap:16px;">
+    {% for booking in bookings %}
+    <div class="card1" style="border:2px solid rgb(4, 43, 12); width:240px; padding: 12px; border-radius: 8px; background: #fff;">
+        <div class="head4" style="font-weight:bold; margin-bottom: 10px;">Booking Confirmed</div>
+        <div class="head1" style="font-size: 18px; margin-bottom: 6px;">{{ booking.get_movie_display }}</div>
+        <div class="head2" style="color: #555; margin-bottom: 8px;">Reference: {{ booking.reference_code }}</div>
+        <div class="head2" style="color: #555; margin-bottom: 8px;">Booked At: {{ booking.created_at|date:"M d, Y H:i" }}</div>
+        <hr>
+        <div style="margin-top: 10px;">Name: {{ booking.name }}</div>
+        <div>Tickets: {{ booking.tickets }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No bookings found.</p>
+{% endif %}
+<p><a href="{% url 'tickets' %}">Create a new booking</a></p>
+
+
+{% endblock %}

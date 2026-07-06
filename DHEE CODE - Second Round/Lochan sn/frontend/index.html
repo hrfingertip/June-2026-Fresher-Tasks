@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineSeat</title>
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+  <main class="page">
+    <h1>CineSeat</h1>
+    <p>Seat booking system</p>
+    <p>Select a seat and hold it. Same seat cannot be used by two people.</p>
+
+    <div class="section">
+      <h2>Seats</h2>
+      <div id="seatGrid" class="seat-grid"></div>
+    </div>
+
+    <div class="section">
+      <h2>Details</h2>
+      <p>Selected seat: <span id="selectedSeat">None</span></p>
+      <p>Status: <span id="statusText">Choose a seat</span></p>
+      <p id="timerText"></p>
+      <button id="holdBtn">Confirm Seat</button>
+      <p id="message"></p>
+    </div>
+
+    <div class="section">
+      <h2>Pricing</h2>
+      <p>Seat type: <span id="seatTypeText">None</span></p>
+      <p>Seat price: <span id="seatPriceText">0</span></p>
+      <p>Convenience fee: <span id="feeText">25</span></p>
+      <p>GST (18%): <span id="gstText">0</span></p>
+      <p><strong>Total: <span id="totalText">0</span></strong></p>
+      <p class="small-note">Economy: 150 | Standard: 250 | Premium: 350</p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

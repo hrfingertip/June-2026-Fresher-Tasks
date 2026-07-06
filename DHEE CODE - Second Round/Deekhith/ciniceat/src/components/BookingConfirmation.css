@@ -1,0 +1,91 @@
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  background: #191b22;
+  border: 1px solid #262a35;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ticket-cancelled {
+  opacity: 0.6;
+}
+
+.ticket-main {
+  padding: 24px;
+  border-right: 2px dashed #2c303c;
+}
+
+.ticket-stub {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #14161c;
+}
+
+.qr-placeholder {
+  width: 90px;
+  height: 90px;
+  background: #fff;
+  color: #14161c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.ticket-row {
+  display: flex;
+  gap: 32px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.ticket-label {
+  font-size: 12px;
+  color: #8a8f9c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ticket-value {
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+.text-success { color: #7be0a0; }
+.text-danger { color: #ff8a95; }
+
+.divider {
+  border: none;
+  border-top: 1px solid #262a35;
+  margin: 14px 0;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #b7bcc9;
+  margin: 6px 0;
+}
+
+.total-row {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+  .ticket-main {
+    border-right: none;
+    border-bottom: 2px dashed #2c303c;
+  }
+}

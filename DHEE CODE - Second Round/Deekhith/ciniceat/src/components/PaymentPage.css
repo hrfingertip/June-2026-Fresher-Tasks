@@ -1,0 +1,81 @@
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #262a35;
+  margin: 14px 0;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #b7bcc9;
+  margin: 6px 0;
+}
+
+.total-row {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: #8a8f9c;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+.field-input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #2c303c;
+  background: #0f1115;
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #ff4d67;
+}
+
+.payment-methods {
+  display: flex;
+  gap: 10px;
+}
+
+.method-chip {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #2c303c;
+  background: #0f1115;
+  color: #b7bcc9;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.method-chip-active {
+  border-color: #ff4d67;
+  background: #2a151b;
+  color: #ff8a95;
+}
+
+.pay-btn {
+  width: 100%;
+  margin-top: 20px;
+}
